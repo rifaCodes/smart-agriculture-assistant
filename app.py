@@ -2,8 +2,11 @@
 
 Run with:  streamlit run app.py
 
-The UI was redesigned with a shared design system (see ``agri/theme.py``).
-All existing features and business logic are preserved.
+Features:
+- Dual language support (🇧🇩 বাংলা / 🇬🇧 English) for Bangladeshi farmers.
+- Clean design system with typography tailored for Bengali and English.
+- Voice Q&A and TTS playback in Bangla and English.
+- Leaf disease diagnosis with localized symptoms, remedies and audio.
 """
 
 import html
@@ -16,6 +19,7 @@ from agri.advisor import get_crop_advice
 from agri.charts import market_trend_chart
 from agri.data import SAMPLE_MARKET, SAMPLE_WEATHER, VERIFIED_DEALERS
 from agri.disease import predict_disease
+from agri.i18n import QUICK_QUESTIONS_BILINGUAL, t
 from agri.icons import icon
 from agri.theme import (
     THEME_CSS,
@@ -48,8 +52,17 @@ except Exception:
 # ==========================================
 # PAGE CONFIGURATION & GLOBAL THEME
 # ==========================================
+# Language state initialization: Default to 'bn' (Bangla)
+if "lang" not in st.session_state:
+    st.session_state.lang = "bn"
+
+if "page" not in st.session_state:
+    st.session_state.page = "dashboard"
+
+cur_lang = st.session_state.lang
+
 st.set_page_config(
-    page_title="Smart Agricultural Assistant",
+    page_title=t("app_title", cur_lang),
     page_icon="🌾",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -65,33 +78,41 @@ render_html(f"<style>{THEME_CSS}</style>", unsafe_allow_html=True)
 
 
 # ==========================================
-# NAVIGATION
+# NAVIGATION & SIDEBAR
 # ==========================================
-NAV_ITEMS = [
-    ("dashboard", "Dashboard", ":material/space_dashboard:"),
-    ("advisory", "AI Advisory", ":material/smart_toy:"),
-    ("scanner", "Disease Scanner", ":material/biotech:"),
-    ("dealers", "Dealer Directory", ":material/storefront:"),
-]
-
-QUICK_QUESTIONS = [
-    ("Potato blight", "How do I protect potatoes from late blight?"),
-    ("Rice fertilizer", "Which fertilizer should I use for rice?"),
-    ("Organic pest control", "How do I control aphids organically?"),
-    ("Wheat irrigation", "When should I irrigate wheat?"),
-]
-
-
 def _set_query(text: str) -> None:
     """Quick-question callback: fill the text input before the next rerun."""
     st.session_state.query_input = text
 
 
 def render_sidebar() -> None:
-    with st.sidebar:
-        render_html(brand(), unsafe_allow_html=True)
+    lang = st.session_state.lang
+    nav_items = [
+        ("dashboard", t("nav_dashboard", lang), ":material/space_dashboard:"),
+        ("advisory", t("nav_advisory", lang), ":material/smart_toy:"),
+        ("scanner", t("nav_scanner", lang), ":material/biotech:"),
+        ("dealers", t("nav_dealers", lang), ":material/storefront:"),
+    ]
 
-        for key, label, nav_icon in NAV_ITEMS:
+    with st.sidebar:
+        render_html(brand(lang), unsafe_allow_html=True)
+
+        # Language selection
+        lang_options = {"bn": "🇧🇩 বাংলা (Bangla)", "en": "🇬🇧 English"}
+        selected_lang = st.selectbox(
+            t("language_label", lang),
+            options=list(lang_options.keys()),
+            format_func=lambda code: lang_options[code],
+            index=0 if lang == "bn" else 1,
+            key="lang_select",
+        )
+        if selected_lang != st.session_state.lang:
+            st.session_state.lang = selected_lang
+            st.rerun()
+
+        st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
+
+        for key, label, nav_icon in nav_items:
             active = st.session_state.page == key
             if st.button(
                 label,
@@ -103,21 +124,26 @@ def render_sidebar() -> None:
                 st.session_state.page = key
                 st.rerun()
 
-        render_html(sidebar_tip(), unsafe_allow_html=True)
-        render_html(sidebar_footer(), unsafe_allow_html=True)
+        render_html(sidebar_tip(lang), unsafe_allow_html=True)
+        render_html(sidebar_footer(lang), unsafe_allow_html=True)
 
 
 # ==========================================
 # SECTION 1: DASHBOARD (MARKET & WEATHER)
 # ==========================================
 def render_dashboard() -> None:
+    lang = st.session_state.lang
+
     render_html(
         hero(
             "layout-dashboard",
-            "Farm overview",
-            "Your farm at a glance",
-            "Track weather, wholesale prices and daily guidance in one clean workspace.",
-            [("info", "Illustrative sample data"), ("refresh-cw", "Updates on refresh")],
+            t("dash_hero_badge", lang),
+            t("dash_hero_title", lang),
+            t("dash_hero_sub", lang),
+            [
+                ("info", t("dash_chip_sample", lang)),
+                ("refresh-cw", t("dash_chip_refresh", lang)),
+            ],
         ),
         unsafe_allow_html=True,
     )
@@ -125,9 +151,9 @@ def render_dashboard() -> None:
     weather_cards = "".join(
         stat_card(
             item["icon"],
-            item["label"],
-            item["value"],
-            item["delta"],
+            item.get("label_bn" if lang == "bn" else "label", item["label"]),
+            item.get("value" if lang == "bn" else "value_en", item["value"]),
+            item.get("delta_bn" if lang == "bn" else "delta", item["delta"]),
             item["delta_tone"],
             item["tone"],
         )
@@ -141,18 +167,18 @@ def render_dashboard() -> None:
     render_html(
         section(
             "trending-up",
-            "Wholesale market prices",
-            "Indicative rates per quintal (100 kg). Sample data for demonstration.",
+            t("market_section_title", lang),
+            t("market_section_sub", lang),
         ),
         unsafe_allow_html=True,
     )
     market_cards = "".join(
         market_card(
             item["icon"],
-            item["name"],
-            item["price"],
-            item["unit"],
-            item["delta"],
+            item.get("name_bn" if lang == "bn" else "name", item["name"]),
+            item.get("price" if lang == "bn" else "price_en", item["price"]),
+            t("unit_quintal", lang),
+            item.get("delta" if lang == "bn" else "delta_en", item["delta"]),
             item["tone"],
             item["trend"],
         )
@@ -166,22 +192,22 @@ def render_dashboard() -> None:
     render_html(
         section(
             "bar-chart-3",
-            "Seven-day price trend",
-            "Paddy, potato, onion and maize in BDT per quintal.",
+            t("chart_section_title", lang),
+            t("chart_section_sub", lang),
         ),
         unsafe_allow_html=True,
     )
     chart_col, insight_col = st.columns([1.7, 1], gap="large")
     with chart_col:
-        st.altair_chart(market_trend_chart(), width="stretch", theme=None)
+        st.altair_chart(market_trend_chart(lang), width="stretch", theme=None)
     with insight_col:
         render_html(
             insight_card(
-                "What to watch",
+                t("insight_title", lang),
                 [
-                    ("wheat", "Paddy is firm — storing properly dried grain may pay off."),
-                    ("trending-up", "Onion demand is high; sell in small lots to capture the peak."),
-                    ("sprout", "Potato is stable; watch cold-store releases before selling."),
+                    ("wheat", t("insight_1", lang)),
+                    ("trending-up", t("insight_2", lang)),
+                    ("sprout", t("insight_3", lang)),
                 ],
             ),
             unsafe_allow_html=True,
@@ -190,10 +216,8 @@ def render_dashboard() -> None:
     render_html(
         alert(
             "info",
-            "Daily market guidance",
-            "Wholesale grain demand is generally stable this week. Farmers may store "
-            "properly dried paddy if storage is available, as procurement prices often "
-            "rise over the coming fortnight.",
+            t("dash_alert_title", lang),
+            t("dash_alert_msg", lang),
         ),
         unsafe_allow_html=True,
     )
@@ -203,14 +227,19 @@ def render_dashboard() -> None:
 # SECTION 2: AI ADVISORY (TEXT / VOICE)
 # ==========================================
 def render_advisory() -> None:
+    lang = st.session_state.lang
+
     render_html(
         hero(
             "bot",
-            "AI advisory",
-            "Ask anything about your crops",
-            "Type a question or record your voice to get practical, crop-specific guidance "
-            "with audio playback.",
-            [("keyboard", "Text input"), ("mic", "Voice input"), ("volume-2", "Audio answers")],
+            t("adv_hero_badge", lang),
+            t("adv_hero_title", lang),
+            t("adv_hero_sub", lang),
+            [
+                ("keyboard", t("adv_chip_text", lang)),
+                ("mic", t("adv_chip_mic", lang)),
+                ("volume-2", t("adv_chip_audio", lang)),
+            ],
         ),
         unsafe_allow_html=True,
     )
@@ -218,8 +247,8 @@ def render_advisory() -> None:
     render_html(
         section(
             "bot",
-            "Ask your question",
-            "Answers come from a curated agricultural knowledge base (no external LLM).",
+            t("adv_section_title", lang),
+            t("adv_section_sub", lang),
         ),
         unsafe_allow_html=True,
     )
@@ -230,43 +259,47 @@ def render_advisory() -> None:
     with col_type:
         with st.container(border=True):
             render_html(
-                f'<div class="ag-input-head">{icon("keyboard", 18)}<span>Type your question</span></div>',
+                f'<div class="ag-input-head">{icon("keyboard", 18)}<span>{t("adv_type_title", lang)}</span></div>',
                 unsafe_allow_html=True,
             )
             st.text_input(
-                "Your question",
+                t("adv_type_title", lang),
                 key="query_input",
-                placeholder="e.g., How do I protect potatoes from late blight?",
+                placeholder=t("adv_input_placeholder", lang),
                 label_visibility="collapsed",
             )
 
     with col_voice:
         with st.container(border=True):
             render_html(
-                f'<div class="ag-input-head">{icon("mic", 18)}<span>Speak your question</span></div>',
+                f'<div class="ag-input-head">{icon("mic", 18)}<span>{t("adv_speak_title", lang)}</span></div>',
                 unsafe_allow_html=True,
             )
             if MIC_AVAILABLE:
                 audio_record = mic_recorder(
-                    start_prompt="🔴 Click to Record Query",
-                    stop_prompt="⏹️ Stop Recording",
-                    format="wav",  # WAV is required for SpeechRecognition
+                    start_prompt=t("adv_rec_start", lang),
+                    stop_prompt=t("adv_rec_stop", lang),
+                    format="wav",
                     key="voice_recorder",
                 )
                 if audio_record and audio_record.get("bytes"):
                     render_html(
-                        alert("info", "", "Transcribing audio..."),
+                        alert("info", "", t("adv_transcribing", lang)),
                         unsafe_allow_html=True,
                     )
                     try:
                         recognizer = sr.Recognizer()
                         with sr.AudioFile(io.BytesIO(audio_record["bytes"])) as source:
                             audio_data = recognizer.record(source)
-                        transcribed = recognizer.recognize_google(audio_data)
+                        # Recognize in Bangla (bn-BD) or English (en-US)
+                        rec_lang = "bn-BD" if lang == "bn" else "en-US"
+                        transcribed = recognizer.recognize_google(
+                            audio_data, language=rec_lang
+                        )
                         render_html(
                             alert(
                                 "success",
-                                "Recognized speech",
+                                t("adv_rec_success", lang),
                                 f"&ldquo;{html.escape(transcribed)}&rdquo;",
                             ),
                             unsafe_allow_html=True,
@@ -275,17 +308,8 @@ def render_advisory() -> None:
                         render_html(
                             alert(
                                 "warning",
-                                "Could not understand the audio",
-                                "Please try again, speaking closer to the microphone.",
-                            ),
-                            unsafe_allow_html=True,
-                        )
-                    except sr.RequestError as error:
-                        render_html(
-                            alert(
-                                "error",
-                                "Speech service unavailable",
-                                html.escape(str(error)),
+                                t("adv_rec_fail_title", lang),
+                                t("adv_rec_fail_msg", lang),
                             ),
                             unsafe_allow_html=True,
                         )
@@ -293,7 +317,7 @@ def render_advisory() -> None:
                         render_html(
                             alert(
                                 "error",
-                                "Speech processing error",
+                                t("adv_speech_error", lang),
                                 html.escape(str(error)),
                             ),
                             unsafe_allow_html=True,
@@ -302,18 +326,19 @@ def render_advisory() -> None:
                 render_html(
                     alert(
                         "warning",
-                        "Microphone unavailable",
-                        "The recorder library is not loaded, but you can still type your question.",
+                        t("adv_speak_title", lang),
+                        t("adv_mic_unavailable", lang),
                     ),
                     unsafe_allow_html=True,
                 )
 
     render_html(
-        '<div class="ag-suggest-label">Try a quick question</div>',
+        f'<div class="ag-suggest-label">{t("adv_quick_label", lang)}</div>',
         unsafe_allow_html=True,
     )
-    suggestion_columns = st.columns(len(QUICK_QUESTIONS))
-    for index, (label, question) in enumerate(QUICK_QUESTIONS):
+    quick_qs = QUICK_QUESTIONS_BILINGUAL.get(lang, QUICK_QUESTIONS_BILINGUAL["bn"])
+    suggestion_columns = st.columns(len(quick_qs))
+    for index, (label, question) in enumerate(quick_qs):
         with suggestion_columns[index]:
             st.button(
                 label,
@@ -327,7 +352,7 @@ def render_advisory() -> None:
     farmer_query = (transcribed or typed_query).strip()
 
     if st.button(
-        "Get agricultural advice",
+        t("adv_btn_submit", lang),
         type="primary",
         icon=":material/auto_awesome:",
     ):
@@ -336,16 +361,16 @@ def render_advisory() -> None:
             st.session_state.advice = None
         else:
             st.session_state.advice_error = False
-            with st.spinner("Analyzing the advisory knowledge base..."):
-                st.session_state.advice = get_crop_advice(farmer_query)
+            with st.spinner(t("adv_btn_spinner", lang)):
+                st.session_state.advice = get_crop_advice(farmer_query, lang=lang)
                 st.session_state.advice_query = farmer_query
 
     if st.session_state.get("advice_error"):
         render_html(
             alert(
                 "warning",
-                "Question needed",
-                "Please type a question or record your voice first.",
+                t("adv_error_title", lang),
+                t("adv_error_msg", lang),
             ),
             unsafe_allow_html=True,
         )
@@ -356,8 +381,8 @@ def render_advisory() -> None:
         render_html(
             section(
                 "sparkles",
-                "Expert recommendation",
-                f'Based on: "{query_label}"',
+                t("adv_result_title", lang),
+                f'{t("adv_result_based", lang)} "{query_label}"',
             ),
             unsafe_allow_html=True,
         )
@@ -370,16 +395,16 @@ def render_advisory() -> None:
             unsafe_allow_html=True,
         )
         render_html(
-            f'<div class="ag-audio-label">{icon("volume-2", 16)}<span>Listen to this advice</span></div>',
+            f'<div class="ag-audio-label">{icon("volume-2", 16)}<span>{t("adv_listen_label", lang)}</span></div>',
             unsafe_allow_html=True,
         )
-        render_speech(advice)
+        render_speech(advice, lang=lang)
     else:
         render_html(
             empty_state(
                 "sparkles",
-                "Your recommendation will appear here",
-                "Ask a question above to get practical, crop-specific guidance.",
+                t("adv_empty_title", lang),
+                t("adv_empty_sub", lang),
             ),
             unsafe_allow_html=True,
         )
@@ -389,14 +414,18 @@ def render_advisory() -> None:
 # SECTION 3: PLANT DISEASE SCANNER
 # ==========================================
 def render_scanner() -> None:
+    lang = st.session_state.lang
+
     render_html(
         hero(
             "scan-line",
-            "Leaf diagnostics",
-            "Scan a leaf in seconds",
-            "Upload a clear leaf photo to receive a diagnosis, a confidence score and a "
-            "treatment plan.",
-            [("file-image", "JPG or PNG"), ("lock", "Processed in-session")],
+            t("scan_hero_badge", lang),
+            t("scan_hero_title", lang),
+            t("scan_hero_sub", lang),
+            [
+                ("file-image", t("scan_chip_format", lang)),
+                ("lock", t("scan_chip_privacy", lang)),
+            ],
         ),
         unsafe_allow_html=True,
     )
@@ -404,14 +433,14 @@ def render_scanner() -> None:
     render_html(
         section(
             "scan-line",
-            "Upload a leaf photo",
-            "Use a well-lit, close-up image of a single leaf for the best result.",
+            t("scan_section_title", lang),
+            t("scan_section_sub", lang),
         ),
         unsafe_allow_html=True,
     )
 
     uploaded_file = st.file_uploader(
-        "Upload leaf photo (JPG, JPEG, PNG):",
+        t("scan_uploader_label", lang),
         type=["jpg", "jpeg", "png"],
         label_visibility="collapsed",
     )
@@ -420,8 +449,8 @@ def render_scanner() -> None:
         render_html(
             empty_state(
                 "upload-cloud",
-                "No image uploaded yet",
-                "Drag and drop a JPG or PNG leaf photo above, or click Browse files.",
+                t("scan_empty_title", lang),
+                t("scan_empty_sub", lang),
             ),
             unsafe_allow_html=True,
         )
@@ -432,51 +461,59 @@ def render_scanner() -> None:
 
             with col_image:
                 st.image(pil_image, width="stretch")
-                st.caption("Uploaded leaf image")
+                st.caption(t("scan_leaf_caption", lang))
 
             with col_diag:
-                with st.spinner("Analyzing leaf image..."):
-                    result = predict_disease(pil_image)
+                with st.spinner(t("scan_analyzing", lang)):
+                    result = predict_disease(pil_image, lang=lang)
 
-                render_html(diagnosis_card(result), unsafe_allow_html=True)
+                render_html(diagnosis_card(result, lang=lang), unsafe_allow_html=True)
 
                 if result["method"] == "heuristic":
                     render_html(
                         alert(
                             "info",
-                            "How this works",
-                            "This is a deterministic image heuristic, not a validated model. "
-                            "For a reliable diagnosis, consult an agricultural extension officer.",
+                            t("scan_heuristic_title", lang),
+                            t("scan_heuristic_msg", lang),
                         ),
                         unsafe_allow_html=True,
                     )
 
                 render_html(
-                    f'<div class="ag-audio-label">{icon("volume-2", 16)}<span>Listen to the remedy</span></div>',
+                    f'<div class="ag-audio-label">{icon("volume-2", 16)}<span>{t("scan_listen_label", lang)}</span></div>',
                     unsafe_allow_html=True,
                 )
-                audio_summary = (
-                    f"Diagnosis complete. Detected {result['name']} with "
-                    f"{result['confidence']} percent confidence. Recommended remedy: "
-                    f"{result['remedy']}"
-                )
-                render_speech(audio_summary)
+                if lang == "bn":
+                    audio_summary = (
+                        f"{t('scan_audio_prefix', lang)}{result['name']}"
+                        f"{t('scan_audio_conf', lang)}{result['confidence']}"
+                        f"{t('scan_audio_remedy', lang)}{result['remedy']}"
+                    )
+                else:
+                    audio_summary = (
+                        f"{t('scan_audio_prefix', lang)}{result['name']}"
+                        f"{t('scan_audio_conf', lang)}{result['confidence']}"
+                        f"{t('scan_audio_remedy', lang)}{result['remedy']}"
+                    )
+                render_speech(audio_summary, lang=lang)
 
         except Exception as error:
             render_html(
-                alert("error", "Could not process the image", html.escape(str(error))),
+                alert("error", "Error", html.escape(str(error))),
                 unsafe_allow_html=True,
             )
 
     render_html(
         section(
             "store",
-            "Nearby verified dealers",
-            "Authorized shops for certified agrochemicals, seeds and equipment.",
+            t("scan_dealers_title", lang),
+            t("scan_dealers_sub", lang),
         ),
         unsafe_allow_html=True,
     )
-    dealer_cards = "".join(dealer_card(dealer) for dealer in VERIFIED_DEALERS)
+    dealer_cards = "".join(
+        dealer_card(dealer, lang=lang) for dealer in VERIFIED_DEALERS
+    )
     render_html(
         f'<div class="ag-grid ag-grid-3">{dealer_cards}</div>',
         unsafe_allow_html=True,
@@ -487,13 +524,18 @@ def render_scanner() -> None:
 # SECTION 4: VERIFIED DEALER DIRECTORY
 # ==========================================
 def render_dealers() -> None:
+    lang = st.session_state.lang
+
     render_html(
         hero(
             "store",
-            "Verified network",
-            "Find trusted dealers near you",
-            "Search certified suppliers for seeds, fertilizer and crop protection products.",
-            [("shield-check", "Extension verified"), ("package", "Genuine products")],
+            t("dealer_hero_badge", lang),
+            t("dealer_hero_title", lang),
+            t("dealer_hero_sub", lang),
+            [
+                ("shield-check", t("dealer_chip_verified", lang)),
+                ("package", t("dealer_chip_genuine", lang)),
+            ],
         ),
         unsafe_allow_html=True,
     )
@@ -501,42 +543,51 @@ def render_dealers() -> None:
     render_html(
         section(
             "search",
-            "Search the directory",
-            "Find a dealer by name or by the products they stock.",
+            t("dealer_search_title", lang),
+            t("dealer_search_sub", lang),
         ),
         unsafe_allow_html=True,
     )
 
     search_term = st.text_input(
-        "Search dealer or product",
-        placeholder="e.g., Fertilizer, Seeds, Green Valley",
+        t("dealer_search_title", lang),
+        placeholder=t("dealer_search_placeholder", lang),
         label_visibility="collapsed",
     )
 
     needle = search_term.strip().lower()
-    filtered_dealers = [
-        dealer
-        for dealer in VERIFIED_DEALERS
-        if needle in dealer["name"].lower() or needle in dealer["products"].lower()
-    ]
+    filtered_dealers = []
+    for d in VERIFIED_DEALERS:
+        name_bn = d.get("name", "").lower()
+        name_en = d.get("name_en", "").lower()
+        prod_bn = d.get("products", "").lower()
+        prod_en = d.get("products_en", "").lower()
+        if (
+            needle in name_bn
+            or needle in name_en
+            or needle in prod_bn
+            or needle in prod_en
+        ):
+            filtered_dealers.append(d)
 
     if not filtered_dealers:
         render_html(
             empty_state(
                 "search",
-                "No dealers found",
-                "Try a different keyword such as Fertilizer, Seeds, or a dealer name.",
+                t("dealer_empty_title", lang),
+                t("dealer_empty_sub", lang),
             ),
             unsafe_allow_html=True,
         )
     else:
-        noun = "dealer" if len(filtered_dealers) == 1 else "dealers"
         render_html(
             f'<div class="ag-result-count">{icon("badge-check", 15)}'
-            f"<span>{len(filtered_dealers)} verified {noun} found</span></div>",
+            f"<span>{len(filtered_dealers)} {t('dealer_found_count', lang)}</span></div>",
             unsafe_allow_html=True,
         )
-        dealer_cards = "".join(dealer_card(dealer) for dealer in filtered_dealers)
+        dealer_cards = "".join(
+            dealer_card(dealer, lang=lang) for dealer in filtered_dealers
+        )
         render_html(
             f'<div class="ag-grid ag-grid-3">{dealer_cards}</div>',
             unsafe_allow_html=True,
@@ -545,8 +596,8 @@ def render_dealers() -> None:
     render_html(
         alert(
             "success",
-            "Verified network",
-            "All listed dealers are verified by regional agricultural extension officers.",
+            t("dealer_alert_title", lang),
+            t("dealer_alert_msg", lang),
         ),
         unsafe_allow_html=True,
     )
@@ -555,9 +606,6 @@ def render_dealers() -> None:
 # ==========================================
 # ROUTER
 # ==========================================
-if "page" not in st.session_state:
-    st.session_state.page = "dashboard"
-
 render_sidebar()
 
 PAGES = {
