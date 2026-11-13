@@ -5,6 +5,8 @@ and light fuzzy matching, so plurals, transliteration and Bangla keywords
 resolve correctly without needing an external LLM.
 """
 
+from __future__ import annotations
+
 import difflib
 import re
 

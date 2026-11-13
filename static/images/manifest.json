@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "updated": "2026-11-13",
+  "defaults": {
+    "widths": [
+      480,
+      768,
+      1152
+    ],
+    "formats": [
+      "webp",
+      "jpg"
+    ],
+    "aspect": [
+      4,
+      3
+    ]
+  },
+  "categories": {
+    "grain": "paddy",
+    "vegetable": "tomato",
+    "fruit": "mango",
+    "seed": "seeds",
+    "fertilizer": "fertilizer",
+    "equipment": "equipment",
+    "pulse": "lentil",
+    "spice": "chili"
+  },
+  "aliases": {
+    "rice": "paddy",
+    "paddy-rice": "paddy",
+    "aloo": "potato",
+    "peyaj": "onion",
+    "bhutta": "maize",
+    "corn": "maize",
+    "seed": "seeds",
+    "fertiliser": "fertilizer",
+    "tools": "equipment",
+    "tool": "equipment",
+    "knapsack-sprayer": "sprayer",
+    "chilli": "chili",
+    "chillies": "chili",
+    "lentils": "lentil",
+    "brinjal": "eggplant",
+    "aubergine": "eggplant"
+  },
+  "gallery": {
+    "paddy": [
+      "paddy",
+      "wheat"
+    ],
+    "potato": [
+      "potato",
+      "eggplant"
+    ],
+    "onion": [
+      "onion",
+      "chili"
+    ],
+    "maize": [
+      "maize",
+      "wheat"
+    ],
+    "seeds": [
+      "seeds",
+      "lentil"
+    ],
+    "fertilizer": [
+      "fertilizer"
+    ],
+    "equipment": [
+      "equipment",
+      "sprayer"
+    ],
+    "tomato": [
+      "tomato",
+      "chili"
+    ],
+    "mango": [
+      "mango",
+      "guava"
+    ]
+  },
+  "assets": {
+    "paddy": {
+      "file": "products/paddy",
+      "alt": {
+        "bn": "ধান (পাসি) চালের দানা",
+        "en": "Raw paddy rice grains"
+      },
+      "category": "grain",
+      "credit": "cookbookman17",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3ABasmati_Rice_India%2C_raw.jpg",
+      "color": "#c59959",
+      "width": 1152,
+      "height": 864
+    },
+    "potato": {
+      "file": "products/potato",
+      "alt": {
+        "bn": "গোল আলুর তাজা কন্দ",
+        "en": "Fresh potatoes"
+      },
+      "category": "vegetable",
+      "credit": "Scott Bauer, USDA ARS",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File%3APatates.jpg",
+      "color": "#995641",
+      "width": 1152,
+      "height": 864
+    },
+    "onion": {
+      "file": "products/onion",
+      "alt": {
+        "bn": "দেশি লাল পেঁয়াজ",
+        "en": "Red onions"
+      },
+      "category": "vegetable",
+      "credit": "Svklimkin",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3ARed_onions_11.jpg",
+      "color": "#856052",
+      "width": 1152,
+      "height": 864
+    },
+    "maize": {
+      "file": "products/maize",
+      "alt": {
+        "bn": "ভুট্টার হলুদ কাণ্ড",
+        "en": "Yellow maize cob"
+      },
+      "category": "grain",
+      "credit": "Nutrition, Food Safety & Health",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File%3ACorn_on_the_cob_%28sweet_corn%29.jpg",
+      "color": "#a08146",
+      "width": 1152,
+      "height": 864
+    },
+    "wheat": {
+      "file": "products/wheat",
+      "alt": {
+        "bn": "গমের দানা",
+        "en": "Wheat grains"
+      },
+      "category": "grain",
+      "credit": "Raman Deep",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3AGrains_of_wheat_01.jpg",
+      "color": "#88806e",
+      "width": 1152,
+      "height": 864
+    },
+    "seeds": {
+      "file": "products/seeds",
+      "alt": {
+        "bn": "বিভিন্ন ফসলের বীজের নমুনা",
+        "en": "Assorted crop seeds"
+      },
+      "category": "seed",
+      "credit": "Alexander Klepnev",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3A%D0%A0%D0%B0%D0%B7%D0%BD%D0%BE%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%B8%D0%B5_%D1%81%D0%B5%D0%BC%D1%8F%D0%BD.jpg",
+      "color": "#39342c",
+      "width": 1152,
+      "height": 864
+    },
+    "fertilizer": {
+      "file": "products/fertilizer",
+      "alt": {
+        "bn": "সারদানা (ডিএপি)",
+        "en": "Fertilizer granules"
+      },
+      "category": "fertilizer",
+      "credit": "Suyash Dwivedi",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3ADAP_%28Diammonium_Phosphate%29_Granules_%283%29.jpg",
+      "color": "#bbbaba",
+      "width": 1152,
+      "height": 864
+    },
+    "equipment": {
+      "file": "products/equipment",
+      "alt": {
+        "bn": "কৃষি কাজে ব্যবহৃত হাতিয়ার",
+        "en": "Farming hand tools"
+      },
+      "category": "equipment",
+      "credit": "SpitfireTally-ho! / Spitfire at en.wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3AGarden_tools.jpg",
+      "color": "#8a7f7d",
+      "width": 1152,
+      "height": 864
+    },
+    "sprayer": {
+      "file": "products/sprayer",
+      "alt": {
+        "bn": "পিঠে বহনযোগ্য স্প্রে মেশিন",
+        "en": "Knapsack sprayer"
+      },
+      "category": "equipment",
+      "credit": "Véronique PAGNIER",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3ASulfateuse.jpg",
+      "color": "#b1b0a8",
+      "width": 1152,
+      "height": 864
+    },
+    "tomato": {
+      "file": "products/tomato",
+      "alt": {
+        "bn": "পাকা টমেটো",
+        "en": "Ripe tomatoes"
+      },
+      "category": "vegetable",
+      "credit": "Softeis",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File%3ATomato_je.jpg",
+      "color": "#e1a8a3",
+      "width": 1152,
+      "height": 864
+    },
+    "mango": {
+      "file": "products/mango",
+      "alt": {
+        "bn": "পাকা আম",
+        "en": "Ripe mangoes"
+      },
+      "category": "fruit",
+      "credit": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3AMangos_-_single_and_halved.jpg",
+      "color": "#a98960",
+      "width": 1152,
+      "height": 864
+    },
+    "cauliflower": {
+      "file": "products/cauliflower",
+      "alt": {
+        "bn": "তাজা ফুলকপি",
+        "en": "Fresh cauliflower"
+      },
+      "category": "vegetable",
+      "credit": "Coyau",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3AChou-fleur_02.jpg",
+      "color": "#c6c2b1",
+      "width": 1152,
+      "height": 864
+    },
+    "chili": {
+      "file": "products/chili",
+      "alt": {
+        "bn": "লাল ও সবুজ মরিচ",
+        "en": "Red and green chillies"
+      },
+      "category": "spice",
+      "credit": "Takeaway",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3AMadame_Jeanette_and_other_chillies.jpg",
+      "color": "#d6bb8f",
+      "width": 1152,
+      "height": 864
+    },
+    "lentil": {
+      "file": "products/lentil",
+      "alt": {
+        "bn": "বিভিন্ন ধরনের ডাল",
+        "en": "Three types of lentils"
+      },
+      "category": "pulse",
+      "credit": "User:Justinc",
+      "license": "CC BY-SA 2.5",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File%3A3_types_of_lentil.png",
+      "color": "#a69172",
+      "width": 1152,
+      "height": 864
+    },
+    "guava": {
+      "file": "products/guava",
+      "alt": {
+        "bn": "পেয়ারা (গোলাপি শাঁস)",
+        "en": "Guava with pink flesh"
+      },
+      "category": "fruit",
+      "credit": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3AGuava_pink_fruit.jpg",
+      "color": "#c0aa89",
+      "width": 1152,
+      "height": 864
+    },
+    "eggplant": {
+      "file": "products/eggplant",
+      "alt": {
+        "bn": "বেগুন",
+        "en": "Eggplant"
+      },
+      "category": "vegetable",
+      "credit": "Joydeep",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3ASolanum_melongena_24_08_2012_%281%29.JPG",
+      "color": "#758f48",
+      "width": 1152,
+      "height": 864
+    }
+  }
+}

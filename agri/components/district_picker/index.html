@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>District picker</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+  :root{
+    --agp-text:#f0fbf4;
+    --agp-text-soft:#dcefe3;
+    --agp-muted:#9fc6ae;
+    --agp-muted-2:#83b699;
+    --agp-primary:#22c55e;
+    --agp-primary-2:#16a34a;
+    --agp-primary-soft:rgba(34,197,94,.16);
+    --agp-border:rgba(255,255,255,.12);
+    --agp-border-strong:rgba(74,222,128,.45);
+    --agp-radius:12px;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;background:transparent;overflow:hidden;
+    font-family:'Hind Siliguri','Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:var(--agp-text);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .agp-root{
+    width:100%;max-width:100%;overflow-x:clip;
+    display:flex;flex-direction:column;gap:0;
+  }
+
+  /* ---------------- trigger ---------------- */
+  .agp-trigger{
+    -webkit-appearance:none;appearance:none;
+    width:100%;min-height:2.85rem;
+    display:flex;align-items:center;gap:.65rem;
+    padding:.55rem .9rem;
+    margin:0;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:var(--agp-radius);
+    color:var(--agp-text);
+    font:inherit;font-size:.95rem;font-weight:700;letter-spacing:.01em;
+    text-align:left;cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.14);
+    transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .agp-trigger:hover{
+    background:rgba(255,255,255,.13);
+    border-color:rgba(74,222,128,.55);
+    box-shadow:0 0 0 3px rgba(34,197,94,.14);
+  }
+  .agp-trigger:focus-visible{
+    outline:3px solid rgba(22,163,74,.5);
+    outline-offset:2px;
+  }
+  .agp-trigger[aria-expanded="true"]{
+    border-color:rgba(74,222,128,.6);
+    background:rgba(255,255,255,.11);
+  }
+  .agp-trigger-icon{
+    display:inline-flex;flex:0 0 auto;color:#8fd6a8;
+    transition:color .18s ease;
+  }
+  .agp-trigger[aria-expanded="true"] .agp-trigger-icon{color:#6ee7a0;}
+  .agp-trigger-label{
+    flex:1 1 auto;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    line-height:1.35;
+  }
+  .agp-chevron{
+    width:7px;height:7px;flex:0 0 auto;margin-left:.15rem;
+    border-right:2px solid #8fd6a8;border-bottom:2px solid #8fd6a8;
+    transform:rotate(45deg) translateY(-2px);
+    transition:transform .2s ease;
+  }
+  .agp-trigger[aria-expanded="true"] .agp-chevron{
+    transform:rotate(-135deg) translateY(-2px);
+  }
+
+  /* ---------------- panel ---------------- */
+  .agp-panel{
+    margin-top:.4rem;
+    padding:.55rem;
+    background:linear-gradient(180deg,rgba(18,62,40,.98),rgba(9,42,26,.98));
+    border:1px solid var(--agp-border);
+    border-radius:14px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 32px rgba(0,0,0,.32);
+    transform-origin:top center;
+  }
+  .agp-panel[hidden]{display:none;}
+  .agp-panel.is-open{animation:agpIn .18s cubic-bezier(.2,.8,.2,1) both;}
+  .agp-panel.is-closing{animation:agpOut .13s ease both;}
+
+  @keyframes agpIn{
+    from{opacity:0;transform:translateY(-6px) scale(.99);}
+    to{opacity:1;transform:none;}
+  }
+  @keyframes agpOut{
+    from{opacity:1;transform:none;}
+    to{opacity:0;transform:translateY(-4px) scale(.995);}
+  }
+
+  /* ---------------- search ---------------- */
+  .agp-search{
+    display:flex;align-items:center;gap:.5rem;
+    height:2.5rem;padding:0 .6rem;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:10px;
+    transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .agp-search:focus-within{
+    background:rgba(255,255,255,.09);
+    border-color:rgba(74,222,128,.6);
+    box-shadow:0 0 0 3px rgba(34,197,94,.16);
+  }
+  .agp-search-icon{display:inline-flex;flex:0 0 auto;color:#8fd6a8;}
+  .agp-search input{
+    flex:1 1 auto;min-width:0;width:100%;
+    border:0;outline:0;background:transparent;padding:0;margin:0;
+    color:var(--agp-text);font:inherit;font-size:.875rem;font-weight:500;
+    line-height:1.4;
+  }
+  .agp-search input::placeholder{color:#86ad97;opacity:1;}
+  .agp-search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none;}
+  .agp-clear{
+    -webkit-appearance:none;appearance:none;
+    display:inline-flex;align-items:center;justify-content:center;
+    flex:0 0 auto;width:1.35rem;height:1.35rem;padding:0;
+    border:0;border-radius:999px;background:rgba(255,255,255,.1);
+    color:#b7d9c4;cursor:pointer;
+    transition:background .15s ease,color .15s ease;
+  }
+  .agp-clear:hover{background:rgba(255,255,255,.2);color:#fff;}
+  .agp-clear[hidden]{display:none;}
+
+  /* ---------------- list ---------------- */
+  .agp-list{
+    max-height:16.75rem;
+    overflow-y:auto;overflow-x:hidden;
+    overscroll-behavior:contain;
+    margin-top:.45rem;
+    padding:0 .1rem .1rem 0;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(110,231,160,.4) transparent;
+  }
+  .agp-list::-webkit-scrollbar{width:6px;}
+  .agp-list::-webkit-scrollbar-track{background:transparent;}
+  .agp-list::-webkit-scrollbar-thumb{
+    background:rgba(110,231,160,.32);border-radius:999px;
+  }
+  .agp-list::-webkit-scrollbar-thumb:hover{background:rgba(110,231,160,.5);}
+
+  .agp-section{margin-top:.55rem;}
+  .agp-section:first-child{margin-top:.15rem;}
+  .agp-section[hidden]{display:none;}
+
+  .agp-section-head{
+    display:flex;align-items:center;gap:.35rem;
+    padding:.1rem .45rem .3rem;
+    color:#8fc7a4;
+    font-size:.66rem;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;line-height:1.4;
+  }
+  .agp-section-head svg{flex:0 0 auto;color:#6ee7a0;opacity:.9;}
+
+  .agp-option{
+    -webkit-appearance:none;appearance:none;
+    display:grid;grid-template-columns:1rem minmax(0,1fr) auto;
+    align-items:center;gap:.55rem;
+    width:100%;min-height:2.4rem;
+    padding:.35rem .45rem;
+    margin:1px 0;
+    background:transparent;
+    border:1px solid transparent;
+    border-radius:9px;
+    color:var(--agp-text-soft);
+    font:inherit;font-size:.875rem;font-weight:600;line-height:1.35;
+    text-align:left;cursor:pointer;
+    transition:background .14s ease,border-color .14s ease,color .14s ease;
+  }
+  .agp-option:hover{
+    background:rgba(255,255,255,.08);
+    border-color:rgba(74,222,128,.22);
+    color:#fff;
+  }
+  .agp-option:focus-visible{
+    outline:3px solid rgba(22,163,74,.5);
+    outline-offset:1px;
+  }
+  .agp-option[hidden]{display:none;}
+  .agp-option[aria-pressed="true"]{
+    background:var(--agp-primary-soft);
+    border-color:rgba(74,222,128,.4);
+    color:#ffffff;
+  }
+  .agp-option[aria-pressed="true"] .agp-option-sub{color:#b7e8c8;}
+
+  .agp-check{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:1rem;height:1rem;color:#6ee7a0;
+    visibility:hidden;
+  }
+  .agp-option[aria-pressed="true"] .agp-check{visibility:visible;}
+
+  .agp-option-main{
+    min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .agp-option-sub{
+    font-size:.7rem;font-weight:500;letter-spacing:.01em;
+    color:#86ad97;white-space:nowrap;
+    max-width:48%;overflow:hidden;text-overflow:ellipsis;
+  }
+
+  /* ---------------- empty state ---------------- */
+  .agp-empty{
+    display:flex;flex-direction:column;align-items:center;gap:.25rem;
+    padding:1.35rem .8rem 1.1rem;
+    text-align:center;color:var(--agp-muted);
+  }
+  .agp-empty[hidden]{display:none;}
+  .agp-empty svg{color:#6ee7a0;opacity:.8;margin-bottom:.15rem;}
+  .agp-empty b{font-size:.85rem;font-weight:700;color:#e8f7ee;line-height:1.45;}
+  .agp-empty span{font-size:.74rem;line-height:1.5;color:#8fb9a0;}
+
+  .agp-sr{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+
+  /* Touch devices: comfortable 44px targets regardless of iframe width. */
+  @media (pointer:coarse){
+    .agp-trigger{min-height:3rem;font-size:1rem;}
+    .agp-search{height:2.75rem;}
+    .agp-search input{font-size:.9375rem;}
+    .agp-option{min-height:2.75rem;font-size:.9375rem;}
+    .agp-option-sub{font-size:.75rem;}
+    .agp-clear{width:1.6rem;height:1.6rem;}
+  }
+</style>
+</head>
+<body>
+  <div class="agp-root" id="agp-root">
+    <button type="button" class="agp-trigger" id="agp-trigger" aria-expanded="false" aria-controls="agp-panel">
+      <span class="agp-trigger-icon" id="agp-trigger-icon" aria-hidden="true"></span>
+      <span class="agp-trigger-label" id="agp-trigger-label"></span>
+      <span class="agp-chevron" aria-hidden="true"></span>
+    </button>
+
+    <div class="agp-panel" id="agp-panel" hidden>
+      <div class="agp-search">
+        <span class="agp-search-icon" aria-hidden="true" id="agp-search-icon"></span>
+        <input id="agp-search" type="search" autocomplete="off" autocapitalize="off"
+               spellcheck="false" aria-controls="agp-list" />
+        <button type="button" class="agp-clear" id="agp-clear" hidden aria-label="Clear search">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="agp-list" id="agp-list" role="group"></div>
+
+      <div class="agp-empty" id="agp-empty" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>
+        </svg>
+        <b id="agp-empty-title"></b>
+        <span id="agp-empty-body"></span>
+      </div>
+    </div>
+
+    <div class="agp-sr" id="agp-status" role="status" aria-live="polite"></div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  var ICONS = {
+    pin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>',
+    search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>',
+    map: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>',
+    check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+  };
+
+  var root = document.getElementById("agp-root");
+  var trigger = document.getElementById("agp-trigger");
+  var triggerLabel = document.getElementById("agp-trigger-label");
+  var panel = document.getElementById("agp-panel");
+  var search = document.getElementById("agp-search");
+  var clearBtn = document.getElementById("agp-clear");
+  var list = document.getElementById("agp-list");
+  var empty = document.getElementById("agp-empty");
+  var emptyTitle = document.getElementById("agp-empty-title");
+  var emptyBody = document.getElementById("agp-empty-body");
+  var status = document.getElementById("agp-status");
+
+  document.getElementById("agp-trigger-icon").innerHTML = ICONS.pin;
+  document.getElementById("agp-search-icon").innerHTML = ICONS.search;
+
+  var args = {};
+  var isOpen = false;
+  var closeTimer = null;
+  var lastHeight = -1;
+  var currentSelected = null;
+  var lastPayloadSignature = null;
+
+  /* ------------------------------------------------------------------ */
+  /* Streamlit message protocol                                          */
+  /* ------------------------------------------------------------------ */
+  function send(type, payload) {
+    var msg = { isStreamlitMessage: true, type: type };
+    if (payload) {
+      for (var key in payload) {
+        if (Object.prototype.hasOwnProperty.call(payload, key)) msg[key] = payload[key];
+      }
+    }
+    window.parent.postMessage(msg, "*");
+  }
+
+  function setFrameHeight() {
+    var height = Math.ceil(root.getBoundingClientRect().height) + 1;
+    if (height !== lastHeight) {
+      lastHeight = height;
+      send("streamlit:setFrameHeight", { height: height });
+    }
+  }
+
+  function setValue(value) {
+    send("streamlit:setComponentValue", { value: value, dataType: "json" });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Rendering                                                           */
+  /* ------------------------------------------------------------------ */
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function render(nextArgs) {
+    var payload = nextArgs || {};
+
+    // Streamlit re-sends the render message whenever the iframe height changes.
+    // Ignore those repeats so an open panel, typed query and focus survive.
+    var signature;
+    try {
+      signature = JSON.stringify(payload);
+    } catch (err) {
+      signature = String(Math.random());
+    }
+    if (signature === lastPayloadSignature) {
+      setFrameHeight();
+      return;
+    }
+    lastPayloadSignature = signature;
+
+    args = payload;
+    var labels = args.labels || {};
+
+    triggerLabel.textContent = (args.trigger && args.trigger.label) || "";
+    trigger.setAttribute("aria-label", (args.trigger && args.trigger.aria) || triggerLabel.textContent);
+    search.placeholder = labels.placeholder || "";
+    search.setAttribute("aria-label", labels.search || labels.placeholder || "Search");
+    clearBtn.setAttribute("aria-label", labels.clear || "Clear search");
+    emptyTitle.textContent = labels.emptyTitle || "";
+    emptyBody.textContent = labels.emptyBody || "";
+
+    currentSelected = args.selected || null;
+    document.documentElement.lang = args.lang || "bn";
+
+    list.innerHTML = "";
+    var sections = args.sections || [];
+    for (var s = 0; s < sections.length; s++) {
+      var section = sections[s];
+      var wrap = el("div", "agp-section");
+
+      var head = el("div", "agp-section-head");
+      head.innerHTML = ICONS.map;
+      head.appendChild(el("span", null, section.label || ""));
+      wrap.appendChild(head);
+
+      var items = section.items || [];
+      for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+        var option = el("button", "agp-option");
+        option.type = "button";
+        option.setAttribute("aria-pressed", item.value === currentSelected ? "true" : "false");
+        option.dataset.value = item.value;
+        option.dataset.search = (item.search || "").toLowerCase();
+
+        var check = el("span", "agp-check");
+        check.innerHTML = ICONS.check;
+        option.appendChild(check);
+        option.appendChild(el("span", "agp-option-main", item.label || ""));
+        if (item.secondary) {
+          option.appendChild(el("span", "agp-option-sub", item.secondary));
+        }
+
+        option.addEventListener("click", onOptionClick);
+        option.addEventListener("keydown", onOptionKeydown);
+        wrap.appendChild(option);
+      }
+
+      list.appendChild(wrap);
+    }
+
+    search.value = "";
+    clearBtn.hidden = true;
+    empty.hidden = true;
+    list.hidden = false;
+    status.textContent = "";
+
+    closePanel(true);
+    setFrameHeight();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Open / close                                                        */
+  /* ------------------------------------------------------------------ */
+  function openPanel() {
+    if (isOpen) return;
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+    panel.classList.remove("is-closing");
+    panel.hidden = false;
+    panel.classList.add("is-open");
+    trigger.setAttribute("aria-expanded", "true");
+    isOpen = true;
+    setFrameHeight();
+    window.requestAnimationFrame(function () {
+      try { search.focus({ preventScroll: true }); } catch (err) { search.focus(); }
+    });
+  }
+
+  function closePanel(immediate) {
+    if (!isOpen) {
+      panel.hidden = true;
+      panel.classList.remove("is-open", "is-closing");
+      trigger.setAttribute("aria-expanded", "false");
+      return;
+    }
+    isOpen = false;
+    trigger.setAttribute("aria-expanded", "false");
+    panel.classList.remove("is-open");
+    panel.classList.add("is-closing");
+
+    if (closeTimer) window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(function () {
+      panel.hidden = true;
+      panel.classList.remove("is-closing");
+      closeTimer = null;
+      setFrameHeight();
+    }, immediate ? 0 : 130);
+
+    if (immediate) {
+      panel.hidden = true;
+      panel.classList.remove("is-closing");
+    }
+    setFrameHeight();
+  }
+
+  function togglePanel() {
+    if (isOpen) {
+      closePanel(false);
+      trigger.focus();
+    } else {
+      openPanel();
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Selection                                                           */
+  /* ------------------------------------------------------------------ */
+  function selectOption(value) {
+    if (!value) return;
+    currentSelected = value;
+    var options = list.querySelectorAll(".agp-option");
+    for (var i = 0; i < options.length; i++) {
+      options[i].setAttribute(
+        "aria-pressed",
+        options[i].dataset.value === value ? "true" : "false"
+      );
+    }
+    setValue({ value: value });
+    closePanel(true);
+    trigger.focus();
+  }
+
+  function onOptionClick(event) {
+    selectOption(event.currentTarget.dataset.value);
+  }
+
+  function visibleOptions() {
+    return Array.prototype.filter.call(
+      list.querySelectorAll(".agp-option"),
+      function (node) { return !node.hidden; }
+    );
+  }
+
+  function onOptionKeydown(event) {
+    var options = visibleOptions();
+    var index = options.indexOf(event.currentTarget);
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      var next = event.key === "ArrowDown" ? index + 1 : index - 1;
+      if (next >= options.length) next = 0;
+      if (next < 0) next = options.length - 1;
+      if (options[next]) options[next].focus();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      closePanel(false);
+      trigger.focus();
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      if (options[0]) options[0].focus();
+    } else if (event.key === "End") {
+      event.preventDefault();
+      if (options[options.length - 1]) options[options.length - 1].focus();
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Live search                                                         */
+  /* ------------------------------------------------------------------ */
+  function applyFilter() {
+    var term = search.value.trim().toLowerCase();
+    var sections = list.querySelectorAll(".agp-section");
+    var visible = 0;
+    for (var s = 0; s < sections.length; s++) {
+      var section = sections[s];
+      var options = section.querySelectorAll(".agp-option");
+      var sectionMatches = 0;
+      for (var i = 0; i < options.length; i++) {
+        var option = options[i];
+        var match = !term || option.dataset.search.indexOf(term) !== -1;
+        option.hidden = !match;
+        if (match) sectionMatches++;
+      }
+      section.hidden = sectionMatches === 0;
+      visible += sectionMatches;
+    }
+
+    var hasResults = visible > 0;
+    list.hidden = !hasResults;
+    empty.hidden = hasResults;
+    clearBtn.hidden = term.length === 0;
+
+    var labels = args.labels || {};
+    if (!hasResults && term) {
+      status.textContent = (labels.emptyTitle || "No results") + ". " + (labels.emptyBody || "");
+    } else if (term) {
+      status.textContent = (labels.results || "{n} results").replace("{n}", localizeCount(visible));
+    } else {
+      status.textContent = "";
+    }
+
+    setFrameHeight();
+  }
+
+  function localizeCount(value) {
+    var text = String(value);
+    if (args.lang !== "bn") return text;
+    return text.replace(/[0-9]/g, function (digit) {
+      return "০১২৩৪৫৬৭৮৯"[Number(digit)];
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Events                                                              */
+  /* ------------------------------------------------------------------ */
+  trigger.addEventListener("click", togglePanel);
+  trigger.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      openPanel();
+    }
+  });
+
+  search.addEventListener("input", applyFilter);
+  search.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closePanel(false);
+      trigger.focus();
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      var options = visibleOptions();
+      if (options.length) {
+        event.preventDefault();
+        options[event.key === "ArrowDown" ? 0 : options.length - 1].focus();
+      }
+    } else if (event.key === "Enter") {
+      var first = visibleOptions()[0];
+      if (first) {
+        event.preventDefault();
+        selectOption(first.dataset.value);
+      }
+    }
+  });
+
+  clearBtn.addEventListener("click", function () {
+    search.value = "";
+    applyFilter();
+    search.focus();
+  });
+
+  // Close when the user clicks anywhere in the surrounding Streamlit app.
+  // "click" (not pointerdown) so the outside click is never swallowed by the
+  // iframe shrinking under the cursor.
+  try {
+    window.parent.document.addEventListener(
+      "click",
+      function () { if (isOpen) closePanel(false); },
+      true
+    );
+  } catch (err) { /* sandboxed parent: ignore */ }
+
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(setFrameHeight).observe(root);
+  }
+
+  window.addEventListener("message", function (event) {
+    if (event.data && event.data.type === "streamlit:render") {
+      var incoming = event.data.args || {};
+      render(incoming.payload || incoming);
+    }
+  });
+
+  send("streamlit:componentReady", { apiVersion: 1 });
+  setFrameHeight();
+})();
+</script>
+</body>
+</html>

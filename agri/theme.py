@@ -1,31 +1,42 @@
-"""Design system: global CSS + reusable HTML components with localization support."""
+"""Design system: global CSS + reusable HTML components for Concept 1 (Modern Bio-Agri)."""
+
+from __future__ import annotations
 
 import html
 import math
+from typing import Optional
 
 from .icons import icon
-from .i18n import t
+from .i18n import t, to_bangla_digits
+from .illustrations import illustration
+from .media import picture
 
 
 THEME_CSS = """
-@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root{
-  --ag-bg:#f5f8f4;
+  --ag-bg:#f3f7f2;
+  --ag-bg-subtle:#e9f3e7;
   --ag-surface:#ffffff;
-  --ag-surface-2:#eef5ec;
-  --ag-text:#0b1f16;
-  --ag-muted:#5b6b62;
-  --ag-border:#e2ece0;
+  --ag-surface-2:#eaf3e8;
+  --ag-text:#0d2818;
+  --ag-muted:#4f6d5b;
+  --ag-border:#dae7d8;
+  --ag-border-hover:#b8d6b5;
   --ag-primary:#15803d;
   --ag-primary-2:#16a34a;
   --ag-primary-soft:#dcfce7;
+  --ag-primary-glow:rgba(22,163,74,0.22);
   --ag-accent:#f59e0b;
+  --ag-accent-glow:rgba(245,158,11,0.20);
   --ag-danger:#dc2626;
-  --ag-radius:18px;
-  --ag-shadow-sm:0 1px 2px rgba(11,31,22,.06);
-  --ag-shadow-md:0 10px 30px rgba(11,31,22,.08);
-  --ag-shadow-lg:0 24px 60px rgba(11,31,22,.16);
+  --ag-radius:16px;
+  --ag-radius-sm:10px;
+  --ag-radius-lg:22px;
+  --ag-shadow-sm:0 2px 8px rgba(13,40,24,.05);
+  --ag-shadow-md:0 12px 32px rgba(13,40,24,.08);
+  --ag-shadow-lg:0 24px 60px rgba(13,40,24,.12);
 }
 
 html, body, .stApp, [data-testid="stAppViewContainer"]{
@@ -34,8 +45,8 @@ html, body, .stApp, [data-testid="stAppViewContainer"]{
 }
 .stApp{
   background:
-    radial-gradient(1100px 520px at 105% -5%, rgba(34,197,94,.12), transparent 60%),
-    radial-gradient(900px 480px at -10% 8%, rgba(132,204,22,.12), transparent 55%),
+    radial-gradient(1100px 520px at 105% -5%, rgba(22,163,74,.10), transparent 60%),
+    radial-gradient(900px 480px at -10% 8%, rgba(245,158,11,.08), transparent 55%),
     var(--ag-bg);
 }
 [data-testid="stHeader"]{background:transparent;}
@@ -43,28 +54,54 @@ html, body, .stApp, [data-testid="stAppViewContainer"]{
 #MainMenu, footer{visibility:hidden;}
 [data-testid="stAppDeployButton"]{display:none !important;}
 .block-container{
-  padding-top:1.5rem;
+  padding-top:1.2rem;
   padding-bottom:3.5rem;
-  max-width:1180px;
-  animation:agFadeUp .4s ease both;
+  max-width:1220px;
+  animation:agFadeUp .35s ease both;
 }
 [data-testid="stVerticalBlock"]{gap:.9rem;}
 [data-testid="stHorizontalBlock"]{gap:1rem;}
 [data-testid="stCaptionContainer"]{color:var(--ag-muted) !important;}
 
 /* ---------- animations ---------- */
-@keyframes agFadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+@keyframes agFadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
 @keyframes agFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
-@keyframes agGradient{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
-@keyframes agPulse{0%,100%{opacity:.6;transform:scale(.95);}50%{opacity:1;transform:scale(1.05);}}
+@keyframes agPulse{0%,100%{opacity:.6;transform:scale(.96);}50%{opacity:1;transform:scale(1.04);}}
 @keyframes agSpin{to{transform:rotate(360deg);}}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{
-    animation-duration:.001ms !important;
-    animation-iteration-count:1 !important;
-    transition-duration:.001ms !important;
-    scroll-behavior:auto !important;
-  }
+
+@keyframes aiOrbFloat{
+  0%,100%{transform:scale(1) translateY(0);filter:hue-rotate(0deg);}
+  50%{transform:scale(1.06) translateY(-5px);filter:hue-rotate(25deg);}
+}
+@keyframes aiRingSpin{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+@keyframes aiRingSpinRev{
+  from{transform:rotate(360deg);}
+  to{transform:rotate(0deg);}
+}
+@keyframes aiOrbListen{
+  0%{transform:scale(1.02);}
+  100%{transform:scale(1.20);}
+}
+@keyframes aiOrbProcess{
+  0%{transform:rotate(0deg) scale(1.04);}
+  50%{transform:rotate(180deg) scale(0.96);}
+  100%{transform:rotate(360deg) scale(1.04);}
+}
+@keyframes aiOrbSpeak{
+  0%{transform:scale(0.97) rotate(-4deg);}
+  100%{transform:scale(1.15) rotate(4deg);}
+}
+@keyframes aiOrbShake{
+  0%,100%{transform:translateX(0);}
+  25%{transform:translateX(-6px);}
+  75%{transform:translateX(6px);}
+}
+@keyframes laserSweep{
+  0%,100%{top:8%;}
+  50%{top:90%;}
 }
 
 /* ---------- accessibility ---------- */
@@ -75,7 +112,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* ---------- sidebar ---------- */
 [data-testid="stSidebar"]{
-  background:linear-gradient(180deg,#062b1c 0%,#0a3a26 45%,#0e4a30 100%);
+  background:linear-gradient(180deg,#072e1b 0%,#0c3b24 45%,#114b2e 100%);
   border-right:1px solid rgba(255,255,255,.08);
 }
 [data-testid="stSidebar"] [data-testid="stSidebarContent"]{padding-top:.6rem;}
@@ -83,13 +120,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 [data-testid="stSidebar"] *{color:#e9f6ee;}
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p{color:#b9dcc7;}
 
-.ag-brand{display:flex;align-items:center;gap:.7rem;padding:.3rem .25rem 1.1rem;}
+.ag-brand{display:flex;align-items:center;gap:.75rem;padding:.3rem .25rem 1.2rem;}
 .ag-logo{
   width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
-  color:#052e16;background:linear-gradient(135deg,#4ade80,#22c55e);
-  box-shadow:0 10px 24px rgba(34,197,94,.38);
+  color:#ffffff;background:linear-gradient(135deg,#16a34a,#15803d);
+  box-shadow:0 8px 22px rgba(22,163,74,.4);
 }
-.ag-brand-name{font-weight:800;font-size:1.15rem;letter-spacing:.2px;color:#fff;line-height:1.2;}
+.ag-brand-name{font-weight:800;font-size:1.15rem;letter-spacing:-.01em;color:#fff;line-height:1.2;}
 .ag-brand-sub{font-size:.78rem;color:#a7d7b9;letter-spacing:.02em;}
 
 [data-testid="stSidebar"] .stButton > button,
@@ -153,7 +190,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* ---------- hero ---------- */
 .ag-hero{
-  background:linear-gradient(135deg,#0d4529 0%,#145a37 60%,#1b6f44 100%);
+  background:linear-gradient(135deg,#0c4427 0%,#135d36 60%,#197444 100%);
   border-radius:24px;
   padding:2rem 2.25rem;
   color:#ffffff;
@@ -166,7 +203,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   content:"";
   position:absolute;
   right:-60px;top:-60px;
-  width:260px;height:260px;
+  width:280px;height:280px;
   background:radial-gradient(circle,rgba(74,222,128,.28),transparent 70%);
   border-radius:50%;
   pointer-events:none;
@@ -224,7 +261,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   display:flex;flex-direction:column;justify-content:space-between;
   transition:transform .18s ease, box-shadow .18s ease;
 }
-.ag-stat:hover{transform:translateY(-3px);box-shadow:var(--ag-shadow-md);}
+.ag-stat:hover{transform:translateY(-3px);box-shadow:var(--ag-shadow-md);border-color:var(--ag-border-hover);}
 .ag-stat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.55rem;}
 .ag-stat-label{font-size:.84rem;font-weight:600;color:var(--ag-muted);}
 .ag-stat-icon{
@@ -245,21 +282,121 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .ag-delta.down{background:#fee2e2;color:#b91c1c;}
 .ag-delta.neutral{background:#f1f5f9;color:#475569;}
 
+/* ---------- responsive pictures ---------- */
+.ag-picture{
+  display:block;position:relative;overflow:hidden;
+  width:100%;height:100%;
+  background:var(--ag-surface-2);
+}
+.ag-picture img{
+  display:block;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  transition:transform .5s cubic-bezier(.2,.7,.3,1);
+}
+.ag-picture-fallback{display:grid;place-items:center;}
+
 /* ---------- market card ---------- */
 .ag-market{
   background:var(--ag-surface);
   border:1px solid var(--ag-border);
   border-radius:var(--ag-radius);
-  padding:1.15rem;
   box-shadow:var(--ag-shadow-sm);
-  transition:transform .18s ease, box-shadow .18s ease;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
-.ag-market:hover{transform:translateY(-3px);box-shadow:var(--ag-shadow-md);}
-.ag-market-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem;}
-.ag-market-name{font-weight:700;font-size:.95rem;color:var(--ag-text);display:flex;align-items:center;gap:.4rem;}
-.ag-market-price{font-size:1.45rem;font-weight:800;color:var(--ag-text);letter-spacing:-.01em;}
-.ag-market-price span{font-size:.75rem;font-weight:600;color:var(--ag-muted);}
-.ag-spark{margin-top:.6rem;width:100%;height:34px;display:block;}
+.ag-market:hover{transform:translateY(-4px);box-shadow:var(--ag-shadow-md);border-color:var(--ag-border-hover);}
+.ag-market:hover .ag-picture img{transform:scale(1.045);}
+.ag-market-media{position:relative;aspect-ratio:16/10;background:var(--ag-surface-2);}
+.ag-market-media .ag-picture{position:absolute;inset:0;}
+.ag-market-media::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,20,11,0) 42%,rgba(4,20,11,.46) 100%);
+}
+.ag-market-chip{
+  position:absolute;left:.7rem;bottom:.7rem;z-index:2;
+  display:inline-flex;align-items:center;gap:.28rem;
+  padding:.22rem .55rem;border-radius:999px;
+  background:rgba(255,255,255,.93);color:#14532d;
+  font-size:.7rem;font-weight:700;letter-spacing:.02em;
+  box-shadow:0 2px 8px rgba(4,20,11,.2);
+  backdrop-filter:blur(6px);
+}
+.ag-market-body{padding:.95rem 1rem 1rem;display:flex;flex-direction:column;gap:.3rem;flex:1;}
+.ag-market-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.55rem;}
+.ag-market-name{font-weight:800;font-size:1rem;color:var(--ag-text);line-height:1.3;}
+.ag-market-name-alt{display:block;font-size:.76rem;font-weight:600;color:var(--ag-muted);margin-top:.1rem;}
+.ag-market-price-row{display:flex;align-items:flex-end;justify-content:space-between;gap:.5rem;margin-top:.3rem;}
+.ag-market-price{font-size:1.5rem;font-weight:800;color:var(--ag-text);letter-spacing:-.02em;line-height:1.05;}
+.ag-market-unit{display:block;font-size:.72rem;font-weight:600;color:var(--ag-muted);margin-top:.2rem;}
+.ag-market-foot{display:flex;align-items:center;gap:.55rem;margin-top:.6rem;padding-top:.55rem;border-top:1px dashed var(--ag-border);}
+.ag-market-trend-label{font-size:.66rem;font-weight:700;color:var(--ag-muted);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;}
+.ag-spark{width:100%;height:32px;display:block;overflow:visible;}
+
+/* ---------- weather cards ---------- */
+.ag-grid-weather{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+.ag-grid-market{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
+.ag-weather{
+  position:relative;overflow:hidden;
+  background:var(--ag-surface);border:1px solid var(--ag-border);
+  border-radius:var(--ag-radius);padding:1rem 1.1rem;
+  box-shadow:var(--ag-shadow-sm);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.ag-weather:hover{transform:translateY(-3px);box-shadow:var(--ag-shadow-md);border-color:var(--ag-border-hover);}
+.ag-weather::before{
+  content:"";position:absolute;right:-30px;top:-36px;width:124px;height:124px;
+  border-radius:50%;background:var(--ag-weather-tint,rgba(22,163,74,.1));
+}
+.ag-weather.tone-amber{--ag-weather-tint:rgba(245,158,11,.14);}
+.ag-weather.tone-blue{--ag-weather-tint:rgba(14,165,233,.13);}
+.ag-weather.tone-violet{--ag-weather-tint:rgba(139,92,246,.13);}
+.ag-weather.tone-green{--ag-weather-tint:rgba(22,163,74,.13);}
+.ag-weather-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.45rem;position:relative;}
+.ag-weather-label{font-size:.8rem;font-weight:700;color:var(--ag-muted);line-height:1.3;}
+.ag-weather-value{font-size:1.55rem;font-weight:800;color:var(--ag-text);letter-spacing:-.02em;margin-top:.18rem;line-height:1.15;}
+.ag-weather-art{flex:0 0 auto;width:54px;height:54px;display:grid;place-items:center;}
+.ag-weather-art svg{width:100%;height:100%;}
+.ag-weather-foot{margin-top:.65rem;position:relative;}
+.ag-weather .ag-delta{margin-top:0;}
+.ag-illu-rays{transform-origin:48px 48px;animation:agSpin 26s linear infinite;}
+.ag-illu-drops path{animation:agRainDrop 1.9s ease-in-out infinite;}
+@keyframes agRainDrop{
+  0%,100%{transform:translateY(-2px);opacity:.55;}
+  50%{transform:translateY(4px);opacity:1;}
+}
+
+/* ---------- farm inputs & produce showcase ---------- */
+.ag-showcase{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:.8rem;}
+.ag-showcase-card{
+  background:var(--ag-surface);border:1px solid var(--ag-border);
+  border-radius:14px;overflow:hidden;box-shadow:var(--ag-shadow-sm);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.ag-showcase-card:hover{transform:translateY(-3px);box-shadow:var(--ag-shadow-md);border-color:var(--ag-border-hover);}
+.ag-showcase-card:hover .ag-picture img{transform:scale(1.05);}
+.ag-showcase-media{position:relative;aspect-ratio:4/3;background:var(--ag-surface-2);}
+.ag-showcase-media .ag-picture{position:absolute;inset:0;}
+.ag-showcase-body{padding:.6rem .75rem .7rem;}
+.ag-showcase-body h4{margin:0;font-size:.86rem;font-weight:800;color:var(--ag-text);line-height:1.3;}
+.ag-showcase-body span{display:block;font-size:.7rem;font-weight:600;color:var(--ag-muted);margin-top:.12rem;line-height:1.35;}
+
+/* ---------- image credits ---------- */
+.ag-credits{margin:1.6rem 0 .4rem;border-top:1px solid var(--ag-border);padding-top:.8rem;font-size:.76rem;color:var(--ag-muted);}
+.ag-credits summary{cursor:pointer;font-weight:700;color:var(--ag-muted);list-style:none;display:flex;align-items:center;gap:.4rem;}
+.ag-credits summary::-webkit-details-marker{display:none;}
+.ag-credits summary::before{
+  content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:6px;
+  background:var(--ag-surface-2);color:var(--ag-primary);font-weight:800;
+}
+.ag-credits[open] summary::before{content:"–";}
+.ag-credits ul{list-style:none;margin:.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.35rem .9rem;}
+.ag-credits li{display:flex;flex-direction:column;gap:.05rem;line-height:1.4;}
+.ag-credit-name a{color:var(--ag-text);text-decoration:none;font-weight:600;}
+.ag-credit-name a:hover{text-decoration:underline;}
+.ag-credit-meta{font-size:.7rem;color:var(--ag-muted);}
+.ag-credit-meta a{color:var(--ag-primary);text-decoration:none;}
+.ag-credits p{margin:.6rem 0 0;font-size:.7rem;}
 
 /* ---------- insights ---------- */
 .ag-insight{
@@ -311,6 +448,111 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .ag-empty h3{font-size:1.05rem;font-weight:800;margin:0 0 .3rem;color:var(--ag-text);}
 .ag-empty p{font-size:.85rem;color:var(--ag-muted);margin:0;max-width:440px;margin:0 auto;}
+
+/* ==========================================================================
+   AI ASSISTANT: SIRI-INSPIRED VOICE INTERACTIVE HERO (CONCEPT 1)
+   ========================================================================== */
+.ag-ai-center-card{
+  background:linear-gradient(135deg,rgba(22,163,74,0.08) 0%,rgba(6,182,212,0.05) 50%,rgba(245,158,11,0.06) 100%),var(--ag-surface);
+  border:1px solid var(--ag-border);
+  border-radius:var(--ag-radius-lg);
+  padding:2rem 1.75rem;
+  text-align:center;
+  box-shadow:var(--ag-shadow-sm);
+  display:flex;flex-direction:column;align-items:center;
+  margin-bottom:1.4rem;
+  position:relative;
+  overflow:hidden;
+}
+
+.ag-ai-center-card::before{
+  content:"";
+  position:absolute;top:-40%;
+  width:350px;height:350px;
+  background:radial-gradient(circle,rgba(22,163,74,0.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+.ag-ai-orb-wrap{
+  position:relative;
+  width:130px;height:130px;
+  margin:10px auto 18px;
+  display:grid;place-items:center;
+}
+
+.ag-ai-orb{
+  width:95px;height:95px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #86efac, #16a34a 40%, #0d9488 75%, #0284c7 100%);
+  box-shadow:0 0 35px rgba(22,163,74,.5), 0 0 70px rgba(13,148,136,.3), inset 0 0 16px rgba(255,255,255,.75);
+  position:relative;
+  animation:aiOrbFloat 3.8s ease-in-out infinite;
+  transition:all .35s ease;
+}
+
+.ag-ai-ring-1{
+  position:absolute;inset:-10px;
+  border-radius:50%;
+  border:2px dashed rgba(22,163,74,.4);
+  animation:aiRingSpin 12s linear infinite;
+}
+.ag-ai-ring-2{
+  position:absolute;inset:-20px;
+  border-radius:50%;
+  border:1px solid rgba(6,182,212,.28);
+  animation:aiRingSpinRev 16s linear infinite;
+}
+
+/* Orb States */
+.ag-ai-orb-wrap[data-state="listening"] .ag-ai-orb{
+  background:radial-gradient(circle at 30% 30%, #fef08a, #f59e0b 40%, #ef4444 90%);
+  box-shadow:0 0 50px rgba(245,158,11,.65), 0 0 90px rgba(239,68,68,.35);
+  animation:aiOrbListen .75s ease-in-out infinite alternate;
+}
+.ag-ai-orb-wrap[data-state="processing"] .ag-ai-orb{
+  background:radial-gradient(circle at 35% 35%, #c084fc, #8b5cf6 40%, #3b82f6 90%);
+  box-shadow:0 0 55px rgba(139,92,246,.65), 0 0 100px rgba(59,130,246,.4);
+  animation:aiOrbProcess 1.4s linear infinite;
+}
+.ag-ai-orb-wrap[data-state="speaking"] .ag-ai-orb{
+  background:radial-gradient(circle at 40% 40%, #a7f3d0, #10b981 40%, #06b6d4 85%);
+  box-shadow:0 0 60px rgba(16,185,129,.7), 0 0 110px rgba(6,182,212,.35);
+  animation:aiOrbSpeak .6s ease-in-out infinite alternate;
+}
+.ag-ai-orb-wrap[data-state="error"] .ag-ai-orb{
+  background:radial-gradient(circle at 35% 35%, #fecaca, #ef4444 50%, #991b1b 100%);
+  box-shadow:0 0 50px rgba(239,68,68,.75);
+  animation:aiOrbShake .35s ease-in-out infinite;
+}
+
+/* Audio Waveform Spectrum Bars */
+.ag-wave-bars{
+  display:flex;align-items:center;justify-content:center;
+  gap:5px;height:32px;margin-bottom:12px;
+}
+.ag-wave-bar{
+  width:4px;height:8px;background:var(--ag-primary);
+  border-radius:999px;transition:height .15s ease;
+}
+.ag-wave-bars.active .ag-wave-bar:nth-child(1){animation:waveP .8s ease-in-out infinite .1s;}
+.ag-wave-bars.active .ag-wave-bar:nth-child(2){animation:waveP .6s ease-in-out infinite .2s;}
+.ag-wave-bars.active .ag-wave-bar:nth-child(3){animation:waveP 1.0s ease-in-out infinite .05s;}
+.ag-wave-bars.active .ag-wave-bar:nth-child(4){animation:waveP .55s ease-in-out infinite .25s;}
+.ag-wave-bars.active .ag-wave-bar:nth-child(5){animation:waveP .9s ease-in-out infinite .15s;}
+.ag-wave-bars.active .ag-wave-bar:nth-child(6){animation:waveP .75s ease-in-out infinite .2s;}
+.ag-wave-bars.active .ag-wave-bar:nth-child(7){animation:waveP .85s ease-in-out infinite .1s;}
+
+@keyframes waveP{
+  0%,100%{height:8px;opacity:.4;}
+  50%{height:30px;opacity:1;}
+}
+
+.ag-ai-status-text{
+  font-size:1.25rem;font-weight:800;color:var(--ag-text);margin:0 0 .3rem;letter-spacing:-.01em;
+}
+.ag-ai-status-sub{
+  font-size:.88rem;color:var(--ag-muted);max-width:520px;margin:0 auto 1rem;line-height:1.45;
+}
 
 /* ---------- interactive inputs ---------- */
 .ag-input-head{
@@ -404,8 +646,9 @@ button[data-testid="stBaseButton-primary"]:hover{
   background:var(--ag-surface);border:1px solid var(--ag-border);border-radius:var(--ag-radius);
   padding:1.15rem;box-shadow:var(--ag-shadow-sm);height:100%;
   transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  display:flex;flex-direction:column;justify-content:space-between;
 }
-.ag-dealer:hover{transform:translateY(-5px);box-shadow:var(--ag-shadow-md);border-color:#bfe0c2;}
+.ag-dealer:hover{transform:translateY(-4px);box-shadow:var(--ag-shadow-md);border-color:#bfe0c2;}
 .ag-dealer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem;}
 .ag-dealer-logo{
   width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
@@ -460,6 +703,115 @@ button[data-testid="stBaseButton-primary"]:hover{
 }
 [data-testid="stSpinner"] svg{color:var(--ag-primary) !important;}
 
+/* ==========================================================================
+   SIDEBAR PICKER: LANGUAGE DROPDOWN
+   ========================================================================== */
+.ag-picker-label{
+  display:flex;align-items:center;gap:.4rem;
+  font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:#9fd0b1;margin:.95rem 0 .4rem;padding-left:.15rem;line-height:1.4;
+}
+.ag-picker-label svg{color:#6ee7a0;flex:0 0 auto;}
+
+/* Trigger field (custom st.button) */
+[data-testid="stSidebar"] [class*="st-key-lang_trigger"] button{
+  background:rgba(255,255,255,.07) !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  color:#f0fbf4 !important;
+  font-weight:700 !important;
+  font-size:.95rem !important;
+  padding:.72rem .95rem !important;
+  border-radius:12px !important;
+  min-height:2.85rem !important;
+  box-shadow:0 2px 8px rgba(0,0,0,.14) !important;
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease !important;
+}
+[data-testid="stSidebar"] [class*="st-key-lang_trigger"] button:hover{
+  background:rgba(255,255,255,.13) !important;
+  border-color:rgba(74,222,128,.55) !important;
+  box-shadow:0 0 0 3px rgba(34,197,94,.14) !important;
+  transform:none !important;
+}
+[data-testid="stSidebar"] [class*="st-key-lang_trigger"] button p{
+  font-size:.95rem !important;font-weight:700 !important;color:#f0fbf4 !important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+[data-testid="stSidebar"] [class*="st-key-lang_trigger"] button::after{
+  content:"";width:7px;height:7px;margin-left:auto;flex:0 0 auto;
+  border-right:2px solid #8fd6a8;border-bottom:2px solid #8fd6a8;
+  transform:rotate(45deg) translateY(-2px);
+  transition:transform .2s ease;
+}
+
+/* Expanding panel */
+[data-testid="stVerticalBlock"][class*="st-key-lang_panel"]{
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:14px;
+  padding:.55rem .55rem .45rem;
+  margin-top:.15rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 26px rgba(0,0,0,.18);
+  animation:agPickerIn .22s cubic-bezier(.2,.8,.2,1) both;
+}
+/* The panel stays in the DOM so the sidebar layout never shifts (a shift
+   reloads the district-picker iframe). CSS alone hides it while closed. */
+[data-testid="stSidebar"]:has(.ag-lang-panel-closed) [class*="st-key-lang_panel"]{
+  display:none !important;
+}
+[data-testid="stSidebar"]:has(.ag-lang-panel-open) [class*="st-key-lang_trigger"] button::after{
+  transform:rotate(-135deg) translateY(2px);
+}
+.ag-lang-panel-state{display:none;}
+[class*="st-key-lang_panel"][data-testid="stVerticalBlock"],
+[class*="st-key-lang_panel"] [data-testid="stVerticalBlock"]{gap:.3rem !important;}
+
+@keyframes agPickerIn{
+  from{opacity:0;transform:translateY(-6px) scale(.985);}
+  to{opacity:1;transform:none;}
+}
+
+/* Option rows */
+[data-testid="stSidebar"] [class*="st-key-lang_opt_"] button{
+  justify-content:flex-start !important;
+  text-align:left !important;
+  gap:.55rem !important;
+  padding:.5rem .65rem !important;
+  border-radius:10px !important;
+  font-size:.9rem !important;
+  font-weight:600 !important;
+  min-height:2.35rem !important;
+  box-shadow:none !important;
+  transform:none !important;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease,box-shadow .16s ease !important;
+}
+[data-testid="stSidebar"] [class*="st-key-lang_opt_"] button p{
+  font-size:.9rem !important;font-weight:600 !important;line-height:1.35 !important;
+  text-align:left !important;
+}
+[data-testid="stSidebar"] [class*="st-key-lang_opt_"] button[data-testid="stBaseButton-secondary"]{
+  background:rgba(255,255,255,.035) !important;
+  border:1px solid transparent !important;
+  color:#dcefe3 !important;
+}
+[data-testid="stSidebar"] [class*="st-key-lang_opt_"] button[data-testid="stBaseButton-secondary"]:hover{
+  background:rgba(255,255,255,.13) !important;
+  border-color:rgba(74,222,128,.35) !important;
+  transform:translateX(2px) !important;
+}
+[data-testid="stSidebar"] [class*="st-key-lang_opt_"] button[data-testid="stBaseButton-primary"]{
+  background:linear-gradient(135deg,#22c55e,#15803d) !important;
+  border:1px solid rgba(255,255,255,.22) !important;
+  color:#ffffff !important;
+  box-shadow:0 6px 16px rgba(34,197,94,.28) !important;
+}
+[data-testid="stSidebar"] [class*="st-key-lang_opt_"] button[data-testid="stBaseButton-primary"] p{
+  color:#ffffff !important;font-weight:700 !important;
+}
+[data-testid="stSidebar"] [class*="st-key-lang_opt_"] button[data-testid="stBaseButton-primary"]:hover{
+  transform:translateX(2px) !important;
+  box-shadow:0 8px 20px rgba(34,197,94,.38) !important;
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:720px){
   .ag-hero{padding:1.5rem 1.25rem;border-radius:20px;}
@@ -468,6 +820,35 @@ button[data-testid="stBaseButton-primary"]:hover{
   .ag-result-grid{grid-template-columns:1fr;}
   .ag-result-head{flex-direction:column;align-items:flex-start;}
   .ag-stat-value{font-size:1.45rem;}
+  .ag-grid-market{grid-template-columns:1fr;}
+  .ag-showcase{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;}
+  .ag-market-price{font-size:1.35rem;}
+  .ag-weather-art{width:46px;height:46px;}
+  [data-testid="stSidebar"] [class*="st-key-lang_opt_"] button{min-height:2.65rem !important;font-size:.95rem !important;}
+  [data-testid="stSidebar"] [class*="st-key-lang_opt_"] button p{font-size:.95rem !important;}
+  [data-testid="stSidebar"] [class*="st-key-lang_trigger"] button{min-height:3rem !important;}
+}
+
+@media (max-width:560px){
+  .ag-grid-weather{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;}
+  .ag-weather{padding:.8rem .85rem;}
+  .ag-weather-value{font-size:1.22rem;}
+  .ag-weather-art{width:38px;height:38px;}
+  .ag-weather-label{font-size:.72rem;}
+  .ag-weather .ag-delta{font-size:.66rem;padding:.15rem .4rem;}
+  .ag-showcase-body h4{font-size:.8rem;}
+  .ag-showcase-body span{font-size:.66rem;}
+}
+
+/* Respect the visitor's motion preference: keep the artwork, drop movement. */
+@media (prefers-reduced-motion: reduce){
+  .ag-illu-rays,
+  .ag-illu-drops path{animation:none !important;}
+  .ag-picture img,
+  .ag-market:hover .ag-picture img,
+  .ag-showcase-card:hover .ag-picture img{transition:none !important;transform:none !important;}
+  .ag-stat,.ag-market,.ag-weather,.ag-showcase-card{transition:none !important;}
+  .ag-stat:hover,.ag-market:hover,.ag-weather:hover,.ag-showcase-card:hover{transform:none !important;}
 }
 """
 
@@ -537,6 +918,14 @@ def section(icon_name: str, title: str, subtitle: str = "") -> str:
     )
 
 
+def picker_label(icon_name: str, title: str) -> str:
+    """Small uppercase label that sits above a sidebar picker."""
+    return (
+        '<div class="ag-picker-label">'
+        f"{icon(icon_name, 14)}<span>{title}</span></div>"
+    )
+
+
 def stat_card(
     icon_name: str,
     label: str,
@@ -566,33 +955,48 @@ def stat_card(
 
 
 def sparkline(values, color: str = "#16a34a", width: int = 150, height: int = 34) -> str:
+    """Responsive trend line with a soft area fill (no fixed pixel width)."""
     if not values:
         return ""
     lo, hi = min(values), max(values)
     span = (hi - lo) or 1
     step = width / max(1, len(values) - 1)
-    points = " ".join(
-        f"{i * step:.1f},{height - 4 - (value - lo) / span * (height - 8):.1f}"
-        for i, value in enumerate(values)
-    )
+    coordinates = [
+        (index * step, height - 4 - (value - lo) / span * (height - 8))
+        for index, value in enumerate(values)
+    ]
+    points = " ".join(f"{x:.1f},{y:.1f}" for x, y in coordinates)
+    area = f"0,{height} {points} {width},{height}"
     return (
-        f'<svg class="ag-spark" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" aria-hidden="true">'
+        f'<svg class="ag-spark" viewBox="0 0 {width} {height}" '
+        'preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+        f'<polygon points="{area}" fill="{color}" fill-opacity=".13"/>'
         f'<polyline points="{points}" fill="none" stroke="{color}" '
-        'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        'stroke-width="2.2" vector-effect="non-scaling-stroke" '
+        'stroke-linecap="round" stroke-linejoin="round"/></svg>'
     )
 
 
-def market_card(
-    icon_name: str,
-    name: str,
-    price: str,
-    unit: str,
-    delta: str,
-    tone: str = "up",
-    values=None,
-) -> str:
-    color = "#16a34a" if tone == "up" else "#dc2626" if tone == "down" else "#64748b"
+def market_card(product: dict, lang: str = "bn") -> str:
+    """Photo-led commodity card driven entirely by product metadata.
+
+    ``product_id`` / ``category`` are resolved by :mod:`agri.media`; the card
+    itself contains no image paths.
+    """
+    name = product.get("name_bn" if lang == "bn" else "name") or product.get(
+        "name", ""
+    )
+    alt_name = product.get("name" if lang == "bn" else "name_bn") or ""
+    price = product.get("price" if lang == "bn" else "price_en") or product.get(
+        "price", ""
+    )
+    delta = product.get("delta" if lang == "bn" else "delta_en") or product.get(
+        "delta", ""
+    )
+    tone = product.get("tone", "neutral")
+    category = product.get("category", "")
+    category_label = t(f"cat_{category}", lang) if category else ""
+    color = {"up": "#16a34a", "down": "#dc2626"}.get(tone, "#64748b")
     arrow = (
         icon("trending-up", 12)
         if tone == "up"
@@ -600,15 +1004,92 @@ def market_card(
         if tone == "down"
         else ""
     )
+    image = picture(
+        product.get("product_id"),
+        category=category,
+        lang=lang,
+        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 280px",
+    )
+    chip = (
+        f'<span class="ag-market-chip">{category_label}</span>'
+        if category_label
+        else ""
+    )
     return f"""
-    <div class="ag-market">
-      <div class="ag-market-head">
-        <span class="ag-market-name">{icon(icon_name, 16)} {name}</span>
-        <span class="ag-delta {tone}">{arrow}{delta}</span>
+    <article class="ag-market">
+      <div class="ag-market-media">{image}{chip}</div>
+      <div class="ag-market-body">
+        <div class="ag-market-head">
+          <div>
+            <div class="ag-market-name">{name}</div>
+            <span class="ag-market-name-alt">{alt_name}</span>
+          </div>
+        </div>
+        <div class="ag-market-price-row">
+          <div>
+            <div class="ag-market-price">{price}</div>
+            <span class="ag-market-unit">{t("unit_per_quintal", lang)}</span>
+          </div>
+          <span class="ag-delta {tone}">{arrow}{delta}</span>
+        </div>
+        <div class="ag-market-foot">
+          <span class="ag-market-trend-label">{t("market_trend_label", lang)}</span>
+          {sparkline(product.get("trend") or [], color)}
+        </div>
       </div>
-      <div class="ag-market-price">{price} <span>/ {unit}</span></div>
-      {sparkline(values or [], color)}
-    </div>
+    </article>
+    """
+
+
+def weather_card(item: dict, lang: str = "bn") -> str:
+    """Weather telemetry card with a lightweight animated SVG indicator."""
+    tone = item.get("tone", "green")
+    delta_tone = item.get("delta_tone", "neutral")
+    arrow = (
+        icon("trending-up", 12)
+        if delta_tone == "up"
+        else icon("trending-down", 12)
+        if delta_tone == "down"
+        else ""
+    )
+    return f"""
+    <article class="ag-weather tone-{tone}">
+      <div class="ag-weather-head">
+        <div>
+          <span class="ag-weather-label">{item.get("label", "")}</span>
+          <div class="ag-weather-value">{item.get("value", "")}</div>
+        </div>
+        <div class="ag-weather-art">{illustration(item.get("visual") or item.get("icon", "leaf"))}</div>
+      </div>
+      <div class="ag-weather-foot">
+        <span class="ag-delta {delta_tone}">{arrow}{item.get("delta", "")}</span>
+      </div>
+    </article>
+    """
+
+
+def showcase_card(
+    product_id: str,
+    title: str,
+    subtitle: str,
+    lang: str = "bn",
+    category: Optional[str] = None,
+) -> str:
+    """Compact catalogue tile used by the farm-inputs / produce showcase."""
+    image = picture(
+        product_id,
+        category=category,
+        lang=lang,
+        sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 190px",
+    )
+    return f"""
+    <article class="ag-showcase-card">
+      <div class="ag-showcase-media">{image}</div>
+      <div class="ag-showcase-body">
+        <h4>{title}</h4>
+        <span>{subtitle}</span>
+      </div>
+    </article>
     """
 
 
@@ -625,7 +1106,7 @@ def insight_card(title: str, items, icon_name: str = "sparkles") -> str:
     """
 
 
-def alert(tone: str, title: str, message: str, icon_name: str | None = None) -> str:
+def alert(tone: str, title: str, message: str, icon_name: Optional[str] = None) -> str:
     default_icons = {
         "success": "circle-check",
         "warning": "triangle-alert",
@@ -688,50 +1169,103 @@ def diagnosis_card(result: dict, lang: str = "bn") -> str:
         remedy_title = t("card_infected_remedy_title", lang)
         remedy_icon = "stethoscope"
 
+    confidence_val = result.get("confidence", 0.0)
+    if isinstance(confidence_val, str):
+        try:
+            confidence_val = float(confidence_val.replace("%", "").strip())
+        except ValueError:
+            confidence_val = 0.0
+
+    conf_display = to_bangla_digits(f"{confidence_val:.1f}") if lang == "bn" else f"{confidence_val:.1f}"
+
     return f"""
     <div class="ag-result">
       <div class="ag-result-head">
         <div>
           <div class="ag-result-eyebrow">{t("card_diagnosis", lang)}</div>
-          <h3 class="ag-result-title">{html.escape(result["name"])}</h3>
+          <h3 class="ag-result-title">{html.escape(result.get("name_bn" if lang == "bn" else "name", result["name"]))}</h3>
           {badge}
         </div>
-        {confidence_ring(result["confidence"])}
+        {confidence_ring(confidence_val)}
       </div>
       <div class="ag-result-grid">
-        <div><span class="ag-k">{t("card_target_crop", lang)}</span><span class="ag-v">{html.escape(result["crop"])}</span></div>
-        <div><span class="ag-k">{t("card_confidence", lang)}</span><span class="ag-v">{result["confidence"]}%</span></div>
+        <div><span class="ag-k">{t("card_target_crop", lang)}</span><span class="ag-v">{html.escape(result.get("crop_bn" if lang == "bn" else "crop", result["crop"]))}</span></div>
+        <div><span class="ag-k">{t("card_confidence", lang)}</span><span class="ag-v">{conf_display}%</span></div>
       </div>
       <div class="ag-result-block">
         <span class="ag-k">{t("card_symptoms", lang)}</span>
-        <p>{html.escape(result["description"])}</p>
+        <p>{html.escape(result.get("description_bn" if lang == "bn" else "description", result["description"]))}</p>
       </div>
       <div class="ag-alert {remedy_tone}">
         <span class="ag-alert-icon">{icon(remedy_icon, 18)}</span>
-        <div><b>{remedy_title}</b>{html.escape(result["remedy"])}</div>
+        <div><b>{remedy_title}</b>{html.escape(result.get("remedy_bn" if lang == "bn" else "remedy", result["remedy"]))}</div>
       </div>
     </div>
     """
 
 
 def dealer_card(dealer: dict, lang: str = "bn", icon_name: str = "store") -> str:
-    phone = html.escape(dealer["phone"])
+    phone = html.escape(dealer.get("phone", ""))
+    phone_clean = dealer.get("phone_clean", phone.replace(" ", "").replace("-", ""))
     name = dealer.get("name_en" if lang == "en" else "name", dealer["name"])
     addr = dealer.get("address_en" if lang == "en" else "address", dealer["address"])
     prods = dealer.get("products_en" if lang == "en" else "products", dealer["products"])
     verified_text = t("dealer_badge_verified", lang)
+    call_label = t("dealer_call_btn", lang)
 
     return f"""
     <article class="ag-dealer">
-      <div class="ag-dealer-top">
-        <div class="ag-dealer-logo">{icon(icon_name, 20)}</div>
-        <span class="ag-verified">{icon("shield-check", 12)} {verified_text}</span>
+      <div>
+        <div class="ag-dealer-top">
+          <div class="ag-dealer-logo">{icon(icon_name, 20)}</div>
+          <span class="ag-verified">{icon("shield-check", 12)} {verified_text}</span>
+        </div>
+        <h3 class="ag-dealer-name">{html.escape(name)}</h3>
+        <div class="ag-dealer-row">{icon("map-pin", 15)}<span>{html.escape(addr)}</span></div>
+        <div class="ag-dealer-row">{icon("package", 15)}<span>{html.escape(prods)}</span></div>
       </div>
-      <h3 class="ag-dealer-name">{html.escape(name)}</h3>
-      <div class="ag-dealer-row">{icon("map-pin", 15)}<span>{html.escape(addr)}</span></div>
-      <div class="ag-dealer-row">{icon("phone", 15)}<a href="tel:{phone}">{phone}</a></div>
-      <div class="ag-dealer-row">{icon("package", 15)}<span>{html.escape(prods)}</span></div>
+      <div class="ag-dealer-row" style="margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--ag-border);">
+        {icon("phone", 15)}
+        <a href="tel:{phone_clean}" style="font-weight: 700; color: var(--ag-primary);">
+          {call_label}: {phone}
+        </a>
+      </div>
     </article>
+    """
+
+
+# ==========================================
+# SIRI-INSPIRED VOICE AI ASSISTANT HERO
+# ==========================================
+def ai_orb_hero(state: str = "idle", lang: str = "bn") -> str:
+    """Renders the fluid 3D glowing AI orb, waveform bars, and status text."""
+    status_title_key = f"ai_status_{state}"
+    status_title = t(status_title_key, lang)
+    status_sub = t("ai_status_idle_sub", lang)
+
+    active_wave = "active" if state in ("listening", "processing", "speaking") else ""
+
+    return f"""
+    <div class="ag-ai-center-card">
+      <div class="ag-ai-orb-wrap" data-state="{state}">
+        <div class="ag-ai-orb"></div>
+        <div class="ag-ai-ring-1"></div>
+        <div class="ag-ai-ring-2"></div>
+      </div>
+
+      <div class="ag-wave-bars {active_wave}">
+        <span class="ag-wave-bar"></span>
+        <span class="ag-wave-bar"></span>
+        <span class="ag-wave-bar"></span>
+        <span class="ag-wave-bar"></span>
+        <span class="ag-wave-bar"></span>
+        <span class="ag-wave-bar"></span>
+        <span class="ag-wave-bar"></span>
+      </div>
+
+      <h3 class="ag-ai-status-text">{status_title}</h3>
+      <p class="ag-ai-status-sub">{status_sub}</p>
+    </div>
     """
 
 

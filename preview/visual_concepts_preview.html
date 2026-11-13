@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Agriculture Assistant — Modern UI/UX Design Concepts & Interactive Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       RESET & BASE CSS VARIABLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --font-en: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-bn: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --app-font: var(--font-en);
+
+      /* Concept 1 Default Tokens: Modern Bio-Agri (Emerald & Nature) */
+      --c-bg: #f3f7f2;
+      --c-bg-subtle: #ebf2ea;
+      --c-surface: #ffffff;
+      --c-surface-elevated: #ffffff;
+      --c-border: #dde8dc;
+      --c-border-hover: #b8d4b6;
+      --c-text-primary: #0d2818;
+      --c-text-secondary: #476250;
+      --c-text-muted: #6f8c79;
+      --c-brand: #15803d;
+      --c-brand-gradient: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      --c-brand-glow: rgba(22, 163, 74, 0.25);
+      --c-accent: #f59e0b;
+      --c-accent-glow: rgba(245, 158, 11, 0.2);
+      --c-danger: #dc2626;
+      --c-success: #16a34a;
+      --c-sidebar-bg: #0b2e1d;
+      --c-sidebar-text: #e2f1e6;
+      --c-sidebar-active: rgba(255, 255, 255, 0.14);
+      --c-sidebar-border: rgba(255, 255, 255, 0.08);
+      --c-card-shadow: 0 4px 20px -2px rgba(13, 40, 24, 0.06), 0 2px 6px -1px rgba(13, 40, 24, 0.04);
+      --c-radius-sm: 8px;
+      --c-radius-md: 14px;
+      --c-radius-lg: 20px;
+      --c-radius-xl: 28px;
+    }
+
+    /* Concept 2 Tokens: Smart AI Platform (Cyber Agronomy / Dark Slate & Mint) */
+    body[data-concept="concept-2"] {
+      --c-bg: #0a0f18;
+      --c-bg-subtle: #101726;
+      --c-surface: #141e30;
+      --c-surface-elevated: #1a273e;
+      --c-border: #22344f;
+      --c-border-hover: #38bdf8;
+      --c-text-primary: #f0f6fc;
+      --c-text-secondary: #94a3b8;
+      --c-text-muted: #64748b;
+      --c-brand: #10b981;
+      --c-brand-gradient: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+      --c-brand-glow: rgba(16, 185, 129, 0.35);
+      --c-accent: #06b6d4;
+      --c-accent-glow: rgba(6, 182, 212, 0.28);
+      --c-danger: #f43f5e;
+      --c-success: #10b981;
+      --c-sidebar-bg: #070b12;
+      --c-sidebar-text: #cbd5e1;
+      --c-sidebar-active: linear-gradient(90deg, rgba(16, 185, 129, 0.16) 0%, rgba(6, 182, 212, 0.08) 100%);
+      --c-sidebar-border: rgba(255, 255, 255, 0.06);
+      --c-card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4), 0 0 1px 1px rgba(255, 255, 255, 0.05);
+    }
+
+    /* Concept 3 Tokens: Premium Minimalist (Swiss Organic / Chalk & Olive) */
+    body[data-concept="concept-3"] {
+      --c-bg: #f9f9f6;
+      --c-bg-subtle: #f0f0ea;
+      --c-surface: #ffffff;
+      --c-surface-elevated: #ffffff;
+      --c-border: #e2e2d8;
+      --c-border-hover: #3c4a38;
+      --c-text-primary: #21261e;
+      --c-text-secondary: #575e53;
+      --c-text-muted: #858c81;
+      --c-brand: #2d3b2a;
+      --c-brand-gradient: linear-gradient(135deg, #2d3b2a 0%, #44543f 100%);
+      --c-brand-glow: rgba(45, 59, 42, 0.15);
+      --c-accent: #c48b48;
+      --c-accent-glow: rgba(196, 139, 72, 0.15);
+      --c-danger: #b93838;
+      --c-success: #3c7a42;
+      --c-sidebar-bg: #1c241a;
+      --c-sidebar-text: #e1e5de;
+      --c-sidebar-active: rgba(255, 255, 255, 0.08);
+      --c-sidebar-border: rgba(255, 255, 255, 0.06);
+      --c-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+      --c-radius-sm: 4px;
+      --c-radius-md: 8px;
+      --c-radius-lg: 12px;
+      --c-radius-xl: 16px;
+    }
+
+    body {
+      font-family: var(--app-font);
+      background-color: #0f172a;
+      color: #334155;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Language specific font override */
+    body[data-lang="bn"] {
+      --app-font: var(--font-bn);
+    }
+
+    /* ==========================================================================
+       TOP CONTROL BAR & SHOWCASE CONTROLLER (STICKY)
+       ========================================================================== */
+    .showcase-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: #f8fafc;
+    }
+
+    .showcase-title-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .showcase-badge {
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      color: #042f1a;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .showcase-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .showcase-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .control-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .control-btn:hover {
+      color: #f8fafc;
+    }
+
+    .control-btn.active {
+      background: #10b981;
+      color: #032515;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+    }
+
+    .control-btn.active-lang {
+      background: #38bdf8;
+      color: #082f49;
+      font-weight: 700;
+    }
+
+    .control-btn.active-view {
+      background: #a855f7;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       VIEWPORT STAGE WRAPPER
+       ========================================================================== */
+    .viewport-stage {
+      min-height: calc(100vh - 65px);
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background: #0b1120;
+      transition: all 0.3s ease;
+    }
+
+    .app-frame {
+      width: 100%;
+      max-width: 1400px;
+      background: var(--c-bg);
+      border-radius: var(--c-radius-xl);
+      box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 860px;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Responsive Device Modes */
+    .viewport-stage[data-view="tablet"] .app-frame {
+      max-width: 768px;
+      grid-template-columns: 210px 1fr;
+      border: 8px solid #1e293b;
+      border-radius: 36px;
+    }
+
+    .viewport-stage[data-view="mobile"] .app-frame {
+      max-width: 390px;
+      grid-template-columns: 1fr;
+      border: 10px solid #1e293b;
+      border-radius: 46px;
+      position: relative;
+    }
+
+    .viewport-stage[data-view="mobile"] .app-sidebar {
+      display: none; /* In mobile view, drawer toggle acts as bottom/header sheet */
+    }
+
+    .viewport-stage[data-view="mobile"] .mobile-topbar {
+      display: flex !important;
+    }
+
+    .viewport-stage[data-view="mobile"] .mobile-bottom-nav {
+      display: flex !important;
+    }
+
+    /* ==========================================================================
+       APP SIDEBAR
+       ========================================================================== */
+    .app-sidebar {
+      background: var(--c-sidebar-bg);
+      border-right: 1px solid var(--c-sidebar-border);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--c-sidebar-text);
+      transition: all 0.3s ease;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--c-sidebar-border);
+      margin-bottom: 22px;
+    }
+
+    .brand-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--c-brand-gradient);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      box-shadow: 0 8px 18px var(--c-brand-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .nav-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #64748b;
+      margin-bottom: 10px;
+      padding-left: 10px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--c-sidebar-text);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: var(--c-radius-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      text-align: left;
+    }
+
+    .nav-item-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    .nav-item-btn.active {
+      background: var(--c-sidebar-active);
+      border-color: var(--c-sidebar-border);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-item-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.2;
+      flex-shrink: 0;
+    }
+
+    .nav-item-badge {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--c-brand);
+      color: #ffffff;
+    }
+
+    .sidebar-footer-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--c-sidebar-border);
+      border-radius: var(--c-radius-md);
+      padding: 14px;
+      font-size: 12px;
+    }
+
+    .live-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #10b981;
+      margin-bottom: 6px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseGreen 1.8s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================== */
+    .app-main {
+      background: var(--c-bg);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      max-height: 900px;
+      position: relative;
+    }
+
+    /* Mobile Header (Hidden on desktop) */
+    .mobile-topbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--c-surface);
+      border-bottom: 1px solid var(--c-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    /* Mobile Bottom Navigation Bar */
+    .mobile-bottom-nav {
+      display: none;
+      position: sticky;
+      bottom: 0;
+      background: var(--c-surface);
+      border-top: 1px solid var(--c-border);
+      padding: 8px 12px;
+      justify-content: space-around;
+      z-index: 100;
+    }
+
+    .mobile-nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--c-text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 600;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mobile-nav-btn.active {
+      color: var(--c-brand);
+      font-weight: 700;
+    }
+
+    /* Top Action Bar inside Main */
+    .app-topbar {
+      padding: 20px 32px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--c-bg);
+    }
+
+    .topbar-left h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--c-text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .topbar-left p {
+      font-size: 13px;
+      color: var(--c-text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .district-select-pill {
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--c-radius-md);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--c-text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: var(--c-card-shadow);
+    }
+
+    .district-select-pill select {
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--c-text-primary);
+      outline: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .siri-pill-trigger {
+      background: var(--c-brand-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px var(--c-brand-glow);
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .siri-pill-trigger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px var(--c-brand-glow);
+    }
+
+    .siri-pill-mini-orb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #a7f3d0, #06b6d4, #8b5cf6);
+      animation: miniOrbSpin 3s linear infinite;
+    }
+
+    @keyframes miniOrbSpin {
+      0% { transform: rotate(0deg) scale(0.9); }
+      50% { transform: rotate(180deg) scale(1.1); }
+      100% { transform: rotate(360deg) scale(0.9); }
+    }
+
+    /* Content Area */
+    .app-body {
+      padding: 10px 32px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Grid Layouts */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    /* ==========================================================================
+       CARDS & INTERACTIVE COMPONENTS
+       ========================================================================== */
+    .ui-card {
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--c-radius-lg);
+      padding: 20px;
+      box-shadow: var(--c-card-shadow);
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .ui-card:hover {
+      border-color: var(--c-border-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Weather / Telemetry Card */
+    .stat-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--c-text-secondary);
+    }
+
+    .stat-icon-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--c-radius-sm);
+      display: grid;
+      place-items: center;
+      background: var(--c-bg-subtle);
+      color: var(--c-brand);
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--c-text-primary);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-subtext {
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .stat-subtext.positive {
+      background: rgba(22, 163, 74, 0.12);
+      color: var(--c-success);
+    }
+
+    .stat-subtext.neutral {
+      background: var(--c-bg-subtle);
+      color: var(--c-text-secondary);
+    }
+
+    /* Section Heading */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 0 6px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--c-text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title svg {
+      color: var(--c-brand);
+    }
+
+    .section-desc {
+      font-size: 13px;
+      color: var(--c-text-muted);
+    }
+
+    /* Interactive SVG Trend Chart */
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      margin-top: 14px;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--c-text-secondary);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    /* Market Price Cards */
+    .market-crop-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .market-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .crop-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--c-text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .crop-price {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--c-text-primary);
+      margin: 4px 0;
+    }
+
+    .crop-unit {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--c-text-muted);
+    }
+
+    .crop-delta {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+
+    .crop-delta.up {
+      background: rgba(22, 163, 74, 0.12);
+      color: var(--c-success);
+    }
+
+    .crop-delta.down {
+      background: rgba(220, 38, 38, 0.12);
+      color: var(--c-danger);
+    }
+
+    /* ==========================================================================
+       AI ASSISTANT: SIRI-INSPIRED VOICE INTERACTIVE HERO
+       ========================================================================== */
+    .siri-hero-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(6, 182, 212, 0.05) 50%, rgba(139, 92, 246, 0.07) 100%), var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--c-radius-xl);
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--c-card-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Ambient Light Effect */
+    .siri-hero-card::before {
+      content: "";
+      position: absolute;
+      top: -30%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--c-brand-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* 3D Siri Glowing Orb */
+    .siri-orb-wrapper {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin: 10px 0 24px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .siri-orb {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #6ee7b7, #10b981 35%, #06b6d4 70%, #6366f1 100%);
+      box-shadow: 0 0 45px rgba(16, 185, 129, 0.55), 0 0 90px rgba(6, 182, 212, 0.35), inset 0 0 20px rgba(255, 255, 255, 0.8);
+      position: relative;
+      animation: orbFloat 4s ease-in-out infinite;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .siri-orb-ring {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 2px dashed rgba(16, 185, 129, 0.4);
+      animation: ringSpin 12s linear infinite;
+    }
+
+    .siri-orb-ring-2 {
+      position: absolute;
+      inset: -26px;
+      border-radius: 50%;
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      animation: ringSpinRev 16s linear infinite;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: scale(1) translateY(0); filter: hue-rotate(0deg); }
+      50% { transform: scale(1.08) translateY(-6px); filter: hue-rotate(30deg); }
+    }
+
+    @keyframes ringSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes ringSpinRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Siri State-specific Animations */
+    .siri-orb-wrapper[data-state="listening"] .siri-orb {
+      background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b 40%, #ef4444 90%);
+      box-shadow: 0 0 60px rgba(245, 158, 11, 0.7), 0 0 110px rgba(239, 68, 68, 0.4);
+      animation: orbListen 0.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbListen {
+      0% { transform: scale(1.02); }
+      100% { transform: scale(1.22); }
+    }
+
+    .siri-orb-wrapper[data-state="processing"] .siri-orb {
+      background: radial-gradient(circle at 35% 35%, #c084fc, #8b5cf6 40%, #3b82f6 90%);
+      box-shadow: 0 0 65px rgba(139, 92, 246, 0.7), 0 0 120px rgba(59, 130, 246, 0.5);
+      animation: orbProcess 1.5s linear infinite;
+    }
+
+    @keyframes orbProcess {
+      0% { transform: rotate(0deg) scale(1.05); }
+      50% { transform: rotate(180deg) scale(0.95); }
+      100% { transform: rotate(360deg) scale(1.05); }
+    }
+
+    .siri-orb-wrapper[data-state="speaking"] .siri-orb {
+      background: radial-gradient(circle at 40% 40%, #a7f3d0, #10b981 40%, #06b6d4 85%);
+      box-shadow: 0 0 70px rgba(16, 185, 129, 0.75), 0 0 130px rgba(6, 182, 212, 0.4);
+      animation: orbSpeak 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbSpeak {
+      0% { transform: scale(0.96) rotate(-5deg); }
+      100% { transform: scale(1.18) rotate(5deg); }
+    }
+
+    .siri-orb-wrapper[data-state="error"] .siri-orb {
+      background: radial-gradient(circle at 35% 35%, #fecaca, #ef4444 50%, #991b1b 100%);
+      box-shadow: 0 0 60px rgba(239, 68, 68, 0.8);
+      animation: orbShake 0.4s ease-in-out infinite;
+    }
+
+    @keyframes orbShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Audio Waveform Canvas / Spectrum Bars */
+    .audio-waveform-bars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 38px;
+      margin-bottom: 16px;
+    }
+
+    .wave-bar {
+      width: 4px;
+      height: 8px;
+      background: var(--c-brand);
+      border-radius: 999px;
+      transition: height 0.15s ease;
+    }
+
+    .audio-waveform-bars.active .wave-bar:nth-child(1) { animation: wavePulse 0.9s ease-in-out infinite 0.1s; }
+    .audio-waveform-bars.active .wave-bar:nth-child(2) { animation: wavePulse 0.7s ease-in-out infinite 0.2s; }
+    .audio-waveform-bars.active .wave-bar:nth-child(3) { animation: wavePulse 1.1s ease-in-out infinite 0.05s; }
+    .audio-waveform-bars.active .wave-bar:nth-child(4) { animation: wavePulse 0.6s ease-in-out infinite 0.3s; }
+    .audio-waveform-bars.active .wave-bar:nth-child(5) { animation: wavePulse 1.0s ease-in-out infinite 0.15s; }
+    .audio-waveform-bars.active .wave-bar:nth-child(6) { animation: wavePulse 0.8s ease-in-out infinite 0.25s; }
+    .audio-waveform-bars.active .wave-bar:nth-child(7) { animation: wavePulse 0.95s ease-in-out infinite 0.1s; }
+
+    @keyframes wavePulse {
+      0%, 100% { height: 8px; opacity: 0.4; }
+      50% { height: 34px; opacity: 1; }
+    }
+
+    /* Assistant State Switcher Bar (Interactive Test) */
+    .assistant-state-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 14px 0 20px;
+    }
+
+    .state-btn {
+      background: var(--c-surface-elevated);
+      border: 1px solid var(--c-border);
+      color: var(--c-text-secondary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .state-btn:hover {
+      border-color: var(--c-border-hover);
+      color: var(--c-text-primary);
+    }
+
+    .state-btn.active {
+      background: var(--c-brand);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 2px 10px var(--c-brand-glow);
+    }
+
+    /* Siri Assistant Interaction Box */
+    .assistant-input-box {
+      width: 100%;
+      max-width: 640px;
+      background: var(--c-surface-elevated);
+      border: 1px solid var(--c-border);
+      border-radius: var(--c-radius-lg);
+      padding: 8px 12px 8px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--c-card-shadow);
+      transition: all 0.2s ease;
+    }
+
+    .assistant-input-box:focus-within {
+      border-color: var(--c-brand);
+      box-shadow: 0 0 0 3px var(--c-brand-glow);
+    }
+
+    .assistant-input-field {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      color: var(--c-text-primary);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .assistant-mic-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--c-brand-gradient);
+      color: #ffffff;
+      border: none;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px var(--c-brand-glow);
+      transition: all 0.2s ease;
+    }
+
+    .assistant-mic-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .assistant-send-btn {
+      background: var(--c-bg-subtle);
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      color: var(--c-text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    /* Preset Quick Questions */
+    .quick-questions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 18px;
+      max-width: 720px;
+    }
+
+    .quick-q-btn {
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      color: var(--c-text-secondary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .quick-q-btn:hover {
+      border-color: var(--c-brand);
+      color: var(--c-brand);
+      transform: translateY(-1px);
+    }
+
+    /* Live Assistant Response Display */
+    .assistant-response-card {
+      width: 100%;
+      max-width: 720px;
+      margin-top: 24px;
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--c-radius-lg);
+      padding: 22px;
+      text-align: left;
+      box-shadow: var(--c-card-shadow);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      animation: fadeUp 0.3s ease;
+    }
+
+    .assistant-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--c-brand-gradient);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .assistant-response-content h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--c-text-primary);
+      margin-bottom: 6px;
+    }
+
+    .assistant-response-content p {
+      font-size: 13.5px;
+      color: var(--c-text-secondary);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .audio-playback-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--c-bg-subtle);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--c-brand);
+      cursor: pointer;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       PLANT DISEASE SCANNER PREVIEW
+       ========================================================================== */
+    .scanner-dropzone {
+      border: 2px dashed var(--c-border-hover);
+      background: var(--c-bg-subtle);
+      border-radius: var(--c-radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scanner-dropzone:hover {
+      border-color: var(--c-brand);
+      background: var(--c-surface);
+      box-shadow: 0 0 0 4px var(--c-brand-glow);
+    }
+
+    .scanner-icon-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--c-surface);
+      color: var(--c-brand);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--c-card-shadow);
+    }
+
+    .leaf-sample-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      justify-content: center;
+    }
+
+    .leaf-sample-pill {
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--c-radius-md);
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--c-text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .leaf-sample-pill:hover, .leaf-sample-pill.active {
+      border-color: var(--c-brand);
+      background: var(--c-brand-glow);
+      color: var(--c-brand);
+      font-weight: 700;
+    }
+
+    /* Diagnosis Result Card */
+    .diagnosis-result-card {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 680px) {
+      .diagnosis-result-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .diagnosis-leaf-preview {
+      width: 100%;
+      height: 180px;
+      border-radius: var(--c-radius-md);
+      background: linear-gradient(135deg, #1e3a1e, #0a1f0a);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      color: #a7f3d0;
+      border: 1px solid var(--c-border);
+    }
+
+    .scan-laser-line {
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #34d399, transparent);
+      box-shadow: 0 0 10px #34d399;
+      animation: laserSweep 2.2s ease-in-out infinite;
+    }
+
+    @keyframes laserSweep {
+      0%, 100% { top: 10%; }
+      50% { top: 90%; }
+    }
+
+    .diagnosis-details-col h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--c-text-primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .severity-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .severity-badge.healthy {
+      background: rgba(22, 163, 74, 0.15);
+      color: #15803d;
+    }
+
+    .severity-badge.infected {
+      background: rgba(220, 38, 38, 0.15);
+      color: #dc2626;
+    }
+
+    .diagnosis-metrics-row {
+      display: flex;
+      gap: 18px;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .diag-metric {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .diag-metric-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--c-text-muted);
+    }
+
+    .diag-metric-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--c-text-primary);
+    }
+
+    .remedy-box {
+      background: var(--c-bg-subtle);
+      border-left: 3px solid var(--c-brand);
+      padding: 10px 14px;
+      border-radius: 0 var(--c-radius-sm) var(--c-radius-sm) 0;
+      font-size: 13px;
+      color: var(--c-text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       VERIFIED DEALERS DIRECTORY
+       ========================================================================== */
+    .dealer-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .dealer-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dealer-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--c-radius-md);
+      background: var(--c-bg-subtle);
+      color: var(--c-brand);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .dealer-verified-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--c-success);
+      background: rgba(22, 163, 74, 0.12);
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dealer-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--c-text-primary);
+      margin: 8px 0 4px;
+    }
+
+    .dealer-detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--c-text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .dealer-detail-row svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 2;
+      color: var(--c-brand);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .dealer-call-btn {
+      background: var(--c-bg-subtle);
+      border: 1px solid var(--c-border);
+      border-radius: var(--c-radius-md);
+      color: var(--c-brand);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .dealer-call-btn:hover {
+      background: var(--c-brand);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Concept Highlights Box */
+    .concept-overview-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 16px 24px 0;
+      color: #cbd5e1;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .concept-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #10b981;
+      color: #022c22;
+    }
+  </style>
+</head>
+<body data-concept="concept-1" data-lang="bn">
+
+  <!-- ========================================================================
+       TOP CONTROL BAR & SHOWCASE CONTROLLER
+       ======================================================================== -->
+  <header class="showcase-header">
+    <div class="showcase-title-area">
+      <span class="showcase-badge">Interactive Preview</span>
+      <span class="showcase-title">Smart Agriculture Assistant — UI/UX Modernization Suite</span>
+    </div>
+
+    <div class="showcase-controls">
+      <!-- Concept Switcher -->
+      <div class="control-group">
+        <button class="control-btn active" id="btn-concept-1" onclick="switchConcept('concept-1')">
+          <span>🌾 Concept 1: Modern Bio-Agri</span>
+        </button>
+        <button class="control-btn" id="btn-concept-2" onclick="switchConcept('concept-2')">
+          <span>⚡ Concept 2: Cyber AI Platform</span>
+        </button>
+        <button class="control-btn" id="btn-concept-3" onclick="switchConcept('concept-3')">
+          <span>🏛️ Concept 3: Swiss Minimalist</span>
+        </button>
+      </div>
+
+      <!-- Language Switcher -->
+      <div class="control-group">
+        <button class="control-btn active active-lang" id="btn-lang-bn" onclick="switchLanguage('bn')">
+          <span>🇧🇩 বাংলা</span>
+        </button>
+        <button class="control-btn" id="btn-lang-en" onclick="switchLanguage('en')">
+          <span>🇬🇧 English</span>
+        </button>
+      </div>
+
+      <!-- Viewport Device Switcher -->
+      <div class="control-group">
+        <button class="control-btn active active-view" id="btn-view-desktop" onclick="switchViewport('desktop')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+          <span>Desktop</span>
+        </button>
+        <button class="control-btn" id="btn-view-tablet" onclick="switchViewport('tablet')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>
+          <span>Tablet</span>
+        </button>
+        <button class="control-btn" id="btn-view-mobile" onclick="switchViewport('mobile')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>
+          <span>Mobile</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Concept Details Header Strip -->
+  <div class="concept-overview-box" id="concept-overview-box">
+    <div>
+      <span class="concept-tag" id="concept-badge">Concept 1 Active</span>
+      <strong style="margin-left: 10px; color: #fff;" id="concept-title-text">Modern Agriculture Dashboard</strong>
+      <span style="margin-left: 8px;" id="concept-desc-text">— Nature-inspired emerald & warm earth tones, high-contrast typography, farmer-first cards, and telemetry charts.</span>
+    </div>
+    <div style="font-size: 12px; color: #94a3b8;">
+      💡 Tip: Click any navigation item, toggle Siri states, or switch to Mobile View to test responsive UI.
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN APP PREVIEW FRAME
+       ======================================================================== -->
+  <div class="viewport-stage" id="viewport-stage" data-view="desktop">
+    <div class="app-frame" id="app-frame">
+
+      <!-- ================= SIDEBAR ================= -->
+      <aside class="app-sidebar">
+        <div>
+          <!-- Brand -->
+          <div class="brand-block">
+            <div class="brand-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" />
+                <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" />
+              </svg>
+            </div>
+            <div>
+              <div class="brand-title" data-i18n="brand_name">স্মার্ট কৃষি সহকারী</div>
+              <div class="brand-subtitle" data-i18n="brand_sub">সহজ ও আধুনিক কৃষিসেবা</div>
+            </div>
+          </div>
+
+          <!-- Nav List -->
+          <div class="nav-label" data-i18n="nav_menu">মেনু ও মডিউল</div>
+          <ul class="nav-list">
+            <li>
+              <button class="nav-item-btn active" id="nav-dash" onclick="navigatePage('dashboard')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                <span data-i18n="nav_dashboard">ড্যাশবোর্ড</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-item-btn" id="nav-adv" onclick="navigatePage('advisory')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                <span data-i18n="nav_advisory">এআই কৃষি সহকারী (AI)</span>
+                <span class="nav-item-badge">AI Live</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-item-btn" id="nav-scan" onclick="navigatePage('scanner')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+                <span data-i18n="nav_scanner">রোগ নির্ণয় স্ক্যানার</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-item-btn" id="nav-deal" onclick="navigatePage('dealers')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/><path d="m2 7 10-5 10 5v2H2z"/></svg>
+                <span data-i18n="nav_dealers">ডিলার ডিরেক্টরি</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer-card">
+          <div class="live-status-pill">
+            <span class="pulse-dot"></span>
+            <span data-i18n="status_online">সার্ভার সক্রিয় • রিয়েল-টাইম</span>
+          </div>
+          <p style="font-size: 11px; color: #94a3b8; line-height: 1.4;" data-i18n="sidebar_verified_note">
+            উপজেলা কৃষি কর্মকর্তা দ্বারা প্রত্যয়িত ও নিয়ন্ত্রিত।
+          </p>
+        </div>
+      </aside>
+
+      <!-- ================= MAIN CONTENT ================= -->
+      <main class="app-main">
+
+        <!-- Mobile Header Bar -->
+        <div class="mobile-topbar">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div style="width:30px; height:30px; border-radius:8px; background:var(--c-brand-gradient); display:grid; place-items:center; color:#fff;">🌾</div>
+            <strong style="font-size:14px; color:var(--c-text-primary);" data-i18n="brand_name">স্মার্ট কৃষি সহকারী</strong>
+          </div>
+          <button class="siri-pill-trigger" style="padding: 6px 12px; font-size: 11px;" onclick="navigatePage('advisory')">
+            <span class="siri-pill-mini-orb"></span>
+            <span>AI Assistant</span>
+          </button>
+        </div>
+
+        <!-- Desktop/Tablet Top Header -->
+        <div class="app-topbar">
+          <div class="topbar-left">
+            <h1 id="page-title" data-i18n="dash_hero_title">এক নজরে আপনার খামার</h1>
+            <p id="page-desc" data-i18n="dash_hero_sub">আবহাওয়া বার্তা, পাইকারি বাজারদর ও দৈনন্দিন কৃষি পরামর্শ এক জায়গায়।</p>
+          </div>
+
+          <div class="topbar-actions">
+            <!-- District Selector -->
+            <div class="district-select-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              <select id="district-picker" onchange="changeDistrict(this.value)">
+                <option value="rajshahi">রাজশাহী (Rajshahi)</option>
+                <option value="bogura">বগুড়া (Bogura)</option>
+                <option value="rangpur">রংপুর (Rangpur)</option>
+                <option value="jessore">যশোর (Jessore)</option>
+                <option value="dinajpur">দিনাজপুর (Dinajpur)</option>
+                <option value="dhaka">ঢাকা (Dhaka)</option>
+              </select>
+            </div>
+
+            <!-- Siri Assistant Trigger Pill -->
+            <button class="siri-pill-trigger" onclick="navigatePage('advisory')">
+              <span class="siri-pill-mini-orb"></span>
+              <span data-i18n="voice_assistant_btn">মুখে কথা বলুন (Voice)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= BODY VIEWS ================= -->
+        <div class="app-body">
+
+          <!-- ================= PAGE 1: DASHBOARD ================= -->
+          <div id="page-dashboard-view">
+
+            <!-- Weather Telemetry Stat Cards -->
+            <div class="grid-4">
+              <!-- Temperature -->
+              <div class="ui-card">
+                <div class="stat-card-head">
+                  <span class="stat-label" data-i18n="weather_temp">তাপমাত্রা</span>
+                  <div class="stat-icon-wrap">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+                  </div>
+                </div>
+                <div class="stat-value" id="val-temp">২৮ °সে</div>
+                <span class="stat-subtext positive" data-i18n="weather_temp_delta">☀️ রৌদ্রোজ্জ্বল / স্বাভাবিক</span>
+              </div>
+
+              <!-- Humidity -->
+              <div class="ui-card">
+                <div class="stat-card-head">
+                  <span class="stat-label" data-i18n="weather_humidity">বাতাসের আর্দ্রতা</span>
+                  <div class="stat-icon-wrap" style="color: #0284c7;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/></svg>
+                  </div>
+                </div>
+                <div class="stat-value" id="val-humidity">৭২%</div>
+                <span class="stat-subtext positive" data-i18n="weather_humidity_delta">🌱 ফসলের জন্য উপযোগী</span>
+              </div>
+
+              <!-- Rain Chance -->
+              <div class="ui-card">
+                <div class="stat-card-head">
+                  <span class="stat-label" data-i18n="weather_rain">বৃষ্টির সম্ভাবনা</span>
+                  <div class="stat-icon-wrap" style="color: #7c3aed;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>
+                  </div>
+                </div>
+                <div class="stat-value" id="val-rain">১৫%</div>
+                <span class="stat-subtext neutral" data-i18n="weather_rain_delta">আজ বৃষ্টির সম্ভাবনা কম</span>
+              </div>
+
+              <!-- Wind Speed -->
+              <div class="ui-card">
+                <div class="stat-card-head">
+                  <span class="stat-label" data-i18n="weather_wind">বাতাসের গতি</span>
+                  <div class="stat-icon-wrap" style="color: #16a34a;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>
+                  </div>
+                </div>
+                <div class="stat-value" id="val-wind">১১ কিমি/ঘণ্টা</div>
+                <span class="stat-subtext neutral" data-i18n="weather_wind_delta">🍃 মৃদু বাতাস</span>
+              </div>
+            </div>
+
+            <!-- Wholesale Market Cards -->
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg>
+                  <span data-i18n="market_section_title">পাইকারি বাজারদর</span>
+                </h2>
+                <p class="section-desc" data-i18n="market_section_sub">প্রতি কুইন্টাল (১০০ কেজি) সম্ভাব্য দর। নমুনা প্রদর্শনী।</p>
+              </div>
+            </div>
+
+            <div class="grid-4">
+              <!-- Paddy -->
+              <div class="ui-card market-crop-card">
+                <div class="market-card-top">
+                  <div class="crop-name">🌾 <span data-i18n="crop_paddy">ধান (প্যাডি)</span></div>
+                  <span class="crop-delta up">+৳২০</span>
+                </div>
+                <div class="crop-price">৳১,১৫০ <span class="crop-unit">/ কুইন্টাল</span></div>
+                <svg width="100%" height="28" viewBox="0 0 100 28" fill="none">
+                  <path d="M0 24 Q 25 18, 50 20 T 100 6" stroke="#16a34a" stroke-width="2.5" fill="none"/>
+                </svg>
+              </div>
+
+              <!-- Potato -->
+              <div class="ui-card market-crop-card">
+                <div class="market-card-top">
+                  <div class="crop-name">🥔 <span data-i18n="crop_potato">গোল আলু</span></div>
+                  <span class="crop-delta down">-৳৩০</span>
+                </div>
+                <div class="crop-price">৳১,৪০০ <span class="crop-unit">/ কুইন্টাল</span></div>
+                <svg width="100%" height="28" viewBox="0 0 100 28" fill="none">
+                  <path d="M0 8 Q 30 12, 60 18 T 100 26" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+                </svg>
+              </div>
+
+              <!-- Onion -->
+              <div class="ui-card market-crop-card">
+                <div class="market-card-top">
+                  <div class="crop-name">🧅 <span data-i18n="crop_onion">দেশি পেঁয়াজ</span></div>
+                  <span class="crop-delta up">+৳১৫০</span>
+                </div>
+                <div class="crop-price">৳২,৯০০ <span class="crop-unit">/ কুইন্টাল</span></div>
+                <svg width="100%" height="28" viewBox="0 0 100 28" fill="none">
+                  <path d="M0 26 Q 30 20, 60 10 T 100 4" stroke="#16a34a" stroke-width="2.5" fill="none"/>
+                </svg>
+              </div>
+
+              <!-- Maize -->
+              <div class="ui-card market-crop-card">
+                <div class="market-card-top">
+                  <div class="crop-name">🌽 <span data-i18n="crop_maize">ভুট্টা</span></div>
+                  <span class="crop-delta up">+৳১০</span>
+                </div>
+                <div class="crop-price">৳১,২৫০ <span class="crop-unit">/ কুইন্টাল</span></div>
+                <svg width="100%" height="28" viewBox="0 0 100 28" fill="none">
+                  <path d="M0 22 Q 35 19, 70 14 T 100 8" stroke="#16a34a" stroke-width="2.5" fill="none"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Charts & Insights Row -->
+            <div class="grid-2" style="margin-top: 6px;">
+              <!-- Chart Card -->
+              <div class="ui-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <h3 style="font-size:16px; font-weight:800; color:var(--c-text-primary);" data-i18n="chart_title">৭ দিনের বাজারদর প্রবণতা</h3>
+                    <p style="font-size:12px; color:var(--c-text-muted);" data-i18n="chart_sub">সাপ্তাহিক মূল্যচিত্র (টাকা/কুইন্টাল)</p>
+                  </div>
+                  <span class="stat-subtext positive" data-i18n="live_stream">● লাইভ ডাটা</span>
+                </div>
+
+                <div class="chart-container">
+                  <svg class="svg-chart" viewBox="0 0 450 180" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="gradPaddy" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#16a34a" stop-opacity="0.25"/>
+                        <stop offset="100%" stop-color="#16a34a" stop-opacity="0.0"/>
+                      </linearGradient>
+                      <linearGradient id="gradOnion" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.25"/>
+                        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.0"/>
+                      </linearGradient>
+                    </defs>
+                    <!-- Grid Lines -->
+                    <line x1="0" y1="30" x2="450" y2="30" stroke="var(--c-border)" stroke-dasharray="3,3"/>
+                    <line x1="0" y1="80" x2="450" y2="80" stroke="var(--c-border)" stroke-dasharray="3,3"/>
+                    <line x1="0" y1="130" x2="450" y2="130" stroke="var(--c-border)" stroke-dasharray="3,3"/>
+
+                    <!-- Onion Area + Line -->
+                    <path d="M 0 140 Q 75 120, 150 100 T 300 60 T 450 30 L 450 170 L 0 170 Z" fill="url(#gradOnion)"/>
+                    <path d="M 0 140 Q 75 120, 150 100 T 300 60 T 450 30" stroke="#f59e0b" stroke-width="3" fill="none"/>
+
+                    <!-- Paddy Area + Line -->
+                    <path d="M 0 155 Q 80 145, 160 148 T 320 135 T 450 120 L 450 170 L 0 170 Z" fill="url(#gradPaddy)"/>
+                    <path d="M 0 155 Q 80 145, 160 148 T 320 135 T 450 120" stroke="#16a34a" stroke-width="3" fill="none"/>
+
+                    <!-- Interactive Data Points -->
+                    <circle cx="150" cy="100" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+                    <circle cx="300" cy="60" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+                    <circle cx="450" cy="30" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+
+                    <circle cx="160" cy="148" r="5" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+                    <circle cx="320" cy="135" r="5" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+                    <circle cx="450" cy="120" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+                  </svg>
+                </div>
+
+                <div class="chart-legend">
+                  <div class="legend-item"><span class="legend-dot" style="background:#16a34a;"></span> <span data-i18n="crop_paddy">ধান (Paddy)</span></div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span> <span data-i18n="crop_onion">পেঁয়াজ (Onion)</span></div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span> <span data-i18n="crop_potato">আলু (Potato)</span></div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#0ea5e9;"></span> <span data-i18n="crop_maize">ভুট্টা (Maize)</span></div>
+                </div>
+              </div>
+
+              <!-- Agronomy Insights Card -->
+              <div class="ui-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                  <h3 style="font-size:16px; font-weight:800; color:var(--c-text-primary); margin-bottom:4px;" data-i18n="insight_title">বাজার বিশ্লেষণ ও বিশেষ পরামর্শ</h3>
+                  <p style="font-size:12px; color:var(--c-text-muted);" data-i18n="insight_sub">কৃষি বিশেষজ্ঞদের আজকের সুপারিশ</p>
+                  
+                  <div style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
+                    <div style="display:flex; gap:10px; align-items:flex-start;">
+                      <div style="width:26px; height:26px; border-radius:8px; background:rgba(22,163,74,0.15); color:#16a34a; display:grid; place-items:center; flex-shrink:0;">🌾</div>
+                      <p style="font-size:13px; color:var(--c-text-secondary); line-height:1.45;" data-i18n="insight_1">ধানের দাম স্থিতিশীল — ভালোভাবে শুকিয়ে গুদামজাত করলে ভালো লাভ হতে পারে।</p>
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:flex-start;">
+                      <div style="width:26px; height:26px; border-radius:8px; background:rgba(245,158,11,0.15); color:#f59e0b; display:grid; place-items:center; flex-shrink:0;">📈</div>
+                      <p style="font-size:13px; color:var(--c-text-secondary); line-height:1.45;" data-i18n="insight_2">পেঁয়াজের চাহিদা তুঙ্গে; সর্বোচ্চ দাম পেতে অল্প অল্প করে বাজারে ছাড়ুন।</p>
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:flex-start;">
+                      <div style="width:26px; height:26px; border-radius:8px; background:rgba(14,165,233,0.15); color:#0ea5e9; display:grid; place-items:center; flex-shrink:0;">🌱</div>
+                      <p style="font-size:13px; color:var(--c-text-secondary); line-height:1.45;" data-i18n="insight_3">আলুর বাজার স্বাভাবিক; হিমাগার থেকে খালাসের পরিস্থিতি পর্যবেক্ষণ করুন।</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="background:var(--c-bg-subtle); border-radius:var(--c-radius-md); padding:12px 14px; margin-top:16px; display:flex; align-items:center; justify-content:space-between;">
+                  <span style="font-size:12px; font-weight:700; color:var(--c-text-primary);" data-i18n="action_ask_ai">ফসল নিয়ে কোনো প্রশ্ন আছে?</span>
+                  <button class="control-btn active" style="padding:4px 10px; font-size:11px;" onclick="navigatePage('advisory')" data-i18n="ask_now_btn">এআইকে জিজ্ঞেস করুন</button>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- END DASHBOARD VIEW -->
+
+
+          <!-- ================= PAGE 2: AI ASSISTANT (SIRI VOICE UI) ================= -->
+          <div id="page-advisory-view" style="display: none;">
+
+            <!-- Siri Interactive Center Hero -->
+            <div class="siri-hero-card">
+
+              <!-- Animated 3D Siri Orb -->
+              <div class="siri-orb-wrapper" id="siri-orb-wrapper" data-state="idle" onclick="toggleMicRecording()">
+                <div class="siri-orb"></div>
+                <div class="siri-orb-ring"></div>
+                <div class="siri-orb-ring-2"></div>
+              </div>
+
+              <!-- Audio Waveform Spectrum Bars -->
+              <div class="audio-waveform-bars" id="audio-waveform-bars">
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+              </div>
+
+              <h2 style="font-size: 22px; font-weight: 800; color: var(--c-text-primary); margin-bottom: 6px;" id="siri-status-text" data-i18n="siri_status_idle">
+                আমি আপনার এআই কৃষি সহকারী। কিছু জানতে চান?
+              </h2>
+              <p style="font-size: 13.5px; color: var(--c-text-secondary); max-width: 520px; margin-bottom: 14px;" data-i18n="siri_status_sub">
+                বাংলায় কথা বলুন অথবা নিচে লিখুন। সার, সেচ, রোগবালাই বা আবহাওয়া সংক্রান্ত সব উত্তর পাবেন।
+              </p>
+
+              <!-- State Simulator Buttons (For Design Evaluation) -->
+              <div class="assistant-state-nav">
+                <span style="font-size: 11px; font-weight: 700; color: var(--c-text-muted); align-self: center; margin-right: 4px;">State Demo:</span>
+                <button class="state-btn active" id="btn-state-idle" onclick="setAssistantState('idle')">1. Idle</button>
+                <button class="state-btn" id="btn-state-listening" onclick="setAssistantState('listening')">2. Listening</button>
+                <button class="state-btn" id="btn-state-processing" onclick="setAssistantState('processing')">3. Processing</button>
+                <button class="state-btn" id="btn-state-speaking" onclick="setAssistantState('speaking')">4. Speaking</button>
+                <button class="state-btn" id="btn-state-error" onclick="setAssistantState('error')">5. Error</button>
+              </div>
+
+              <!-- Interaction Input Box -->
+              <div class="assistant-input-box">
+                <input type="text" class="assistant-input-field" id="assistant-text-input" placeholder="যেমন: ধানের ব্লাস্ট রোগ হলে কী করব?" data-i18n-placeholder="adv_input_placeholder">
+                <button class="assistant-mic-btn" id="assistant-mic-trigger" title="Speak in Bangla/English" onclick="toggleMicRecording()">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg>
+                </button>
+                <button class="assistant-send-btn" onclick="submitAssistantQuery()" title="Send">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 14-7-7 14-2-5-5-2Z"/></svg>
+                </button>
+              </div>
+
+              <!-- Preset Quick Questions -->
+              <div class="quick-questions-row">
+                <button class="quick-q-btn" onclick="askPreset('ধানের ব্লাস্ট রোগ প্রতিরোধ করব কীভাবে?')" data-i18n="q1">ধানের ব্লাস্ট রোগ</button>
+                <button class="quick-q-btn" onclick="askPreset('আলুর নাবি ধসা রোগ হলে কী স্প্রে করব?')" data-i18n="q2">আলুর নাবি ধসা</button>
+                <button class="quick-q-btn" onclick="askPreset('ইউরিয়া সার কিস্তিতে প্রয়োগের সঠিক নিয়ম')" data-i18n="q3">ইউরিয়া সারের নিয়ম</button>
+                <button class="quick-q-btn" onclick="askPreset('পোকামাকড় দমনে নিম তেলের তৈরি পদ্ধতি')" data-i18n="q4">জৈব বালাইনাশক</button>
+              </div>
+
+              <!-- Real Response Output Card -->
+              <div class="assistant-response-card" id="assistant-response-card">
+                <div class="assistant-avatar">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/></svg>
+                </div>
+                <div class="assistant-response-content">
+                  <h4 id="response-title" data-i18n="resp_sample_title">ধানের ব্লাস্ট রোগ সংক্রান্ত বিশেষজ্ঞ সমাধান:</h4>
+                  <p id="response-body" data-i18n="resp_sample_body">
+                    ইউরিয়া সারের অতিরিক্ত প্রয়োগ বন্ধ রাখুন। জমিতে সব সময় পানি ধরে রাখুন এবং অবিলম্বে ট্রাইসাইক্লাজোল ৭৫ ডব্লিউপি (যেমন: ট্রপার বা বাণ ০.৭৫ গ্রাম/লিটার) অথবা নাটিভো পানিতে গুলে আক্রান্ত পাতায় বিকেলে স্প্রে করুন।
+                  </p>
+                  <div class="audio-playback-bar" onclick="playVoiceSample()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    <span data-i18n="play_audio_btn">বাংলায় অডিও শুনুন (TTS Playback)</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div><!-- END AI ADVISORY VIEW -->
+
+
+          <!-- ================= PAGE 3: DISEASE SCANNER ================= -->
+          <div id="page-scanner-view" style="display: none;">
+
+            <div class="ui-card">
+              <h2 style="font-size: 18px; font-weight: 800; color: var(--c-text-primary); margin-bottom: 4px;" data-i18n="scan_section_title">
+                আক্রান্ত পাতার ছবি স্ক্যান করুন
+              </h2>
+              <p style="font-size: 13px; color: var(--c-text-muted); margin-bottom: 20px;" data-i18n="scan_section_sub">
+                সঠিক রোগ নির্ণয়ের জন্য পর্যাপ্ত আলোতে পাতার একটি স্পষ্ট ছবি তুলুন বা আপলোড করুন।
+              </p>
+
+              <!-- Upload Dropzone -->
+              <div class="scanner-dropzone">
+                <div class="scanner-icon-circle">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                </div>
+                <strong style="font-size: 15px; color: var(--c-text-primary);" data-i18n="dropzone_title">ছবি ড্র্যাগ করুন অথবা ব্রাউজ করুন</strong>
+                <span style="font-size: 12px; color: var(--c-text-muted);" data-i18n="dropzone_sub">JPG, JPEG, PNG ফরম্যাট সমর্থিত (সর্বোচ্চ ১০ এমবি)</span>
+              </div>
+
+              <!-- Interactive Sample Leaf Selector -->
+              <div style="margin-top: 18px; text-align: center;">
+                <span style="font-size: 12px; font-weight: 700; color: var(--c-text-muted);" data-i18n="sample_leaf_label">নমুনা পাতা দিয়ে পরীক্ষা করুন:</span>
+                <div class="leaf-sample-row">
+                  <button class="leaf-sample-pill active" onclick="simulateScan('rice_blast')">🌾 ধানের ব্লাস্ট রোগ (Rice Blast)</button>
+                  <button class="leaf-sample-pill" onclick="simulateScan('brown_spot')">🍂 বাদামী দাগ রোগ (Brown Spot)</button>
+                  <button class="leaf-sample-pill" onclick="simulateScan('healthy')">🌿 সুস্থ ও নিরোগ পাতা (Healthy Leaf)</button>
+                  <button class="leaf-sample-pill" onclick="simulateScan('late_blight')">🥔 আলুর নাবি ধসা (Late Blight)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Diagnosis Result Card -->
+            <div class="ui-card diagnosis-result-card" style="margin-top: 18px;">
+              <div class="diagnosis-leaf-preview">
+                <div class="scan-laser-line"></div>
+                <div style="text-align: center; z-index: 1;">
+                  <span style="font-size: 38px;">🍃</span>
+                  <div style="font-size: 11px; font-weight: 700; margin-top: 4px; color: #6ee7b7;" data-i18n="scanning_complete">বিশ্লেষণ সম্পন্ন</div>
+                </div>
+              </div>
+
+              <div class="diagnosis-details-col">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                  <div>
+                    <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--c-text-muted);" data-i18n="diag_result_heading">শনাক্তকৃত ফলাফল</span>
+                    <h3 id="diag-crop-name">ধানের ব্লাস্ট রোগ (Rice Leaf Blast) <span class="severity-badge infected" id="diag-badge">সংক্রমিত</span></h3>
+                  </div>
+                  <div style="text-align: right;">
+                    <div style="font-size: 22px; font-weight: 800; color: var(--c-brand);" id="diag-confidence">৯৪.২%</div>
+                    <span style="font-size: 11px; font-weight: 600; color: var(--c-text-muted);" data-i18n="confidence_label">নির্ভরযোগ্যতা</span>
+                  </div>
+                </div>
+
+                <div class="diagnosis-metrics-row">
+                  <div class="diag-metric">
+                    <span class="diag-metric-label" data-i18n="affected_crop">আক্রান্ত ফসল</span>
+                    <span class="diag-metric-val" id="diag-crop-type">ধান (বোরো / আমন)</span>
+                  </div>
+                  <div class="diag-metric">
+                    <span class="diag-metric-label" data-i18n="pathogen_type">রোগের ধরন</span>
+                    <span class="diag-metric-val" id="diag-pathogen">ছত্রাকজনিত (Magnaporthe oryzae)</span>
+                  </div>
+                  <div class="diag-metric">
+                    <span class="diag-metric-label" data-i18n="method_used">পদ্ধতি</span>
+                    <span class="diag-metric-val" style="color:var(--c-brand);">ONNX Neural Model</span>
+                  </div>
+                </div>
+
+                <div class="remedy-box" id="diag-remedy-text">
+                  <strong>সুপারিশকৃত প্রতিকার:</strong> ইউরিয়া সার সাময়িকভাবে বন্ধ রাখুন। আক্রান্ত জমিতে পানি ধরে রাখুন এবং ট্রাইসাইক্লাজোল ৭৫ ডব্লিউপি প্রতি লিটার পানিতে ০.৭৫ গ্রাম হারে স্প্রে করুন।
+                </div>
+              </div>
+            </div>
+
+          </div><!-- END SCANNER VIEW -->
+
+
+          <!-- ================= PAGE 4: VERIFIED DEALERS ================= -->
+          <div id="page-dealers-view" style="display: none;">
+
+            <div class="ui-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div>
+                  <h2 style="font-size: 18px; font-weight: 800; color: var(--c-text-primary);" data-i18n="dealer_search_title">
+                    অনুমোদিত ডিলার নেটওয়ার্ক
+                  </h2>
+                  <p style="font-size: 13px; color: var(--c-text-muted);" data-i18n="dealer_search_sub">
+                    আপনার নিকটস্থ প্রত্যয়িত সার, কীটনাশক ও উন্নত বীজের তালিকা।
+                  </p>
+                </div>
+
+                <!-- Dealer Search Input -->
+                <div style="background: var(--c-bg-subtle); border-radius: var(--c-radius-md); padding: 6px 14px; display: flex; align-items: center; gap: 8px; border: 1px solid var(--c-border); width: 100%; max-width: 320px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+                  <input type="text" placeholder="ডিলার বা পণ্যের নাম খুঁজুন..." style="border:none; background:transparent; outline:none; font-size:13px; color:var(--c-text-primary); width:100%; font-family:inherit;">
+                </div>
+              </div>
+            </div>
+
+            <!-- Dealer Cards Grid -->
+            <div class="grid-3" style="margin-top: 14px;">
+              <!-- Dealer 1 -->
+              <div class="ui-card dealer-card">
+                <div>
+                  <div class="dealer-head">
+                    <div class="dealer-icon-box">🏪</div>
+                    <span class="dealer-verified-tag">✓ কৃষি বিভাগ প্রত্যয়িত</span>
+                  </div>
+                  <div class="dealer-name" data-i18n="dealer_1_name">গ্রিন ভ্যালি এগ্রো সাপ্লাইয়ার্স</div>
+                  
+                  <div class="dealer-detail-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span data-i18n="dealer_1_addr">দোকান #১৪, কেন্দ্রীয় কৃষি পাইকারি বাজার, রাজশাহী</span>
+                  </div>
+                  <div class="dealer-detail-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/></svg>
+                    <span data-i18n="dealer_1_prods">কীটনাশক, ছত্রাকনাশক, প্রত্যয়িত হাইব্রিড বীজ</span>
+                  </div>
+                </div>
+
+                <a href="tel:+8801711223344" class="dealer-call-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span>কল করুন: +880 1711-223344</span>
+                </a>
+              </div>
+
+              <!-- Dealer 2 -->
+              <div class="ui-card dealer-card">
+                <div>
+                  <div class="dealer-head">
+                    <div class="dealer-icon-box">🌾</div>
+                    <span class="dealer-verified-tag">✓ কৃষি বিভাগ প্রত্যয়িত</span>
+                  </div>
+                  <div class="dealer-name" data-i18n="dealer_2_name">কিষাণ সেবা কীটনাশক ও সার ভাণ্ডার</div>
+                  
+                  <div class="dealer-detail-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span data-i18n="dealer_2_addr">হোল্ডিং ৫৮, স্টেশন রোড বাজার, বগুড়া</span>
+                  </div>
+                  <div class="dealer-detail-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/></svg>
+                    <span data-i18n="dealer_2_prods">ইউরিয়া, ডিএপি, পটাশ, অনুখাদ্য, স্প্রেয়ার মেশিন</span>
+                  </div>
+                </div>
+
+                <a href="tel:+8801822556677" class="dealer-call-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span>কল করুন: +880 1822-556677</span>
+                </a>
+              </div>
+
+              <!-- Dealer 3 -->
+              <div class="ui-card dealer-card">
+                <div>
+                  <div class="dealer-head">
+                    <div class="dealer-icon-box">🌱</div>
+                    <span class="dealer-verified-tag">✓ কৃষি বিভাগ প্রত্যয়িত</span>
+                  </div>
+                  <div class="dealer-name" data-i18n="dealer_3_name">এগ্রিলিঙ্ক বায়ো-ক্রপ সলিউশনস</div>
+                  
+                  <div class="dealer-detail-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span data-i18n="dealer_3_addr">প্লট ১২, উপজেলা কৃষি কমপ্লেক্স গেট, রংপুর</span>
+                  </div>
+                  <div class="dealer-detail-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/></svg>
+                    <span data-i18n="dealer_3_prods">জৈব সার, নিম নির্যাস, ফেরোমোন ফাঁদ ও ট্রাইকোডার্মা</span>
+                  </div>
+                </div>
+
+                <a href="tel:+8801933889900" class="dealer-call-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span>কল করুন: +880 1933-889900</span>
+                </a>
+              </div>
+            </div>
+
+          </div><!-- END DEALERS VIEW -->
+
+        </div><!-- END APP BODY -->
+
+        <!-- Mobile Bottom Nav -->
+        <div class="mobile-bottom-nav">
+          <button class="mobile-nav-btn active" id="mob-nav-dash" onclick="navigatePage('dashboard')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+            <span data-i18n="nav_dashboard">ড্যাশবোর্ড</span>
+          </button>
+          <button class="mobile-nav-btn" id="mob-nav-adv" onclick="navigatePage('advisory')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <span>AI Assistant</span>
+          </button>
+          <button class="mobile-nav-btn" id="mob-nav-scan" onclick="navigatePage('scanner')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M7 12h10"/></svg>
+            <span data-i18n="nav_scanner">স্ক্যানার</span>
+          </button>
+          <button class="mobile-nav-btn" id="mob-nav-deal" onclick="navigatePage('dealers')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg>
+            <span data-i18n="nav_dealers">ডিলার</span>
+          </button>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CLIENT INTERACTIVITY & LOCALIZATION SCRIPT
+       ======================================================================== -->
+  <script>
+    // Bilingual Dictionaries
+    const I18N = {
+      bn: {
+        brand_name: "স্মার্ট কৃষি সহকারী",
+        brand_sub: "সহজ ও আধুনিক কৃষিসেবা",
+        nav_menu: "মেনু ও মডিউল",
+        nav_dashboard: "ড্যাশবোর্ড",
+        nav_advisory: "এআই কৃষি সহকারী",
+        nav_scanner: "রোগ নির্ণয় স্ক্যানার",
+        nav_dealers: "ডিলার ডিরেক্টরি",
+        status_online: "সার্ভার সক্রিয় • রিয়েল-টাইম",
+        sidebar_verified_note: "উপজেলা কৃষি কর্মকর্তা দ্বারা প্রত্যয়িত ও নিয়ন্ত্রিত।",
+        voice_assistant_btn: "মুখে কথা বলুন (Voice)",
+        dash_hero_title: "এক নজরে আপনার খামার",
+        dash_hero_sub: "আবহাওয়া বার্তা, পাইকারি বাজারদর ও দৈনন্দিন কৃষি পরামর্শ এক জায়গায়।",
+        weather_temp: "তাপমাত্রা",
+        weather_temp_delta: "☀️ রৌদ্রোজ্জ্বল / স্বাভাবিক",
+        weather_humidity: "বাতাসের আর্দ্রতা",
+        weather_humidity_delta: "🌱 ফসলের জন্য উপযোগী",
+        weather_rain: "বৃষ্টির সম্ভাবনা",
+        weather_rain_delta: "আজ বৃষ্টির সম্ভাবনা কম",
+        weather_wind: "বাতাসের গতি",
+        weather_wind_delta: "🍃 মৃদু বাতাস",
+        market_section_title: "পাইকারি বাজারদর",
+        market_section_sub: "প্রতি কুইন্টাল (১০০ কেজি) সম্ভাব্য দর। নমুনা প্রদর্শনী।",
+        crop_paddy: "ধান (প্যাডি)",
+        crop_potato: "গোল আলু",
+        crop_onion: "দেশি পেঁয়াজ",
+        crop_maize: "ভুট্টা",
+        chart_title: "৭ দিনের বাজারদর প্রবণতা",
+        chart_sub: "সাপ্তাহিক মূল্যচিত্র (টাকা/কুইন্টাল)",
+        live_stream: "● লাইভ ডাটা",
+        insight_title: "বাজার বিশ্লেষণ ও বিশেষ পরামর্শ",
+        insight_sub: "কৃষি বিশেষজ্ঞদের আজকের সুপারিশ",
+        insight_1: "ধানের দাম স্থিতিশীল — ভালোভাবে শুকিয়ে গুদামজাত করলে ভালো লাভ হতে পারে।",
+        insight_2: "পেঁয়াজের চাহিদা তুঙ্গে; সর্বোচ্চ দাম পেতে অল্প অল্প করে বাজারে ছাড়ুন।",
+        insight_3: "আলুর বাজার স্বাভাবিক; হিমাগার থেকে খালাসের পরিস্থিতি পর্যবেক্ষণ করুন।",
+        action_ask_ai: "ফসল নিয়ে কোনো প্রশ্ন আছে?",
+        ask_now_btn: "এআইকে জিজ্ঞেস করুন",
+        siri_status_idle: "আমি আপনার এআই কৃষি সহকারী। কিছু জানতে চান?",
+        siri_status_sub: "বাংলায় কথা বলুন অথবা নিচে লিখুন। সার, সেচ, রোগবালাই বা আবহাওয়া সংক্রান্ত সব উত্তর পাবেন।",
+        adv_input_placeholder: "যেমন: ধানের ব্লাস্ট রোগ হলে কী করব?",
+        q1: "ধানের ব্লাস্ট রোগ",
+        q2: "আলুর নাবি ধসা",
+        q3: "ইউরিয়া সারের নিয়ম",
+        q4: "জৈব বালাইনাশক",
+        resp_sample_title: "ধানের ব্লাস্ট রোগ সংক্রান্ত বিশেষজ্ঞ সমাধান:",
+        resp_sample_body: "ইউরিয়া সারের অতিরিক্ত প্রয়োগ বন্ধ রাখুন। জমিতে সব সময় পানি ধরে রাখুন এবং অবিলম্বে ট্রাইসাইক্লাজোল ৭৫ ডব্লিউপি (যেমন: ট্রপার বা বাণ ০.৭৫ গ্রাম/লিটার) অথবা নাটিভো পানিতে গুলে আক্রান্ত পাতায় বিকেলে স্প্রে করুন।",
+        play_audio_btn: "বাংলায় অডিও শুনুন (TTS Playback)",
+        scan_section_title: "আক্রান্ত পাতার ছবি স্ক্যান করুন",
+        scan_section_sub: "সঠিক রোগ নির্ণয়ের জন্য পর্যাপ্ত আলোতে পাতার একটি স্পষ্ট ছবি তুলুন বা আপলোড করুন।",
+        dropzone_title: "ছবি ড্র্যাগ করুন অথবা ব্রাউজ করুন",
+        dropzone_sub: "JPG, JPEG, PNG ফরম্যাট সমর্থিত (সর্বোচ্চ ১০ এমবি)",
+        sample_leaf_label: "নমুনা পাতা দিয়ে পরীক্ষা করুন:",
+        scanning_complete: "বিশ্লেষণ সম্পন্ন",
+        diag_result_heading: "শনাক্তকৃত ফলাফল",
+        confidence_label: "নির্ভরযোগ্যতা",
+        affected_crop: "আক্রান্ত ফসল",
+        pathogen_type: "রোগের ধরন",
+        method_used: "পদ্ধতি",
+        dealer_search_title: "অনুমোদিত ডিলার নেটওয়ার্ক",
+        dealer_search_sub: "আপনার নিকটস্থ প্রত্যয়িত সার, কীটনাশক ও উন্নত বীজের তালিকা।",
+        dealer_1_name: "গ্রিন ভ্যালি এগ্রো সাপ্লাইয়ার্স",
+        dealer_1_addr: "দোকান #১৪, কেন্দ্রীয় কৃষি পাইকারি বাজার, রাজশাহী",
+        dealer_1_prods: "কীটনাশক, ছত্রাকনাশক, প্রত্যয়িত হাইব্রিড বীজ",
+        dealer_2_name: "কিষাণ সেবা কীটনাশক ও সার ভাণ্ডার",
+        dealer_2_addr: "হোল্ডিং ৫৮, স্টেশন রোড বাজার, বগুড়া",
+        dealer_2_prods: "ইউরিয়া, ডিএপি, পটাশ, অনুখাদ্য, স্প্রেয়ার মেশিন",
+        dealer_3_name: "এগ্রিলিঙ্ক বায়ো-ক্রপ সলিউশনস",
+        dealer_3_addr: "প্লট ১২, উপজেলা কৃষি কমপ্লেক্স গেট, রংপুর",
+        dealer_3_prods: "জৈব সার, নিম নির্যাস, ফেরোমোন ফাঁদ ও ট্রাইকোডার্মা"
+      },
+      en: {
+        brand_name: "Smart Agriculture Assistant",
+        brand_sub: "Intelligent Agronomic Advisory",
+        nav_menu: "Modules & Tools",
+        nav_dashboard: "Dashboard",
+        nav_advisory: "AI Advisor",
+        nav_scanner: "Plant Disease Scanner",
+        nav_dealers: "Dealers Directory",
+        status_online: "Server Online • Real-Time",
+        sidebar_verified_note: "Verified by Regional Agriculture Extension Officers.",
+        voice_assistant_btn: "Voice Interaction (AI)",
+        dash_hero_title: "Your Farm at a Glance",
+        dash_hero_sub: "Indicative weather telemetry, wholesale grain rates, and actionable agronomy insights.",
+        weather_temp: "Temperature",
+        weather_temp_delta: "☀️ Sunny / Optimal",
+        weather_humidity: "Humidity",
+        weather_humidity_delta: "🌱 Favorable for Crops",
+        weather_rain: "Precipitation",
+        weather_rain_delta: "Low chance today",
+        weather_wind: "Wind Speed",
+        weather_wind_delta: "🍃 Gentle breeze",
+        market_section_title: "Wholesale Market Rates",
+        market_section_sub: "Estimated price per quintal (100 kg). Market telemetry.",
+        crop_paddy: "Paddy Rice",
+        crop_potato: "Potato",
+        crop_onion: "Red Onion",
+        crop_maize: "Yellow Maize",
+        chart_title: "7-Day Market Price Trends",
+        chart_sub: "Weekly price fluctuation curves (BDT / quintal)",
+        live_stream: "● Live Stream",
+        insight_title: "Market Analysis & Agronomic Advice",
+        insight_sub: "Daily verified agronomy recommendations",
+        insight_1: "Paddy prices remain stable — properly sun-drying before storage ensures peak return.",
+        insight_2: "Onion demand is surging; release inventory gradually to capture peak margins.",
+        insight_3: "Potato supply is normal; monitor cold storage dispatch rates to plan marketing.",
+        action_ask_ai: "Have a farming question?",
+        ask_now_btn: "Ask AI Assistant",
+        siri_status_idle: "How can I assist your farm today?",
+        siri_status_sub: "Speak or type in English or Bangla. Get verified crop nutrition, disease control, and weather advice.",
+        adv_input_placeholder: "e.g., How do I treat Rice Blast disease?",
+        q1: "Rice Leaf Blast",
+        q2: "Potato Late Blight",
+        q3: "Urea Fertilizer Timing",
+        q4: "Neem Biopesticide",
+        resp_sample_title: "Expert Recommendation for Rice Blast:",
+        resp_sample_body: "Temporarily withhold excessive nitrogen fertilizer. Maintain standing water in the paddy. Immediately apply Tricyclazole 75 WP (0.75 g/L) or Nativo mixed with water during late afternoon hours.",
+        play_audio_btn: "Listen in English / Bangla (TTS Playback)",
+        scan_section_title: "Scan Leaf for Disease Detection",
+        scan_section_sub: "Upload or capture a well-lit photo of an affected leaf for instant AI diagnostics and remedy.",
+        dropzone_title: "Drag & Drop leaf photo or Browse",
+        dropzone_sub: "Supports JPG, JPEG, PNG (up to 10MB)",
+        sample_leaf_label: "Or test with pre-loaded samples:",
+        scanning_complete: "Analysis Complete",
+        diag_result_heading: "Diagnostic Result",
+        confidence_label: "Confidence",
+        affected_crop: "Target Crop",
+        pathogen_type: "Pathogen",
+        method_used: "Inference Engine",
+        dealer_search_title: "Authorized Dealer Network",
+        dealer_search_sub: "Directory of certified suppliers for seeds, fertilizer, and crop protection products.",
+        dealer_1_name: "Green Valley Agro Supplies",
+        dealer_1_addr: "Shop #14, Central Krishi Market, Rajshahi",
+        dealer_1_prods: "Pesticides, Fungicides, Certified Hybrid Seeds",
+        dealer_2_name: "Kishan Seva Pesticide & Fertilizer Store",
+        dealer_2_addr: "Holding 58, Station Road Bazaar, Bogura",
+        dealer_2_prods: "Urea, DAP, Potash, Micronutrients, Sprayers",
+        dealer_3_name: "Agrilink Bio-Crop Solutions",
+        dealer_3_addr: "Plot 12, Upazila Agriculture Complex Gate, Rangpur",
+        dealer_3_prods: "Organic Bio-Fertilizers, Neem Extracts, Pheromone Traps"
+      }
+    };
+
+    let currentLang = 'bn';
+    let currentConcept = 'concept-1';
+    let currentViewport = 'desktop';
+    let currentPage = 'dashboard';
+    let isListening = false;
+
+    // Switch Concept
+    function switchConcept(conceptId) {
+      currentConcept = conceptId;
+      document.body.setAttribute('data-concept', conceptId);
+
+      document.querySelectorAll('.control-btn[id^="btn-concept-"]').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('btn-' + conceptId).classList.add('active');
+
+      const badge = document.getElementById('concept-badge');
+      const title = document.getElementById('concept-title-text');
+      const desc = document.getElementById('concept-desc-text');
+
+      if (conceptId === 'concept-1') {
+        badge.innerText = 'Concept 1 Active';
+        badge.style.background = '#10b981';
+        badge.style.color = '#022c22';
+        title.innerText = 'Modern Agriculture Dashboard';
+        desc.innerText = '— Nature-inspired emerald & warm earth tones, high-contrast typography, farmer-first cards, and telemetry charts.';
+      } else if (conceptId === 'concept-2') {
+        badge.innerText = 'Concept 2 Active';
+        badge.style.background = '#06b6d4';
+        badge.style.color = '#083344';
+        title.innerText = 'Smart AI Agriculture Platform';
+        desc.innerText = '— High-tech cyber agronomy, midnight slate canvas, animated Siri glowing orb, neon telemetry HUD, and neural diagnostics.';
+      } else if (conceptId === 'concept-3') {
+        badge.innerText = 'Concept 3 Active';
+        badge.style.background = '#c48b48';
+        badge.style.color = '#382305';
+        title.innerText = 'Premium Minimalist Platform';
+        desc.innerText = '— Swiss & Scandinavian enterprise elegance, warm alabaster surfaces, olive accents, refined micro-typography, and quiet precision.';
+      }
+    }
+
+    // Switch Language
+    function switchLanguage(lang) {
+      currentLang = lang;
+      document.body.setAttribute('data-lang', lang);
+
+      document.querySelectorAll('.control-btn[id^="btn-lang-"]').forEach(btn => btn.classList.remove('active', 'active-lang'));
+      document.getElementById('btn-lang-' + lang).classList.add('active', 'active-lang');
+
+      // Update text nodes
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang] && I18N[lang][key]) {
+          el.innerText = I18N[lang][key];
+        }
+      });
+
+      // Update input placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (I18N[lang] && I18N[lang][key]) {
+          el.setAttribute('placeholder', I18N[lang][key]);
+        }
+      });
+
+      // Update values
+      if (lang === 'en') {
+        document.getElementById('val-temp').innerText = '28 °C';
+        document.getElementById('val-humidity').innerText = '72%';
+        document.getElementById('val-rain').innerText = '15%';
+        document.getElementById('val-wind').innerText = '11 km/h';
+      } else {
+        document.getElementById('val-temp').innerText = '২৮ °সে';
+        document.getElementById('val-humidity').innerText = '৭২%';
+        document.getElementById('val-rain').innerText = '১৫%';
+        document.getElementById('val-wind').innerText = '১১ কিমি/ঘণ্টা';
+      }
+    }
+
+    // Switch Viewport
+    function switchViewport(view) {
+      currentViewport = view;
+      const stage = document.getElementById('viewport-stage');
+      stage.setAttribute('data-view', view);
+
+      document.querySelectorAll('.control-btn[id^="btn-view-"]').forEach(btn => btn.classList.remove('active', 'active-view'));
+      document.getElementById('btn-view-' + view).classList.add('active', 'active-view');
+    }
+
+    // Page Navigation
+    function navigatePage(pageId) {
+      currentPage = pageId;
+
+      const pages = ['dashboard', 'advisory', 'scanner', 'dealers'];
+      pages.forEach(p => {
+        const viewEl = document.getElementById('page-' + p + '-view');
+        if (viewEl) viewEl.style.display = (p === pageId) ? 'block' : 'none';
+
+        // Desktop nav item
+        const navBtn = document.getElementById('nav-' + p.substring(0, 4));
+        if (navBtn) {
+          if (p === pageId) navBtn.classList.add('active');
+          else navBtn.classList.remove('active');
+        }
+
+        // Mobile nav item
+        const mobNavBtn = document.getElementById('mob-nav-' + p.substring(0, 4));
+        if (mobNavBtn) {
+          if (p === pageId) mobNavBtn.classList.add('active');
+          else mobNavBtn.classList.remove('active');
+        }
+      });
+
+      // Update Header title
+      const titleEl = document.getElementById('page-title');
+      const descEl = document.getElementById('page-desc');
+
+      if (pageId === 'dashboard') {
+        titleEl.innerText = I18N[currentLang].dash_hero_title;
+        descEl.innerText = I18N[currentLang].dash_hero_sub;
+      } else if (pageId === 'advisory') {
+        titleEl.innerText = (currentLang === 'bn') ? 'এআই কৃষি পরামর্শ ও ভয়েস সহকারী' : 'AI Agronomic Advisor & Voice Assistant';
+        descEl.innerText = (currentLang === 'bn') ? 'ইন্টারেক্টিভ রিয়েল-টাইম ভয়েস ইন্টারফেস' : 'Real-time voice & text interactive interface';
+      } else if (pageId === 'scanner') {
+        titleEl.innerText = (currentLang === 'bn') ? 'ফসলের পাতা রোগ নির্ণয় স্ক্যানার' : 'Plant Disease Leaf Diagnostic Scanner';
+        descEl.innerText = (currentLang === 'bn') ? 'পাতার ছবি বিশ্লেষণ করে তাৎক্ষণিক রোগ ও প্রতিকার জানুন' : 'Instant neural leaf classification & actionable remedies';
+      } else if (pageId === 'dealers') {
+        titleEl.innerText = (currentLang === 'bn') ? 'অনুমোদিত ডিলার নেটওয়ার্ক ডিরেক্টরি' : 'Certified Dealer & Agrochemical Network';
+        descEl.innerText = (currentLang === 'bn') ? 'আপনার এলাকার সরকারি প্রত্যয়িত বিশ্বস্ত ডিলারের সন্ধান' : 'Find certified suppliers near your farm';
+      }
+    }
+
+    // Siri Assistant State Controller
+    function setAssistantState(state) {
+      const orbWrapper = document.getElementById('siri-orb-wrapper');
+      const waveBars = document.getElementById('audio-waveform-bars');
+      const statusText = document.getElementById('siri-status-text');
+
+      orbWrapper.setAttribute('data-state', state);
+
+      document.querySelectorAll('.state-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById('btn-state-' + state);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      if (state === 'idle') {
+        waveBars.classList.remove('active');
+        statusText.innerText = (currentLang === 'bn') ? 'আমি আপনার এআই কৃষি সহকারী। কিছু জানতে চান?' : 'How can I assist your farm today?';
+      } else if (state === 'listening') {
+        waveBars.classList.add('active');
+        statusText.innerText = (currentLang === 'bn') ? '🎙️ আপনার কথা শুনছি... বলুন...' : '🎙️ Listening to your question... Speak now...';
+      } else if (state === 'processing') {
+        waveBars.classList.add('active');
+        statusText.innerText = (currentLang === 'bn') ? '⚡ তথ্য বিশ্লেষণ করা হচ্ছে...' : '⚡ Processing agronomic data with AI...';
+      } else if (state === 'speaking') {
+        waveBars.classList.add('active');
+        statusText.innerText = (currentLang === 'bn') ? '🔊 উত্তর বলা হচ্ছে (Audio playback)...' : '🔊 Speaking response via localized TTS...';
+      } else if (state === 'error') {
+        waveBars.classList.remove('active');
+        statusText.innerText = (currentLang === 'bn') ? '⚠️ কথা স্পষ্ট বোঝা যায়নি। অনুগ্রহ করে আবার বলুন।' : '⚠️ Speech not recognized. Please try speaking closer to mic.';
+      }
+    }
+
+    // Toggle Mic Recording
+    function toggleMicRecording() {
+      if (!isListening) {
+        isListening = true;
+        setAssistantState('listening');
+        setTimeout(() => {
+          setAssistantState('processing');
+          setTimeout(() => {
+            setAssistantState('speaking');
+            isListening = false;
+          }, 1400);
+        }, 2200);
+      } else {
+        isListening = false;
+        setAssistantState('idle');
+      }
+    }
+
+    // Submit Query
+    function submitAssistantQuery() {
+      const input = document.getElementById('assistant-text-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      setAssistantState('processing');
+      setTimeout(() => {
+        setAssistantState('speaking');
+        document.getElementById('response-title').innerText = (currentLang === 'bn') ? `"${text}" সংক্রান্ত উত্তর:` : `Answer for "${text}":`;
+        document.getElementById('response-body').innerText = (currentLang === 'bn') ?
+          'আপনার বর্ণিত লক্ষণের ভিত্তিতে সুষম পটাশ সার প্রয়োগ করুন এবং আক্রান্ত পাতা সরিয়ে পরিষ্কার রাখুন। বিস্তারিত তথ্যের জন্য নিয়মিত সেচ ও জমি পর্যবেক্ষণ করুন।' :
+          'Based on the symptoms provided, apply balanced potassium fertilizer and ensure field aeration. Maintain proper irrigation schedule.';
+      }, 900);
+    }
+
+    function askPreset(q) {
+      document.getElementById('assistant-text-input').value = q;
+      submitAssistantQuery();
+    }
+
+    function playVoiceSample() {
+      setAssistantState('speaking');
+      setTimeout(() => {
+        setAssistantState('idle');
+      }, 3500);
+    }
+
+    // Leaf Scanner Simulation
+    function simulateScan(type) {
+      document.querySelectorAll('.leaf-sample-pill').forEach(p => p.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const cropName = document.getElementById('diag-crop-name');
+      const badge = document.getElementById('diag-badge');
+      const conf = document.getElementById('diag-confidence');
+      const cropType = document.getElementById('diag-crop-type');
+      const pathogen = document.getElementById('diag-pathogen');
+      const remedy = document.getElementById('diag-remedy-text');
+
+      if (type === 'rice_blast') {
+        cropName.innerHTML = 'ধানের ব্লাস্ট রোগ (Rice Leaf Blast) <span class="severity-badge infected">সংক্রমিত</span>';
+        conf.innerText = '৯৪.২%';
+        cropType.innerText = 'ধান (বোরো / আমন)';
+        pathogen.innerText = 'ছত্রাকজনিত (Magnaporthe oryzae)';
+        remedy.innerHTML = '<strong>সুপারিশকৃত প্রতিকার:</strong> ইউরিয়া সার সাময়িকভাবে বন্ধ রাখুন। আক্রান্ত জমিতে পানি ধরে রাখুন এবং ট্রাইসাইক্লাজোল ৭৫ ডব্লিউপি প্রতি লিটার পানিতে ০.৭৫ গ্রাম হারে স্প্রে করুন।';
+      } else if (type === 'brown_spot') {
+        cropName.innerHTML = 'বাদামী দাগ রোগ (Rice Brown Spot) <span class="severity-badge infected">সংক্রমিত</span>';
+        conf.innerText = '৯১.৮%';
+        cropType.innerText = 'ধান (প্যাডি)';
+        pathogen.innerText = 'ছত্রাকজনিত (Bipolaris oryzae)';
+        remedy.innerHTML = '<strong>সুপারিশকৃত প্রতিকার:</strong> জমিতে সুষম পটাশ ও জিংক সার দিন। নাটিভো (০.৬ গ্রাম/লিটার) অথবা ম্যানকোজেব (২ গ্রাম/লিটার) পানিতে গুলে পাতায় ভালো করে স্প্রে করুন।';
+      } else if (type === 'healthy') {
+        cropName.innerHTML = 'সুস্থ ও নিরোগ পাতা (Healthy Leaf) <span class="severity-badge healthy">নিরোগ</span>';
+        conf.innerText = '৯৮.৬%';
+        cropType.innerText = 'সবজি / খাদ্যশস্য';
+        pathogen.innerText = 'কোনো জীবাণু পাওয়া যায়নি';
+        remedy.innerHTML = '<strong>পরামর্শ:</strong> পাতা সম্পূর্ণ সুস্থ ও সতেজ। নিয়মিত পরিমিত সেচ ও সুষম সার প্রয়োগ বজায় রাখুন।';
+      } else if (type === 'late_blight') {
+        cropName.innerHTML = 'আলুর নাবি ধসা রোগ (Potato Late Blight) <span class="severity-badge infected">সংক্রমিত</span>';
+        conf.innerText = '৯৬.৩%';
+        cropType.innerText = 'গোল আলু (Potato)';
+        pathogen.innerText = 'ছত্রাক (Phytophthora infestans)';
+        remedy.innerHTML = '<strong>সুপারিশকৃত প্রতিকার:</strong> রিডোমিল গোল্ড (মেটালাক্সিল + ম্যানকোজেব) প্রতি লিটার পানিতে ২.৫ গ্রাম হারে মিশিয়ে কুয়াশাচ্ছন্ন আবহাওয়ায় স্প্রে করুন এবং আক্রান্ত পাতা ধ্বংস করুন।';
+      }
+    }
+
+    function changeDistrict(dist) {
+      console.log('District changed to:', dist);
+    }
+  </script>
+</body>
+</html>

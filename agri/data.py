@@ -3,6 +3,8 @@
 Keeping content here makes it easy to update or localize for Bangladeshi farmers.
 """
 
+from .i18n import to_english_digits
+
 # ==========================================
 # ADVISORY KNOWLEDGE BASE (BILINGUAL)
 # ==========================================
@@ -374,31 +376,46 @@ DISEASE_CLASSES = [
 # ==========================================
 VERIFIED_DEALERS = [
     {
+        "id": "dealer_1",
         "name": "গ্রিন ভ্যালি এগ্রো সাপ্লাইয়ার্স (Green Valley Agro Supplies)",
         "name_en": "Green Valley Agro Supplies",
-        "address": "দোকান #১৪, কেন্দ্রীয় কৃষি পাইকারি বাজার, সড়ক ৩",
-        "address_en": "Shop #14, Central Krishi Market, Road 3",
+        "address": "দোকান #১৪, কেন্দ্রীয় কৃষি পাইকারি বাজার, সড়ক ৩, রাজশাহী",
+        "address_en": "Shop #14, Central Krishi Market, Road 3, Rajshahi",
         "phone": "+880 1711-223344",
+        "phone_clean": "+8801711223344",
         "products": "কীটনাশক, ছত্রাকনাশক, প্রত্যয়িত হাইব্রিড বীজ",
         "products_en": "Pesticides, Fungicides, Certified Hybrid Seeds",
+        "category": "seeds",
+        "rating": "4.9",
+        "verified": True,
     },
     {
+        "id": "dealer_2",
         "name": "কিষাণ সেবা কীটনাশক ও সার ভাণ্ডার (Kishan Seva Pesticide & Fertilizer Store)",
         "name_en": "Kishan Seva Pesticide & Fertilizer Store",
-        "address": "হোল্ডিং ৫৮, স্টেশন রোড বাজার",
-        "address_en": "Holding 58, Station Road Bazaar",
+        "address": "হোল্ডিং ৫৮, স্টেশন রোড বাজার, বগুড়া",
+        "address_en": "Holding 58, Station Road Bazaar, Bogura",
         "phone": "+880 1822-556677",
+        "phone_clean": "+8801822556677",
         "products": "ইউরিয়া, ডিএপি, পটাশ, অনুখাদ্য, স্প্রেয়ার মেশিন",
         "products_en": "Urea, DAP, Potash, Micronutrients, Sprayers",
+        "category": "fert",
+        "rating": "4.8",
+        "verified": True,
     },
     {
+        "id": "dealer_3",
         "name": "এগ্রিলিঙ্ক বায়ো-ক্রপ সলিউশনস (Agrilink Bio-Crop Solutions)",
         "name_en": "Agrilink Bio-Crop Solutions",
-        "address": "প্লট ১২, উপজেলা কৃষি কমপ্লেক্স গেট",
-        "address_en": "Plot 12, Upazila Agriculture Complex Gate",
+        "address": "প্লট ১২, উপজেলা কৃষি কমপ্লেক্স গেট, রংপুর",
+        "address_en": "Plot 12, Upazila Agriculture Complex Gate, Rangpur",
         "phone": "+880 1933-889900",
+        "phone_clean": "+8801933889900",
         "products": "জৈব সার, নিম নির্যাস, ফেরোমোন ফাঁদ ও ট্রাইকোডার্মা",
         "products_en": "Organic Bio-Fertilizers, Neem Extracts, Pheromone Traps",
+        "category": "bio",
+        "rating": "4.95",
+        "verified": True,
     },
 ]
 
@@ -459,6 +476,8 @@ SAMPLE_WEATHER = [
 
 SAMPLE_MARKET = [
     {
+        "product_id": "paddy",
+        "category": "grain",
         "icon": "wheat",
         "name": "Paddy rice",
         "name_bn": "ধান (প্যাডি)",
@@ -472,6 +491,8 @@ SAMPLE_MARKET = [
         "trend": [1120, 1130, 1125, 1140, 1145, 1150, 1160],
     },
     {
+        "product_id": "potato",
+        "category": "vegetable",
         "icon": "sprout",
         "name": "Potato",
         "name_bn": "গোল আলু",
@@ -485,6 +506,8 @@ SAMPLE_MARKET = [
         "trend": [1440, 1430, 1425, 1410, 1405, 1400, 1395],
     },
     {
+        "product_id": "onion",
+        "category": "vegetable",
         "icon": "leaf",
         "name": "Red onion",
         "name_bn": "দেশি পেঁয়াজ",
@@ -498,6 +521,8 @@ SAMPLE_MARKET = [
         "trend": [2700, 2750, 2800, 2820, 2860, 2880, 2900],
     },
     {
+        "product_id": "maize",
+        "category": "grain",
         "icon": "wheat",
         "name": "Yellow maize",
         "name_bn": "ভুট্টা",
@@ -511,3 +536,127 @@ SAMPLE_MARKET = [
         "trend": [1230, 1235, 1240, 1242, 1245, 1248, 1250],
     },
 ]
+
+# ==========================================
+# REGIONAL DISTRICT TELEMETRY
+# ==========================================
+DISTRICT_OPTIONS = {
+    "rajshahi": {"name_bn": "রাজশাহী (Rajshahi)", "name_en": "Rajshahi", "temp": "২৮ °সে", "temp_en": "28 °C", "humidity": "৭২%", "rain": "১৫%", "wind": "১১ কিমি/ঘণ্টা", "wind_en": "11 km/h"},
+    "bogura": {"name_bn": "বগুড়া (Bogura)", "name_en": "Bogura", "temp": "২৭ °সে", "temp_en": "27 °C", "humidity": "৭৬%", "rain": "২০%", "wind": "৯ কিমি/ঘণ্টা", "wind_en": "9 km/h"},
+    "rangpur": {"name_bn": "রংপুর (Rangpur)", "name_en": "Rangpur", "temp": "২৫ °সে", "temp_en": "25 °C", "humidity": "৮১%", "rain": "৩৫%", "wind": "১৪ কিমি/ঘণ্টা", "wind_en": "14 km/h"},
+    "jessore": {"name_bn": "যশোর (Jessore)", "name_en": "Jessore", "temp": "২৯ °সে", "temp_en": "29 °C", "humidity": "৬৮%", "rain": "১০%", "wind": "১০ কিমি/ঘণ্টা", "wind_en": "10 km/h"},
+    "dinajpur": {"name_bn": "দিনাজপুর (Dinajpur)", "name_en": "Dinajpur", "temp": "২৬ °সে", "temp_en": "26 °C", "humidity": "৭৯%", "rain": "২৫%", "wind": "১২ কিমি/ঘণ্টা", "wind_en": "12 km/h"},
+    "dhaka": {"name_bn": "ঢাকা (Dhaka)", "name_en": "Dhaka", "temp": "৩০ °সে", "temp_en": "30 °C", "humidity": "৬৫%", "rain": "৫%", "wind": "৮ কিমি/ঘণ্টা", "wind_en": "8 km/h"},
+}
+
+
+def get_district_weather(district_key: str = "rajshahi", lang: str = "bn") -> list[dict]:
+    """Return localized 4-stat weather telemetry for the selected district."""
+    dist = DISTRICT_OPTIONS.get(district_key, DISTRICT_OPTIONS["rajshahi"])
+
+    def numerals(value: str) -> str:
+        """Weather cards use Western digits in English mode."""
+        return to_english_digits(value) if lang == "en" else value
+
+    return [
+        {
+            "icon": "thermometer",
+            "key": "weather_temp",
+            "label": "Temperature" if lang == "en" else "তাপমাত্রা",
+            "value": dist.get("temp" if lang == "bn" else "temp_en", dist["temp"]),
+            "delta": "Sunny / normal" if lang == "en" else "রৌদ্রোজ্জ্বল / স্বাভাবিক",
+            "delta_tone": "neutral",
+            "tone": "amber",
+            "visual": "sun",
+        },
+        {
+            "icon": "droplets",
+            "key": "weather_humidity",
+            "label": "Humidity" if lang == "en" else "বাতাসের আর্দ্রতা",
+            "value": numerals(dist["humidity"]),
+            "delta": "Optimal for crops" if lang == "en" else "ফসলের জন্য উপযোগী",
+            "delta_tone": "up",
+            "tone": "blue",
+            "visual": "humidity",
+        },
+        {
+            "icon": "cloud-rain",
+            "key": "weather_rain",
+            "label": "Rain chance" if lang == "en" else "বৃষ্টির সম্ভাবনা",
+            "value": numerals(dist["rain"]),
+            "delta": "Low precipitation" if lang == "en" else "আজ বৃষ্টির সম্ভাবনা কম",
+            "delta_tone": "neutral",
+            "tone": "violet",
+            "visual": "rain",
+        },
+        {
+            "icon": "wind",
+            "key": "weather_wind",
+            "label": "Wind speed" if lang == "en" else "বাতাসের গতি",
+            "value": dist.get("wind" if lang == "bn" else "wind_en", dist["wind"]),
+            "delta": "Gentle breeze" if lang == "en" else "মৃদু বাতাস",
+            "delta_tone": "neutral",
+            "tone": "green",
+            "visual": "wind",
+        },
+    ]
+
+
+# ==========================================
+# LEAF SAMPLE PRESETS FOR SCANNER PREVIEW
+# ==========================================
+SAMPLE_LEAF_PRESETS = {
+    "rice_blast": {
+        "name": "Rice Leaf Blast (Magnaporthe oryzae)",
+        "name_bn": "ধানের ব্লাস্ট রোগ (Rice Leaf Blast)",
+        "crop": "Paddy / Rice (Boro & Aman)",
+        "crop_bn": "ধান (বোরো ও আমন)",
+        "status": "Infected",
+        "confidence": "94.2%",
+        "confidence_bn": "৯৪.২%",
+        "pathogen": "Fungal (Magnaporthe oryzae)",
+        "pathogen_bn": "ছত্রাকজনিত (Magnaporthe oryzae)",
+        "remedy": "Temporarily withhold nitrogen fertilizer. Maintain standing water in paddy. Spray Tricyclazole 75 WP at 0.75 g/L during late afternoon.",
+        "remedy_bn": "ইউরিয়া সারের অতিরিক্ত প্রয়োগ বন্ধ রাখুন। জমিতে পানি ধরে রাখুন এবং ট্রাইসাইক্লাজোল ৭৫ ডব্লিউপি প্রতি লিটার পানিতে ০.৭৫ গ্রাম হারে স্প্রে করুন।",
+    },
+    "brown_spot": {
+        "name": "Rice Brown Spot (Bipolaris oryzae)",
+        "name_bn": "ধানের বাদামী দাগ রোগ (Brown Spot)",
+        "crop": "Paddy / Rice",
+        "crop_bn": "ধান (প্যাডি)",
+        "status": "Infected",
+        "confidence": "91.8%",
+        "confidence_bn": "৯১.৮%",
+        "pathogen": "Fungal (Bipolaris oryzae)",
+        "pathogen_bn": "ছত্রাকজনিত (Bipolaris oryzae)",
+        "remedy": "Apply balanced potassium and zinc fertilizers. Spray Nativo (0.6 g/L) or Mancozeb (2 g/L) thoroughly on foliage.",
+        "remedy_bn": "জমিতে পর্যাপ্ত পটাশ ও জিংক সার দিন। নাটিভো (০.৬ গ্রাম/লিটার) অথবা ম্যানকোজেব (২ গ্রাম/লিটার) পানিতে গুলে পাতায় ভালো করে স্প্রে করুন।",
+    },
+    "healthy": {
+        "name": "Healthy Leaf",
+        "name_bn": "সুস্থ ও নিরোগ পাতা (Healthy Leaf)",
+        "crop": "Vegetables / Cereals / Rice",
+        "crop_bn": "সবজি / খাদ্যশস্য / ধান",
+        "status": "Healthy",
+        "confidence": "98.6%",
+        "confidence_bn": "৯৮.৬%",
+        "pathogen": "None detected",
+        "pathogen_bn": "কোনো ক্ষতিকর জীবাণু পাওয়া যায়নি",
+        "remedy": "Leaf is healthy and vibrant. Continue balanced irrigation and scheduled nutrition management.",
+        "remedy_bn": "পাতা সম্পূর্ণ সুস্থ ও সতেজ। নিয়মিত পরিমিত সেচ ও সুষম সার প্রয়োগ বজায় রাখুন।",
+    },
+    "late_blight": {
+        "name": "Late Blight (Phytophthora infestans)",
+        "name_bn": "আলুর নাবি ধসা রোগ (Late Blight)",
+        "crop": "Potato / Tomato",
+        "crop_bn": "গোল আলু / টমেটো",
+        "status": "Infected",
+        "confidence": "96.3%",
+        "confidence_bn": "৯৬.৩%",
+        "pathogen": "Oomycete (Phytophthora infestans)",
+        "pathogen_bn": "ছত্রাকসদৃশ ওওমাইসিট (Phytophthora infestans)",
+        "remedy": "Spray Metalaxyl + Mancozeb (Ridomil Gold) at 2.5 g per litre. Remove and destroy infected foliage to prevent spread.",
+        "remedy_bn": "রিডোমিল গোল্ড (মেটালাক্সিল + ম্যানকোজেব) প্রতি লিটার পানিতে ২.৫ গ্রাম হারে মিশিয়ে স্প্রে করুন এবং আক্রান্ত পাতা ধ্বংস করুন।",
+    },
+}
+
