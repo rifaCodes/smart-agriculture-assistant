@@ -23,6 +23,7 @@ from agri.data import (
     DISTRICT_OPTIONS,
     SAMPLE_LEAF_PRESETS,
     SAMPLE_MARKET,
+    PADDY_CATALOG,
     VERIFIED_DEALERS,
     get_district_weather,
 )
@@ -34,7 +35,16 @@ from agri.i18n import (
 )
 from agri.icons import icon
 from agri.media import credits_html
+from agri.paddy_ui import (
+    paddy_cultivation_grid,
+    paddy_overview_grid,
+    paddy_photo_gallery,
+    paddy_sources_bar,
+    paddy_variety_card,
+    paddy_variety_hero,
+)
 from agri.selectors import render_district_picker, render_language_picker
+from agri.varieties import get_variety, list_varieties, variety_gallery_keys
 from agri.theme import (
     THEME_CSS,
     ai_orb_hero,
@@ -69,13 +79,15 @@ except Exception:
 # PAGE CONFIGURATION & GLOBAL THEME
 # ==========================================
 if "lang" not in st.session_state:
-    st.session_state.lang = "bn"
+    qp_lang = st.query_params.get("lang")
+    st.session_state.lang = qp_lang if qp_lang in ("bn", "en") else "bn"
 
 if "page" not in st.session_state:
     st.session_state.page = "dashboard"
 
 if "district" not in st.session_state:
-    st.session_state.district = "rajshahi"
+    qp_dist = st.query_params.get("district")
+    st.session_state.district = qp_dist if qp_dist in DISTRICT_OPTIONS else "rajshahi"
 
 if "lang_open" not in st.session_state:
     st.session_state.lang_open = False
@@ -146,7 +158,7 @@ def render_sidebar() -> None:
         st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
 
         for key, label, nav_icon in nav_items:
-            active = st.session_state.page == key
+            active = st.session_state.page == key and not st.query_params.get("variety")
             if st.button(
                 label,
                 key=f"nav_{key}",
@@ -154,6 +166,8 @@ def render_sidebar() -> None:
                 width="stretch",
                 type="primary" if active else "secondary",
             ):
+                if "variety" in st.query_params:
+                    del st.query_params["variety"]
                 st.session_state.page = key
                 st.rerun()
 
@@ -206,14 +220,20 @@ def render_dashboard() -> None:
     render_html(
         section(
             "trending-up",
-            t("market_section_title", lang),
-            f"{t('market_section_sub', lang)} ({dist_name})",
+            t("paddy_section_title", lang),
+            t("paddy_section_sub", lang),
         ),
         unsafe_allow_html=True,
     )
-    market_cards = "".join(market_card(item, lang) for item in SAMPLE_MARKET)
+    # Dedicated Paddy (ধান) variety catalog loaded dynamically from data/paddy_varieties.json.
+    # Every card uses its own authentic paddy image and opens the dynamic details view on click.
+    varieties = list_varieties()
+    paddy_cards = "".join(
+        paddy_variety_card(variety, lang=lang, district=district)
+        for variety in varieties
+    )
     render_html(
-        f'<div class="ag-grid ag-grid-market">{market_cards}</div>',
+        f'<div class="ag-variety-grid">{paddy_cards}</div>',
         unsafe_allow_html=True,
     )
 
@@ -282,12 +302,82 @@ def render_dashboard() -> None:
     # Attribution for the photography actually displayed above
     render_html(
         credits_html(
-            [item["product_id"] for item in SAMPLE_MARKET]
+            [(v.get("image") or {}).get("primary", "paddy") for v in varieties]
             + [product_id for product_id, _, _ in showcase_items],
             lang=lang,
         ),
         unsafe_allow_html=True,
     )
+
+
+# ==========================================
+# PADDY VARIETY DETAILS VIEW (DYNAMIC BY ID)
+# ==========================================
+def render_paddy_variety_detail(variety_id: str) -> None:
+    lang = st.session_state.lang
+
+    # Keep language & district query params aligned while viewing a variety
+    if "lang" in st.query_params and st.query_params.get("lang") != lang:
+        st.query_params["lang"] = lang
+    if (
+        "district" in st.query_params
+        and st.query_params.get("district") != st.session_state.district
+    ):
+        st.query_params["district"] = st.session_state.district
+
+    back_col, _ = st.columns([1.4, 3.6])
+    with back_col:
+        if st.button(
+            t("paddy_back_btn", lang),
+            key="paddy_back_to_list",
+            icon=":material/arrow_back:",
+            type="secondary",
+            width="stretch",
+        ):
+            if "variety" in st.query_params:
+                del st.query_params["variety"]
+            st.session_state.page = "dashboard"
+            st.rerun()
+
+    variety = get_variety(variety_id)
+    if not variety:
+        render_html(
+            empty_state(
+                "wheat",
+                t("paddy_not_found_title", lang),
+                t("paddy_not_found_sub", lang),
+            ),
+            unsafe_allow_html=True,
+        )
+        return
+
+    parts = [
+        paddy_variety_hero(variety, lang=lang),
+        section(
+            "wheat",
+            t("paddy_overview_title", lang),
+            t("paddy_overview_sub", lang),
+        ),
+        paddy_overview_grid(variety, lang=lang),
+        section(
+            "sprout",
+            t("paddy_cult_title", lang),
+            t("paddy_cult_sub", lang),
+        ),
+        paddy_cultivation_grid(variety, lang=lang),
+        section(
+            "file-image",
+            t("paddy_gallery_title", lang),
+            t("paddy_gallery_sub", lang),
+        ),
+        paddy_photo_gallery(variety, lang=lang),
+    ]
+    sources_markup = paddy_sources_bar(variety, lang=lang)
+    if sources_markup:
+        parts.append(sources_markup)
+    gallery_keys = [item["key"] for item in variety_gallery_keys(variety)]
+    parts.append(credits_html(gallery_keys, lang=lang))
+    render_html("".join(parts), unsafe_allow_html=True)
 
 
 # ==========================================
@@ -764,4 +854,11 @@ PAGES = {
     "dealers": render_dealers,
 }
 
-PAGES.get(st.session_state.page, render_dashboard)()
+main_slot = st.empty()
+selected_variety_id = st.query_params.get("variety")
+with main_slot.container():
+    if selected_variety_id:
+        render_paddy_variety_detail(str(selected_variety_id))
+    else:
+        active_page = st.session_state.page
+        PAGES.get(active_page, render_dashboard)()

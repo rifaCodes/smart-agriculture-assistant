@@ -481,14 +481,14 @@ SAMPLE_MARKET = [
         "icon": "wheat",
         "name": "Paddy rice",
         "name_bn": "ধান (প্যাডি)",
-        "price": "৳১,১৫০",
-        "price_en": "৳1,150",
-        "unit": "quintal",
-        "unit_bn": "কুইন্টাল",
-        "delta": "+৳২০",
-        "delta_en": "+৳20",
+        "price": "৳১১.৫০",
+        "price_en": "৳11.50",
+        "unit": "kg",
+        "unit_bn": "কেজি",
+        "delta": "+৳০.২০",
+        "delta_en": "+৳0.20",
         "tone": "up",
-        "trend": [1120, 1130, 1125, 1140, 1145, 1150, 1160],
+        "trend": [11.2, 11.3, 11.25, 11.4, 11.45, 11.5, 11.6],
     },
     {
         "product_id": "potato",
@@ -496,14 +496,14 @@ SAMPLE_MARKET = [
         "icon": "sprout",
         "name": "Potato",
         "name_bn": "গোল আলু",
-        "price": "৳১,৪০০",
-        "price_en": "৳1,400",
-        "unit": "quintal",
-        "unit_bn": "কুইন্টাল",
-        "delta": "-৳৩০",
-        "delta_en": "-৳30",
+        "price": "৳১৪",
+        "price_en": "৳14",
+        "unit": "kg",
+        "unit_bn": "কেজি",
+        "delta": "-৳০.৩০",
+        "delta_en": "-৳0.30",
         "tone": "down",
-        "trend": [1440, 1430, 1425, 1410, 1405, 1400, 1395],
+        "trend": [14.4, 14.3, 14.25, 14.1, 14.05, 14.0, 13.95],
     },
     {
         "product_id": "onion",
@@ -511,14 +511,14 @@ SAMPLE_MARKET = [
         "icon": "leaf",
         "name": "Red onion",
         "name_bn": "দেশি পেঁয়াজ",
-        "price": "৳২,৯০০",
-        "price_en": "৳2,900",
-        "unit": "quintal",
-        "unit_bn": "কুইন্টাল",
-        "delta": "+৳১৫০",
-        "delta_en": "+৳150",
+        "price": "৳২৯",
+        "price_en": "৳29",
+        "unit": "kg",
+        "unit_bn": "কেজি",
+        "delta": "+৳১.৫০",
+        "delta_en": "+৳1.50",
         "tone": "up",
-        "trend": [2700, 2750, 2800, 2820, 2860, 2880, 2900],
+        "trend": [27.0, 27.5, 28.0, 28.2, 28.6, 28.8, 29.0],
     },
     {
         "product_id": "maize",
@@ -526,15 +526,49 @@ SAMPLE_MARKET = [
         "icon": "wheat",
         "name": "Yellow maize",
         "name_bn": "ভুট্টা",
-        "price": "৳১,২৫০",
-        "price_en": "৳1,250",
-        "unit": "quintal",
-        "unit_bn": "কুইন্টাল",
-        "delta": "+৳১০",
-        "delta_en": "+৳10",
+        "price": "৳১২.৫০",
+        "price_en": "৳12.50",
+        "unit": "kg",
+        "unit_bn": "কেজি",
+        "delta": "+৳০.১০",
+        "delta_en": "+৳0.10",
         "tone": "up",
-        "trend": [1230, 1235, 1240, 1242, 1245, 1248, 1250],
+        "trend": [12.3, 12.35, 12.4, 12.42, 12.45, 12.48, 12.5],
     },
+]
+
+
+# ==========================================
+# PADDY (ধান) CATALOG
+# ------------------------------------------
+# Dedicated Paddy (ধান) product catalog for this section ONLY.
+#
+# - Only genuine paddy varieties; NOT processed rice (চাল), rice products,
+#   or unrelated items. Unrelated records elsewhere (SAMPLE_MARKET, showcase,
+#   chart) are untouched - this does not delete anything used elsewhere.
+# - Variety names verified against public sources (BRRI released list,
+#   BINA, Bangladeshi local-aromatic cultivars, Wikimedia 'Rice varieties
+#   of Bangladesh'). No per-variety market PRICE is asserted - prices are
+#   not verified and data is sample/indicative, not a live market feed.
+# - Honesty notes: "পোলাও ধান" and commercial names like "Miniket" are
+#   NOT asserted as officially-recognised paddy varieties here; aromatic
+#   rice made from varieties such as Kalijira/Kataribhog is different
+#   from verifying an official variety name. "BINA dhan" kept generic
+#   (exact BINA release number not verified).
+# - Image keys resolve per-variety via static/images/manifest.json.
+from .varieties import list_varieties as _list_varieties
+
+PADDY_CATALOG = [
+    {
+        "id": v["id"],
+        "product_id": (v.get("image") or {}).get("primary", "paddy"),
+        "category": "grain",
+        "name": (v.get("name") or {}).get("en", v["id"]),
+        "name_bn": (v.get("name") or {}).get("bn", v["id"]),
+        "subtitle": (v.get("subtitle") or {}).get("bn", ""),
+        "subtitle_en": (v.get("subtitle") or {}).get("en", ""),
+    }
+    for v in _list_varieties()
 ]
 
 # ==========================================

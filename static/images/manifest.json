@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-13",
+  "updated": "2026-12-04",
   "defaults": {
     "widths": [
       480,
@@ -47,7 +47,7 @@
   "gallery": {
     "paddy": [
       "paddy",
-      "wheat"
+      "dhan"
     ],
     "potato": [
       "potato",
@@ -85,15 +85,30 @@
     "paddy": {
       "file": "products/paddy",
       "alt": {
-        "bn": "ধান (পাসি) চালের দানা",
-        "en": "Raw paddy rice grains"
+        "bn": "মাঠে পাকতে থাকা ধানের শীষ",
+        "en": "Ripening paddy panicles in the field"
       },
       "category": "grain",
-      "credit": "cookbookman17",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File%3ABasmati_Rice_India%2C_raw.jpg",
-      "color": "#c59959",
+      "credit": "চিত্রকথক",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3AGrain_of_rice.jpg",
+      "color": "#707a4d",
+      "width": 1152,
+      "height": 864
+    },
+    "dhan": {
+      "file": "products/dhan",
+      "alt": {
+        "bn": "ধান (Paddy) — কৃষি ধান, অপরিশোধিত",
+        "en": "Paddy (ধান) — farm paddy, unprocessed"
+      },
+      "category": "grain",
+      "credit": "ROCKY",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3ABadshavog_-_%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A6%B6%E0%A6%BE%E0%A6%AD%E0%A7%8B%E0%A6%97_-_Paddy_-_DSC00602.jpg",
+      "color": "#aabfc4",
       "width": 1152,
       "height": 864
     },
@@ -319,6 +334,321 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "source": "https://commons.wikimedia.org/wiki/File%3ASolanum_melongena_24_08_2012_%281%29.JPG",
       "color": "#758f48",
+      "width": 1152,
+      "height": 864
+    },
+    "var-brri28": {
+      "file": "products/var-brri28",
+      "alt": {
+        "bn": "বিআর ২৮ (ব্রি ধান২৮) — খোসাসহ ধানের দানা",
+        "en": "BRRI dhan28 — unhulled paddy grains"
+      },
+      "category": "grain",
+      "credit": "ROCKY",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3ABRRI_Dhan_28_-_DSC00122.jpg",
+      "color": "#dcddd1",
+      "width": 1152,
+      "height": 864
+    },
+    "var-brri28-label": {
+      "file": "products/var-brri28-label",
+      "alt": {
+        "bn": "ব্রি ধান২৮ — জাদুঘরের নমুনা (স্কেলসহ)",
+        "en": "BRRI dhan28 — labelled museum specimen with scale"
+      },
+      "category": "grain",
+      "credit": "ROCKY",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3ABRRI_Dhan_28_-_DSC00121.jpg",
+      "color": "#a6bbbf",
+      "width": 1152,
+      "height": 864
+    },
+    "var-brri29": {
+      "file": "products/var-brri29",
+      "alt": {
+        "bn": "বিআর ২৯ (ব্রি ধান২৯) — খোসাসহ ধানের দানা",
+        "en": "BRRI dhan29 — unhulled paddy grains"
+      },
+      "category": "grain",
+      "credit": "ROCKY",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3ABRRI_Dhan_29_-_DSC00124.jpg",
+      "color": "#afb6ac",
+      "width": 1152,
+      "height": 864
+    },
+    "var-brri29-label": {
+      "file": "products/var-brri29-label",
+      "alt": {
+        "bn": "ব্রি ধান২৯ — জাদুঘরের নমুনা (স্কেলসহ)",
+        "en": "BRRI dhan29 — labelled museum specimen with scale"
+      },
+      "category": "grain",
+      "credit": "ROCKY",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3ABRRI_Dhan_29_-_DSC00123.jpg",
+      "color": "#b0c5c8",
+      "width": 1152,
+      "height": 864
+    },
+    "var-kalijira": {
+      "file": "products/var-kalijira",
+      "alt": {
+        "bn": "কালিজিরা ধান — কালচে খোসার ছোট দানা",
+        "en": "Kalijira paddy — small grains with dark husk"
+      },
+      "category": "grain",
+      "credit": "ROCKY",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3AKalijira_-_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%9C%E0%A6%BF%E0%A6%B0%E0%A6%BE_-_Paddy_-_DSC00615.jpg",
+      "color": "#6f706a",
+      "width": 1152,
+      "height": 864
+    },
+    "var-kalijira-label": {
+      "file": "products/var-kalijira-label",
+      "alt": {
+        "bn": "কালিজিরা ধান — জাদুঘরের নমুনা (স্কেলসহ)",
+        "en": "Kalijira paddy — labelled museum specimen with scale"
+      },
+      "category": "grain",
+      "credit": "ROCKY",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3AKalijira_-_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%9C%E0%A6%BF%E0%A6%B0%E0%A6%BE_-_Paddy_-_DSC00614.jpg",
+      "color": "#afc0c4",
+      "width": 1152,
+      "height": 864
+    },
+    "var-chinigura": {
+      "file": "products/var-chinigura",
+      "alt": {
+        "bn": "চিনিগুড়া ধান — খোসাসহ ছোট দানা",
+        "en": "Chinigura paddy — small unhulled grains"
+      },
+      "category": "grain",
+      "credit": "ROCKY",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3AChinigura_-_%E0%A6%9A%E0%A6%BF%E0%A6%A8%E0%A6%BF%E0%A6%97%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BE_-_Paddy_-_DSC00613.jpg",
+      "color": "#bbaf8f",
+      "width": 1152,
+      "height": 864
+    },
+    "var-chinigura-label": {
+      "file": "products/var-chinigura-label",
+      "alt": {
+        "bn": "চিনিগুড়া ধান — জাদুঘরের নমুনা (স্কেলসহ)",
+        "en": "Chinigura paddy — labelled museum specimen with scale"
+      },
+      "category": "grain",
+      "credit": "ROCKY",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3AChinigura_-_%E0%A6%9A%E0%A6%BF%E0%A6%A8%E0%A6%BF%E0%A6%97%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BE_-_Paddy_-_DSC00610.jpg",
+      "color": "#afc2c3",
+      "width": 1152,
+      "height": 864
+    },
+    "var-kataribhog": {
+      "file": "products/var-kataribhog",
+      "alt": {
+        "bn": "কাটারিভোগ ধান — খোসাসহ সরু দানা",
+        "en": "Kataribhog paddy — slender unhulled grains"
+      },
+      "category": "grain",
+      "credit": "ROCKY",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3AKataribhog_-_%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%AD%E0%A7%8B%E0%A6%97_-_Paddy_-_DSC00617.jpg",
+      "color": "#999071",
+      "width": 1152,
+      "height": 864
+    },
+    "var-kataribhog-label": {
+      "file": "products/var-kataribhog-label",
+      "alt": {
+        "bn": "কাটারিভোগ ধান — জাদুঘরের নমুনা (স্কেলসহ)",
+        "en": "Kataribhog paddy — labelled museum specimen with scale"
+      },
+      "category": "grain",
+      "credit": "ROCKY",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3AKataribhog_-_%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%AD%E0%A7%8B%E0%A6%97_-_Paddy_-_DSC00616.jpg",
+      "color": "#b6c9cb",
+      "width": 1152,
+      "height": 864
+    },
+    "rep-boro-harvest": {
+      "file": "products/rep-boro-harvest",
+      "alt": {
+        "bn": "বোরো মৌসুমে পাকা ধান কাটা (প্রতিনিধিত্বমূলক)",
+        "en": "Harvesting ripe Boro paddy (representative)"
+      },
+      "category": "grain",
+      "credit": "Zaheed Sarwer Khan",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3APaddy_Harvest_01.jpg",
+      "color": "#918458",
+      "width": 1152,
+      "height": 864
+    },
+    "rep-harvesting": {
+      "file": "products/rep-harvesting",
+      "alt": {
+        "bn": "কৃষকেরা পাকা ধান কাটছেন (প্রতিনিধিত্বমূলক)",
+        "en": "Farmers harvesting ripe paddy (representative)"
+      },
+      "category": "grain",
+      "credit": "Zaheed Sarwer Khan",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3AHarvesting_paddy.jpg",
+      "color": "#9c977f",
+      "width": 1152,
+      "height": 864
+    },
+    "rep-panicles": {
+      "file": "products/rep-panicles",
+      "alt": {
+        "bn": "মাঠে পাকতে থাকা ধানের শীষ (প্রতিনিধিত্বমূলক)",
+        "en": "Ripening paddy panicles (representative)"
+      },
+      "category": "grain",
+      "credit": "চিত্রকথক",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3AGrain_of_rice.jpg",
+      "color": "#707a4d",
+      "width": 1152,
+      "height": 864
+    },
+    "rep-wetland-harvest": {
+      "file": "products/rep-wetland-harvest",
+      "alt": {
+        "bn": "বিলের ধারে সোনালি ধান কাটা (প্রতিনিধিত্বমূলক)",
+        "en": "Golden paddy harvest beside a wetland (representative)"
+      },
+      "category": "grain",
+      "credit": "A S M Jobaer",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3ARice_harvesting_by_farmers_in_a_wetland_field%2C_Bangladesh_2026_01.jpg",
+      "color": "#677f58",
+      "width": 1152,
+      "height": 864
+    },
+    "cult-seedbed": {
+      "file": "products/cult-seedbed",
+      "alt": {
+        "bn": "বীজতলা থেকে চারা তোলা",
+        "en": "Lifting seedlings from the seedbed"
+      },
+      "category": "grain",
+      "credit": "MdRamjanAliWiki",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3ARice_seedling_harvesting_in_rural_Bangladesh.jpg",
+      "color": "#657a76",
+      "width": 1152,
+      "height": 864
+    },
+    "cult-transplanted": {
+      "file": "products/cult-transplanted",
+      "alt": {
+        "bn": "রোপণের পর ধানের জমি",
+        "en": "Paddy field after transplanting"
+      },
+      "category": "grain",
+      "credit": "MdRamjanAliWiki",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3ARice_seedlings_after_transplantation_in_rural_Bangladesh.jpg",
+      "color": "#7c7d75",
+      "width": 1152,
+      "height": 864
+    },
+    "cult-green-field": {
+      "file": "products/cult-green-field",
+      "alt": {
+        "bn": "দিনাজপুরে সবুজ ধানক্ষেত",
+        "en": "Green paddy fields in Dinajpur"
+      },
+      "category": "grain",
+      "credit": "Kritzolina",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3APaddy_fields_in_Dinajpur_District_01.jpg",
+      "color": "#b2b39c",
+      "width": 1152,
+      "height": 864
+    },
+    "cult-mature-field": {
+      "file": "products/cult-mature-field",
+      "alt": {
+        "bn": "পাকতে শুরু করা সোনালি-সবুজ ধানক্ষেত",
+        "en": "Paddy field turning golden"
+      },
+      "category": "grain",
+      "credit": "TarequlmrRZX",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3APaddy_field_in_Bangladesh.jpg",
+      "color": "#96a089",
+      "width": 1152,
+      "height": 864
+    },
+    "cult-golden-harvest": {
+      "file": "products/cult-golden-harvest",
+      "alt": {
+        "bn": "সোনালি পাকা ধান কাটা",
+        "en": "Harvesting golden ripe paddy"
+      },
+      "category": "grain",
+      "credit": "A S M Jobaer",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3ARice_harvesting_by_farmers_in_a_wetland_field%2C_Bangladesh_2026_05.jpg",
+      "color": "#76906d",
+      "width": 1152,
+      "height": 864
+    },
+    "cult-carrying": {
+      "file": "products/cult-carrying",
+      "alt": {
+        "bn": "কাটা ধানের আঁটি বাড়ি নেওয়া",
+        "en": "Carrying harvested paddy sheaves home"
+      },
+      "category": "grain",
+      "credit": "Zaheed Sarwer Khan",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3ACarrying_paddy_bales_01.jpg",
+      "color": "#a0965e",
+      "width": 1152,
+      "height": 864
+    },
+    "cult-drying": {
+      "file": "products/cult-drying",
+      "alt": {
+        "bn": "রোদে ধান শুকানো",
+        "en": "Sun-drying harvested paddy"
+      },
+      "category": "grain",
+      "credit": "IMG1952",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File%3APROCESSING_AND_DRYING_OF_PADDY_14_BANGLADESH_IMG_3504.jpg",
+      "color": "#a08a76",
       "width": 1152,
       "height": 864
     }

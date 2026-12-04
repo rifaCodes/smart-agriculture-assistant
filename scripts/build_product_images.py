@@ -8,6 +8,7 @@ Run from the project root::
 
     .venv/bin/python scripts/build_product_images.py            # build missing
     .venv/bin/python scripts/build_product_images.py --force    # rebuild all
+    .venv/bin/python scripts/build_product_images.py --only paddy,dhan  # rebuild some
 
 Originals are cached in ``~/.cache/agri-images`` (override with
 ``AGRI_IMAGE_CACHE``) so re-runs are fast and the repository stays small.
@@ -60,10 +61,19 @@ USER_AGENT = (
 # domain, CC BY or CC BY-SA; the licence + author are copied into the manifest
 # automatically and rendered in the dashboard's image-credit panel.
 ASSETS = {
+    # Grain-category default. Must be real paddy (ধান) on the plant / in the
+    # husk, never milled rice (চাল). The previous "Basmati Rice India, raw"
+    # photo showed milled white rice and was replaced for that reason.
     "paddy": {
-        "title": "File:Basmati Rice India, raw.jpg",
-        "alt_bn": "ধান (পাসি) চালের দানা",
-        "alt_en": "Raw paddy rice grains",
+        "title": "File:Grain of rice.jpg",
+        "alt_bn": "মাঠে পাকতে থাকা ধানের শীষ",
+        "alt_en": "Ripening paddy panicles in the field",
+        "category": "grain",
+    },
+    "dhan": {
+        "title": "File:Badshavog - বাদশাভোগ - Paddy - DSC00602.jpg",
+        "alt_bn": "ধান (Paddy) — কৃষি ধান, অপরিশোধিত",
+        "alt_en": "Paddy (ধান) — farm paddy, unprocessed",
         "category": "grain",
     },
     "potato": {
@@ -158,6 +168,42 @@ ASSETS = {
     },
 }
 
+# ---------------------------------------------------------------------------
+# Paddy-variety photography (ধানের জাত)
+# ---------------------------------------------------------------------------
+# Variety-specific specimens: unhulled paddy of the exact named variety,
+# photographed at the Shah Agricultural Information Library and Museum (GLAM
+# project, Wikimedia Bangladesh). Varieties without a verifiable photo use
+# *representative* Bangladeshi paddy photographs instead; the variety data
+# file (data/paddy_varieties.json) flags those so the UI can say so.
+PADDY_VARIETY_ASSETS = {
+    "var-brri28": ("File:BRRI Dhan 28 - DSC00122.jpg", "বিআর ২৮ (ব্রি ধান২৮) — খোসাসহ ধানের দানা", "BRRI dhan28 — unhulled paddy grains"),
+    "var-brri28-label": ("File:BRRI Dhan 28 - DSC00121.jpg", "ব্রি ধান২৮ — জাদুঘরের নমুনা (স্কেলসহ)", "BRRI dhan28 — labelled museum specimen with scale"),
+    "var-brri29": ("File:BRRI Dhan 29 - DSC00124.jpg", "বিআর ২৯ (ব্রি ধান২৯) — খোসাসহ ধানের দানা", "BRRI dhan29 — unhulled paddy grains"),
+    "var-brri29-label": ("File:BRRI Dhan 29 - DSC00123.jpg", "ব্রি ধান২৯ — জাদুঘরের নমুনা (স্কেলসহ)", "BRRI dhan29 — labelled museum specimen with scale"),
+    "var-kalijira": ("File:Kalijira - কালিজিরা - Paddy - DSC00615.jpg", "কালিজিরা ধান — কালচে খোসার ছোট দানা", "Kalijira paddy — small grains with dark husk"),
+    "var-kalijira-label": ("File:Kalijira - কালিজিরা - Paddy - DSC00614.jpg", "কালিজিরা ধান — জাদুঘরের নমুনা (স্কেলসহ)", "Kalijira paddy — labelled museum specimen with scale"),
+    "var-chinigura": ("File:Chinigura - চিনিগুড়া - Paddy - DSC00613.jpg", "চিনিগুড়া ধান — খোসাসহ ছোট দানা", "Chinigura paddy — small unhulled grains"),
+    "var-chinigura-label": ("File:Chinigura - চিনিগুড়া - Paddy - DSC00610.jpg", "চিনিগুড়া ধান — জাদুঘরের নমুনা (স্কেলসহ)", "Chinigura paddy — labelled museum specimen with scale"),
+    "var-kataribhog": ("File:Kataribhog - কাটারিভোগ - Paddy - DSC00617.jpg", "কাটারিভোগ ধান — খোসাসহ সরু দানা", "Kataribhog paddy — slender unhulled grains"),
+    "var-kataribhog-label": ("File:Kataribhog - কাটারিভোগ - Paddy - DSC00616.jpg", "কাটারিভোগ ধান — জাদুঘরের নমুনা (স্কেলসহ)", "Kataribhog paddy — labelled museum specimen with scale"),
+    # Representative (not variety-specific) Bangladeshi paddy photographs
+    "rep-boro-harvest": ("File:Paddy Harvest 01.jpg", "বোরো মৌসুমে পাকা ধান কাটা (প্রতিনিধিত্বমূলক)", "Harvesting ripe Boro paddy (representative)"),
+    "rep-harvesting": ("File:Harvesting paddy.jpg", "কৃষকেরা পাকা ধান কাটছেন (প্রতিনিধিত্বমূলক)", "Farmers harvesting ripe paddy (representative)"),
+    "rep-panicles": ("File:Grain of rice.jpg", "মাঠে পাকতে থাকা ধানের শীষ (প্রতিনিধিত্বমূলক)", "Ripening paddy panicles (representative)"),
+    "rep-wetland-harvest": ("File:Rice harvesting by farmers in a wetland field, Bangladesh 2026 01.jpg", "বিলের ধারে সোনালি ধান কাটা (প্রতিনিধিত্বমূলক)", "Golden paddy harvest beside a wetland (representative)"),
+    # Cultivation stages (shared gallery)
+    "cult-seedbed": ("File:Rice seedling harvesting in rural Bangladesh.jpg", "বীজতলা থেকে চারা তোলা", "Lifting seedlings from the seedbed"),
+    "cult-transplanted": ("File:Rice seedlings after transplantation in rural Bangladesh.jpg", "রোপণের পর ধানের জমি", "Paddy field after transplanting"),
+    "cult-green-field": ("File:Paddy fields in Dinajpur District 01.jpg", "দিনাজপুরে সবুজ ধানক্ষেত", "Green paddy fields in Dinajpur"),
+    "cult-mature-field": ("File:Paddy field in Bangladesh.jpg", "পাকতে শুরু করা সোনালি-সবুজ ধানক্ষেত", "Paddy field turning golden"),
+    "cult-golden-harvest": ("File:Rice harvesting by farmers in a wetland field, Bangladesh 2026 05.jpg", "সোনালি পাকা ধান কাটা", "Harvesting golden ripe paddy"),
+    "cult-carrying": ("File:Carrying paddy bales 01.jpg", "কাটা ধানের আঁটি বাড়ি নেওয়া", "Carrying harvested paddy sheaves home"),
+    "cult-drying": ("File:PROCESSING AND DRYING OF PADDY 14 BANGLADESH IMG 3504.jpg", "রোদে ধান শুকানো", "Sun-drying harvested paddy"),
+}
+for _key, (_title, _bn, _en) in PADDY_VARIETY_ASSETS.items():
+    ASSETS[_key] = {"title": _title, "alt_bn": _bn, "alt_en": _en, "category": "grain"}
+
 CATEGORIES = {
     "grain": "paddy",
     "vegetable": "tomato",
@@ -188,6 +234,10 @@ ALIASES = {
     "aubergine": "eggplant",
 }
 
+# Longest edge requested from Commons. Large enough for the 1152px variant,
+# far lighter than 6000px originals.
+SOURCE_WIDTH = 2048
+
 
 # ---------------------------------------------------------------------------
 # Commons helpers
@@ -198,6 +248,7 @@ def _api(titles: list[str]) -> dict:
         "format": "json",
         "prop": "imageinfo",
         "iiprop": "url|size|mime|extmetadata",
+        "iiurlwidth": SOURCE_WIDTH,
         "titles": "|".join(titles),
     }
     url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params)
@@ -223,7 +274,7 @@ def _metadata(titles: list[str]) -> dict[str, dict]:
                 continue
             meta = info.get("extmetadata") or {}
             found[page["title"]] = {
-                "url": info["url"],
+                "url": info.get("thumburl") or info["url"],
                 "width": info.get("width"),
                 "height": info.get("height"),
                 "mime": info.get("mime"),
@@ -347,7 +398,7 @@ def _save_variants(source: Path, key: str) -> dict:
 # ---------------------------------------------------------------------------
 # Manifest
 # ---------------------------------------------------------------------------
-def build(force: bool = False) -> None:
+def build(force: bool = False, only: frozenset[str] = frozenset()) -> None:
     titles = [asset["title"] for asset in ASSETS.values()]
     print(f"Looking up {len(titles)} files on Wikimedia Commons…")
     metadata = _metadata(titles)
@@ -365,17 +416,18 @@ def build(force: bool = False) -> None:
         if not info:
             continue
         print(f"• {key}: {asset['title']}")
-        suffix = Path(urllib.parse.urlparse(info["url"]).path).suffix.lower()
-        suffix = ".png" if suffix == ".png" else ".jpg"
-        original = CACHE_DIR / f"{key}{suffix}"
-        try:
-            _download(info["url"], original)
-        except Exception as error:
-            print(f"  ! download failed: {error}")
-            continue
-
         first_variant = PRODUCTS_DIR / f"{key}-{WIDTHS[0]}.webp"
-        if force or not first_variant.exists():
+        if force or key in only or not first_variant.exists():
+            suffix = Path(urllib.parse.urlparse(info["url"]).path).suffix.lower()
+            suffix = ".png" if suffix == ".png" else ".jpg"
+            original = CACHE_DIR / f"{key}{suffix}"
+            if key in only and original.exists():
+                original.unlink()  # source title may have changed
+            try:
+                _download(info["url"], original)
+            except Exception as error:
+                print(f"  ! download failed: {error}")
+                continue
             try:
                 geometry = _save_variants(original, key)
             except Exception as error:
@@ -411,7 +463,7 @@ def build(force: bool = False) -> None:
         "categories": CATEGORIES,
         "aliases": ALIASES,
         "gallery": {
-            "paddy": ["paddy", "wheat"],
+            "paddy": ["paddy", "dhan"],
             "potato": ["potato", "eggplant"],
             "onion": ["onion", "chili"],
             "maize": ["maize", "wheat"],
@@ -435,9 +487,15 @@ if __name__ == "__main__":
     parser.add_argument(
         "--force", action="store_true", help="re-encode every variant from source"
     )
+    parser.add_argument(
+        "--only", default="", help="comma-separated asset keys to re-encode"
+    )
     arguments = parser.parse_args()
     try:
-        build(force=arguments.force)
+        build(
+            force=arguments.force,
+            only=frozenset(key.strip() for key in arguments.only.split(",") if key.strip()),
+        )
     except urllib.error.URLError as error:  # pragma: no cover
         print("Network error:", error, file=sys.stderr)
         raise SystemExit(1)

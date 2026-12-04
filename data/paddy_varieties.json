@@ -1,0 +1,605 @@
+{
+  "schema": 1,
+  "updated": "2026-12-04",
+  "_policy": "Only information traceable to BRRI / BINA publications or peer-reviewed / reputable sources is recorded. A null value means no reliable figure was found; the UI shows 'data unavailable' instead of guessing. Season guidance is general BRRI practice for that season, NOT variety-specific, and is labelled as such in the UI. Image keys resolve through static/images/manifest.json.",
+
+  "labels": {
+    "seasons": {
+      "aus": {"bn": "আউশ", "en": "Aus"},
+      "aman": {"bn": "আমন", "en": "Aman"},
+      "boro": {"bn": "বোরো", "en": "Boro"}
+    }
+  },
+
+  "season_guidance": {
+    "boro": {
+      "cultivation": {
+        "bn": "নভেম্বর–ডিসেম্বরে বীজতলায় বীজ বপন করুন; শৈত্যপ্রবাহে বীজতলা স্বচ্ছ পলিথিন দিয়ে ঢেকে রাখুন। ৩৫–৪৫ দিন বয়সের চারা প্রতি গোছায় ২–৩টি করে ২০ × ১৫ সেমি বা ২০ × ২০ সেমি দূরত্বে রোপণ করুন।",
+        "en": "Sow the seedbed in November–December and cover it with clear polythene during cold spells. Transplant 35–45-day-old seedlings, 2–3 per hill, at 20 × 15 cm or 20 × 20 cm spacing."
+      },
+      "fertilizer": {
+        "bn": "মাটি পরীক্ষা ও বিএআরসি সার সুপারিশ নির্দেশিকা অনুযায়ী মাত্রা নির্ধারণ করুন। টিএসপি, এমওপি, জিপসাম ও দস্তা শেষ চাষের সময় দিন; ইউরিয়া ৩ কিস্তিতে (রোপণের ১৫–২০ দিন পর, কুশি বৃদ্ধির সময়, কাইচথোড় আসার ৫–৭ দিন আগে) প্রয়োগ করুন। লিফ কালার চার্ট (LCC) দেখে ইউরিয়া সমন্বয় করা যায়।",
+        "en": "Set doses from a soil test using the BARC Fertilizer Recommendation Guide. Apply TSP, MoP, gypsum and zinc at final land preparation; split urea into 3 doses (15–20 days after transplanting, active tillering, and 5–7 days before panicle initiation). A leaf colour chart (LCC) can fine-tune urea."
+      }, 
+      "irrigation": {
+        "bn": "বোরো ধান পুরোপুরি সেচনির্ভর। পানি সাশ্রয়ে পর্যায়ক্রমে ভেজানো ও শুকানো (AWD) পদ্ধতি ব্যবহার করুন — ছিদ্রযুক্ত পাইপে পানি মাটির ~১৫ সেমি নিচে নামলে আবার সেচ দিন। কাইচথোড় থেকে ফুল আসা পর্যন্ত জমিতে ২–৫ সেমি পানি রাখুন এবং কাটার ১০–১৪ দিন আগে পানি সরিয়ে দিন।",
+        "en": "Boro paddy is fully irrigated. Use Alternate Wetting and Drying (AWD): re-irrigate when water in a perforated field pipe falls ~15 cm below the soil surface. Keep 2–5 cm standing water from panicle initiation to flowering, and drain the field 10–14 days before harvest."
+      },
+      "harvest": {
+        "bn": "শীষের প্রায় ৮০% দানা খড়ের রং ধারণ করলে ধান কাটুন। নিরাপদ সংরক্ষণের জন্য দানা ~১২% আর্দ্রতা পর্যন্ত রোদে শুকান।",
+        "en": "Harvest when about 80% of the grains on the panicle have turned straw-coloured. Sun-dry the grain to ~12% moisture for safe storage."
+      }
+    },
+    "aman": {
+      "cultivation": {
+        "bn": "রোপা আমনে জুন–জুলাইয়ে বীজতলা তৈরি করে জুলাই–আগস্টে চারা রোপণ করা হয়। উফশী জাতে সাধারণত ২০–৩০ দিন বয়সের চারা, প্রতি গোছায় ২–৩টি, ২০ × ১৫ সেমি দূরত্বে রোপণ করুন।",
+        "en": "For transplanted Aman, raise the seedbed in June–July and transplant in July–August. For modern varieties, use 20–30-day-old seedlings, 2–3 per hill, at about 20 × 15 cm spacing."
+      },
+      "fertilizer": {
+        "bn": "মাটি পরীক্ষা ও বিএআরসি সার সুপারিশ নির্দেশিকা অনুযায়ী মাত্রা নির্ধারণ করুন। টিএসপি, এমওপি, জিপসাম ও দস্তা শেষ চাষে দিন এবং ইউরিয়া কিস্তিতে ভাগ করে প্রয়োগ করুন। অতিরিক্ত নাইট্রোজেনে ধান হেলে পড়ে ও রোগ-পোকা বাড়ে।",
+        "en": "Set doses from a soil test using the BARC Fertilizer Recommendation Guide. Apply TSP, MoP, gypsum and zinc at final land preparation and split urea into instalments. Excess nitrogen increases lodging and pest pressure."
+      },
+      "irrigation": {
+        "bn": "আমন মূলত বৃষ্টিনির্ভর। খরা বা বৃষ্টির দীর্ঘ বিরতিতে, বিশেষ করে কাইচথোড় ও ফুল আসার সময়, সম্পূরক সেচ দিন। কাটার ১০–১৪ দিন আগে জমির পানি সরিয়ে দিন।",
+        "en": "Aman is mainly rain-fed. Give supplementary irrigation during dry spells, especially at panicle initiation and flowering. Drain the field 10–14 days before harvest."
+      },
+      "harvest": {
+        "bn": "সাধারণত নভেম্বর–ডিসেম্বরে কাটা হয়। শীষের প্রায় ৮০% দানা পাকলে ধান কাটুন এবং ~১২% আর্দ্রতা পর্যন্ত শুকিয়ে সংরক্ষণ করুন।",
+        "en": "Usually harvested in November–December. Cut when about 80% of the grains are ripe and dry to ~12% moisture before storage."
+      }
+    }
+  },
+
+  "shared_gallery": [
+    "cult-seedbed",
+    "cult-transplanted",
+    "cult-green-field",
+    "cult-mature-field",
+    "cult-golden-harvest",
+    "cult-carrying",
+    "cult-drying"
+  ],
+
+  "varieties": [
+    {
+      "id": "brri-dhan28",
+      "name": {"bn": "ব্রি ধান২৮", "en": "BRRI dhan28"},
+      "aka": {"bn": "বিআর ২৮", "en": "BR-28"},
+      "subtitle": {"bn": "বোরো · উফশী, আগাম পাকে", "en": "Boro · high-yielding, early maturing"},
+      "origin": {"bn": "বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (ব্রি), ১৯৯৪", "en": "Bangladesh Rice Research Institute (BRRI), 1994"},
+      "types": [
+        {"bn": "উফশী (উচ্চ ফলনশীল)", "en": "High-yielding (HYV)"},
+        {"bn": "অসুগন্ধি", "en": "Non-aromatic"}
+      ],
+      "seasons": ["boro"],
+      "image": {
+        "primary": "var-brri28",
+        "variety_specific": true,
+        "gallery": ["var-brri28-label"]
+      },
+      "stats": {
+        "price_kg": {"bn": "৳২৮–৩৪ / কেজি", "en": "৳28–34 / kg"},
+        "price_maund": {"bn": "৳১,১০০–১,৩৫০ / মণ", "en": "৳1,100–1,350 / maund"},
+        "price_note": {
+          "bn": "খোলা বাজারে মৌসুম ও মানভেদে ~৳১,১০০–১,৩৫০/মণ (৳২৮–৩৪/কেজি)। সরকারি ধান সংগ্রহ মূল্য ৳৩৪–৩৫/কেজি (৳১,৩৬০–১,৪০০/মণ)।",
+          "en": "Indicative open-market range ~৳1,100–1,350/maund (৳28–34/kg) depending on season & moisture. Official govt procurement rate: ৳34–35/kg (৳1,360–1,400/maund)."
+        },
+        "duration": {"bn": "~১৪০ দিন", "en": "~140 days"},
+        "yield": {"bn": "~৬.০ টন/হেক্টর", "en": "~6.0 t/ha"}
+      },
+      "facts": {
+        "description": {
+          "bn": "ব্রি ধান২৮ ব্রি উদ্ভাবিত বোরো মৌসুমের অন্যতম জনপ্রিয় ‘মেগা’ জাত। আগাম পাকে বলে হাওরসহ যেসব এলাকায় আগাম বন্যার ঝুঁকি থাকে সেখানে এবং বোরোর পর অন্য ফসল চাষে কৃষকেরা এটি পছন্দ করেন।",
+          "en": "BRRI dhan28 is one of the best-known Boro 'mega varieties' released by BRRI. Its early maturity makes it popular where early flash floods are a risk (such as the haor basin) and where farmers want to fit another crop after Boro."
+        },
+        "grain": {
+          "bn": "মাঝারি চিকন, সাদা চাল। গাছের উচ্চতা প্রায় ৯০ সেমি (খাটো, সহজে হেলে পড়ে না)।",
+          "en": "Medium-slender grain with white rice. Plant height about 90 cm (semi-dwarf, resists lodging under normal management)."
+        },
+        "duration": {
+          "bn": "জীবনকাল প্রায় ১৪০ দিন।",
+          "en": "Growth duration about 140 days."
+        },
+        "yield": {
+          "bn": "গড় ফলন প্রায় ৬.০ টন/হেক্টর (ব্রি তথ্য)। কৃষকের মাঠে ব্যবস্থাপনাভেদে ফলন কম-বেশি হয়।",
+          "en": "Average yield about 6.0 t/ha (BRRI data). Farm yields vary with management."
+        },
+        "soil_climate": {
+          "bn": "সেচসুবিধাযুক্ত বোরো জমি; পানি ধরে রাখতে পারে এমন এঁটেল ও এঁটেল-দোআঁশ মাটি উপযোগী। আগাম পাকে বলে হাওরের আগাম বন্যা এড়াতে সহায়ক।",
+          "en": "Irrigated Boro land; clay and clay-loam soils that hold water are suitable. Its early maturity helps escape early flash floods in the haor."
+        },
+        "cultivation": null,
+        "fertilizer": null,
+        "irrigation": null,
+        "disease_pest": {
+          "bn": "ব্লাস্ট রোগে (বিশেষ করে শীষ ব্লাস্ট) সংবেদনশীল — এই জাতে শীষ ব্লাস্টের প্রাদুর্ভাব রিপোর্ট হয়েছে। থোড় থেকে ফুল আসার সময় মাঠ নিয়মিত পর্যবেক্ষণ করুন এবং কৃষি সম্প্রসারণ অধিদপ্তরের পরামর্শ মেনে প্রতিরোধমূলক ছত্রাকনাশক দিন। এ কারণে সম্প্রসারণ বিভাগ নতুন ব্রি বোরো জাত বিবেচনার পরামর্শও দেয়।",
+          "en": "Susceptible to blast, especially neck blast — outbreaks have been reported on this variety. Scout fields from booting to flowering and follow Department of Agricultural Extension advice on preventive fungicide. Extension services also encourage farmers to consider newer BRRI Boro varieties for this reason."
+        },
+        "harvest": null,
+        "market": {
+          "bn": "বোরো মৌসুমের বহুল চাষকৃত জাত; মাঝারি চিকন চাল দৈনন্দিন ভাতের জন্য বাজারে ব্যাপক চাহিদাসম্পন্ন।",
+          "en": "Widely grown in Boro; its medium-slender rice is in broad market demand for everyday eating."
+        }
+      },
+      "sources": [
+        {"label": "BRRI Rice Knowledge Bank", "url": "https://knowledgebank-brri.org/"},
+        {"label": "Bangladesh Rice Research Institute", "url": "https://brri.gov.bd/"}
+      ]
+    },
+
+    {
+      "id": "brri-dhan29",
+      "name": {"bn": "ব্রি ধান২৯", "en": "BRRI dhan29"},
+      "aka": {"bn": "বিআর ২৯", "en": "BR-29"},
+      "subtitle": {"bn": "বোরো · উফশী, বেশি ফলন", "en": "Boro · high-yielding, long duration"},
+      "origin": {"bn": "বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (ব্রি), ১৯৯৪", "en": "Bangladesh Rice Research Institute (BRRI), 1994"},
+      "types": [
+        {"bn": "উফশী (উচ্চ ফলনশীল)", "en": "High-yielding (HYV)"},
+        {"bn": "অসুগন্ধি", "en": "Non-aromatic"}
+      ],
+      "seasons": ["boro"],
+      "image": {
+        "primary": "var-brri29",
+        "variety_specific": true,
+        "gallery": ["var-brri29-label"]
+      },
+      "stats": {
+        "price_kg": {"bn": "৳২৯–৩৫ / কেজি", "en": "৳29–35 / kg"},
+        "price_maund": {"bn": "৳১,১৫০–১,৪০০ / মণ", "en": "৳1,150–1,400 / maund"},
+        "price_note": {
+          "bn": "খোলা বাজারে ~৳১,১৫০–১,৪০০/মণ (৳২৯–৩৫/কেজি)। সরকারি ধান সংগ্রহ মূল্য ৳৩৪–৩৫/কেজি (৳১,৩৬০–১,৪০০/মণ)।",
+          "en": "Indicative open-market range ~৳1,150–1,400/maund (৳29–35/kg). Official govt procurement rate: ৳34–35/kg (৳1,360–1,400/maund)."
+        },
+        "duration": {"bn": "~১৫৫–১৬০ দিন", "en": "~155–160 days"},
+        "yield": {"bn": "~৭.৫ টন/হেক্টর", "en": "~7.5 t/ha"}
+      },
+      "facts": {
+        "description": {
+          "bn": "ব্রি ধান২৯ বোরো মৌসুমের সবচেয়ে বেশি ফলনশীল পুরনো ‘মেগা’ জাতগুলোর একটি। জীবনকাল দীর্ঘ হলেও উচ্চ ফলনের জন্য দীর্ঘদিন ধরে কৃষকের কাছে জনপ্রিয়।",
+          "en": "BRRI dhan29 is one of the highest-yielding of the older Boro 'mega varieties'. Despite its long duration it has stayed popular with farmers for its yield."
+        },
+        "grain": {
+          "bn": "মাঝারি চিকন, সাদা চাল। গাছের উচ্চতা প্রায় ৯৫ সেমি।",
+          "en": "Medium-slender grain with white rice. Plant height about 95 cm."
+        },
+        "duration": {
+          "bn": "জীবনকাল প্রায় ১৫৫–১৬০ দিন (ব্রি ধান২৮-এর চেয়ে দেরিতে পাকে)।",
+          "en": "Growth duration about 155–160 days (matures later than BRRI dhan28)."
+        },
+        "yield": {
+          "bn": "গড় ফলন প্রায় ৭.৫ টন/হেক্টর (ব্রি তথ্য)।",
+          "en": "Average yield about 7.5 t/ha (BRRI data)."
+        },
+        "soil_climate": {
+          "bn": "সেচসুবিধাযুক্ত মাঝারি উঁচু থেকে মাঝারি নিচু বোরো জমি। দীর্ঘ জীবনকালের কারণে আগাম বন্যাপ্রবণ হাওরে ঝুঁকি বেশি।",
+          "en": "Irrigated medium-high to medium-low Boro land. Its long duration makes it riskier in haor areas prone to early flash floods."
+        },
+        "cultivation": null,
+        "fertilizer": null,
+        "irrigation": null,
+        "disease_pest": {
+          "bn": "ব্লাস্ট রোগে সংবেদনশীল; ব্রি ধান২৮ ও ব্রি ধান২৯-এ শীষ ব্লাস্টের প্রাদুর্ভাব রিপোর্ট হয়েছে। থোড় অবস্থা থেকে নিয়মিত মাঠ পর্যবেক্ষণ করুন।",
+          "en": "Susceptible to blast; neck-blast outbreaks have been reported on BRRI dhan28 and BRRI dhan29. Scout regularly from the booting stage."
+        },
+        "harvest": null,
+        "market": {
+          "bn": "বোরো মৌসুমে ব্যাপকভাবে চাষ হয়; মাঝারি চিকন চাল দৈনন্দিন ভাতের বাজারে চাহিদাসম্পন্ন।",
+          "en": "Grown extensively in Boro; its medium-slender rice sells well in the everyday table-rice market."
+        }
+      },
+      "sources": [
+        {"label": "BRRI Rice Knowledge Bank", "url": "https://knowledgebank-brri.org/"},
+        {"label": "Bangladesh Rice Research Institute", "url": "https://brri.gov.bd/"}
+      ]
+    },
+
+    {
+      "id": "brri-dhan89",
+      "name": {"bn": "ব্রি ধান৮৯", "en": "BRRI dhan89"},
+      "aka": null,
+      "subtitle": {"bn": "বোরো · উফশী, নতুন জাত", "en": "Boro · high-yielding, newer variety"},
+      "origin": {"bn": "বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (ব্রি), ২০১৮", "en": "Bangladesh Rice Research Institute (BRRI), 2018"},
+      "types": [
+        {"bn": "উফশী (উচ্চ ফলনশীল)", "en": "High-yielding (HYV)"},
+        {"bn": "অসুগন্ধি", "en": "Non-aromatic"}
+      ],
+      "seasons": ["boro"],
+      "image": {
+        "primary": "rep-boro-harvest",
+        "variety_specific": false,
+        "gallery": []
+      },
+      "stats": {
+        "price_kg": {"bn": "৳২৯–৩৫ / কেজি", "en": "৳29–35 / kg"},
+        "price_maund": {"bn": "৳১,১৫০–১,৪০০ / মণ", "en": "৳1,150–1,400 / maund"},
+        "price_note": {
+          "bn": "বোরো উফশী ধানের আনুমানিক দর ~৳১,১৫০–১,৪০০/মণ (৳২৯–৩৫/কেজি); সরকারি সংগ্রহ মূল্য ৳৩৪–৩৫/কেজি। এলাকাভেদে দর ভিন্ন হতে পারে।",
+          "en": "Indicative Boro HYV range ~৳1,150–1,400/maund (৳29–35/kg); official govt procurement rate ৳34–35/kg. Local haat rates vary by district."
+        },
+        "duration": {"bn": "~১৫৪–১৫৮ দিন", "en": "~154–158 days"},
+        "yield": {"bn": "~৮.০ টন/হেক্টর", "en": "~8.0 t/ha"}
+      },
+      "facts": {
+        "description": {
+          "bn": "ব্রি ধান৮৯ ২০১৮ সালে অবমুক্ত বোরো মৌসুমের উচ্চ ফলনশীল জাত, যা ব্রি ধান২৯-এর বিকল্প হিসেবে পরিচিত এবং এর চেয়ে কয়েক দিন আগে পাকে।",
+          "en": "BRRI dhan89 is a high-yielding Boro variety released in 2018. It is promoted as an alternative to BRRI dhan29 and matures a few days earlier."
+        },
+        "grain": {
+          "bn": "মাঝারি চিকন দানা; ১০০০ দানার ওজন প্রায় ২৪.৪ গ্রাম। অ্যামাইলোজ ~২৮.৫%, প্রোটিন ~৯.৮%; ভাত ঝরঝরে। গাছের উচ্চতা প্রায় ১০৬ সেমি।",
+          "en": "Medium-slender grain; 1000-grain weight about 24.4 g. Amylose ~28.5%, protein ~9.8%; cooked rice is non-sticky. Plant height about 106 cm."
+        },
+        "duration": {
+          "bn": "জীবনকাল প্রায় ১৫৪–১৫৮ দিন।",
+          "en": "Growth duration about 154–158 days."
+        },
+        "yield": {
+          "bn": "গড় ফলন প্রায় ৮.০ টন/হেক্টর; উপযুক্ত ব্যবস্থাপনায় সর্বোচ্চ প্রায় ৯.৭ টন/হেক্টর।",
+          "en": "Average yield about 8.0 t/ha; up to about 9.7 t/ha under optimal management."
+        },
+        "soil_climate": {
+          "bn": "সেচসুবিধাযুক্ত বোরো জমির জন্য উপযোগী। নির্দিষ্ট মাটি/অঞ্চল-ভিত্তিক সুপারিশের নির্ভরযোগ্য তথ্য পাওয়া যায়নি।",
+          "en": "Suited to irrigated Boro land. Reliable soil- or region-specific recommendations were not found."
+        },
+        "cultivation": null,
+        "fertilizer": null,
+        "irrigation": null,
+        "disease_pest": null,
+        "harvest": null,
+        "market": {
+          "bn": "ঝরঝরে মাঝারি চিকন চাল দৈনন্দিন ভাতের বাজারের উপযোগী। নির্দিষ্ট বাজারদর বা চাহিদার যাচাইকৃত তথ্য নেই।",
+          "en": "Its non-sticky medium-slender rice suits the everyday table-rice market. No verified price or demand figures are available."
+        }
+      },
+      "sources": [
+        {"label": "BRRI Rice Knowledge Bank", "url": "https://knowledgebank-brri.org/"},
+        {"label": "Bangladesh Rice Research Institute", "url": "https://brri.gov.bd/"}
+      ]
+    },
+
+    {
+      "id": "bina-dhan",
+      "name": {"bn": "বিনা ধান", "en": "BINA Dhan (Binadhan series)"},
+      "aka": null,
+      "subtitle": {"bn": "বিনা উদ্ভাবিত জাতসমূহ · যেমন বিনাধান-৭", "en": "BINA-developed varieties · e.g. Binadhan-7"},
+      "origin": {"bn": "বাংলাদেশ পরমাণু কৃষি গবেষণা ইনস্টিটিউট (বিনা)", "en": "Bangladesh Institute of Nuclear Agriculture (BINA)"},
+      "types": [
+        {"bn": "উন্নত জাতের পরিবার", "en": "Family of improved varieties"}
+      ],
+      "seasons": [],
+      "image": {
+        "primary": "rep-harvesting",
+        "variety_specific": false,
+        "gallery": []
+      },
+      "stats": {
+        "price_kg": {"bn": "৳৩৪–৩৫ / কেজি*", "en": "৳34–35 / kg*"},
+        "price_maund": {"bn": "সরকারি দর ৳১,৩৬০–১,৪০০ / মণ", "en": "Govt rate ৳1,360–1,400 / maund"},
+        "price_note": {
+          "bn": "বিনাধানের নির্দিষ্ট জাতভেদে বাজারদর ভিন্ন হয়। *সরকারি ধান সংগ্রহ মূল্য ৳৩৪–৩৫/কেজি (৳১,৩৬০–১,৪০০/মণ) মানদণ্ড হিসেবে দেখানো হয়েছে।",
+          "en": "Market prices vary by specific Binadhan release. *Official govt paddy procurement benchmark of ৳34–35/kg (৳1,360–1,400/maund) is shown as reference."
+        },
+        "duration": null,
+        "yield": null
+      },
+      "facts": {
+        "description": {
+          "bn": "‘বিনাধান’ একক কোনো জাত নয় — এটি বিনা উদ্ভাবিত বিভিন্ন জাতের একটি সিরিজ, যাদের জীবনকাল, মৌসুম ও ফলন আলাদা। উদাহরণ হিসেবে বিনাধান-৭ (২০০৭) একটি স্বল্পমেয়াদি রোপা আমন জাত, যার জীবনকাল প্রায় ১১০–১২০ দিন, গড় ফলন প্রায় ৪.৮–৫.০ টন/হেক্টর এবং দানা মাঝারি লম্বা ও চিকন। আগাম কাটা যায় বলে এরপর আলু, সরিষার মতো রবি ফসল চাষ করা সহজ হয়।",
+          "en": "'Binadhan' is not one variety — it is a series of varieties developed by BINA with different durations, seasons and yields. For example, Binadhan-7 (2007) is a short-duration transplanted Aman variety: about 110–120 days, average yield about 4.8–5.0 t/ha, with medium-long fine grain. Its early harvest makes it easier to follow with Rabi crops such as potato or mustard."
+        },
+        "grain": {
+          "bn": "জাতভেদে ভিন্ন। (উদাহরণ: বিনাধান-৭ — মাঝারি লম্বা, চিকন দানা।)",
+          "en": "Varies by variety. (Example: Binadhan-7 — medium-long, fine grain.)"
+        },
+        "duration": {
+          "bn": "জাতভেদে ভিন্ন। (উদাহরণ: বিনাধান-৭ — প্রায় ১১০–১২০ দিন।)",
+          "en": "Varies by variety. (Example: Binadhan-7 — about 110–120 days.)"
+        },
+        "yield": {
+          "bn": "জাতভেদে ভিন্ন। (উদাহরণ: বিনাধান-৭ — গড়ে প্রায় ৪.৮–৫.০ টন/হেক্টর।)",
+          "en": "Varies by variety. (Example: Binadhan-7 — about 4.8–5.0 t/ha on average.)"
+        },
+        "soil_climate": null,
+        "cultivation": null,
+        "fertilizer": null,
+        "irrigation": null,
+        "disease_pest": null,
+        "harvest": null,
+        "market": null
+      },
+      "sources": [
+        {"label": "Bangladesh Institute of Nuclear Agriculture", "url": "https://bina.gov.bd/"}
+      ]
+    },
+
+    {
+      "id": "nazirshail",
+      "name": {"bn": "নাজিরশাইল", "en": "Nazirshail"},
+      "aka": {"bn": "নজিরশাইল", "en": "Nizershail / Najirshail"},
+      "subtitle": {"bn": "স্থানীয় · চিকন দানা", "en": "Traditional · fine grain"},
+      "origin": {"bn": "দেশি (স্থানীয়) জাত, উত্তরবঙ্গ", "en": "Traditional landrace, northern Bangladesh"},
+      "types": [
+        {"bn": "দেশি জাত", "en": "Traditional variety"},
+        {"bn": "চিকন দানা", "en": "Fine grain"}
+      ],
+      "seasons": ["aman"],
+      "image": {
+        "primary": "rep-panicles",
+        "variety_specific": false,
+        "gallery": []
+      },
+      "stats": {
+        "price_kg": {"bn": "৳৩৫–৪৫ / কেজি", "en": "৳35–45 / kg"},
+        "price_maund": {"bn": "৳১,৪০০–১,৮০০ / মণ", "en": "৳1,400–1,800 / maund"},
+        "price_note": {
+          "bn": "চিকন ধান হিসেবে সাধারণ ধানের চেয়ে বেশি দামে (~৳১,৪০০–১,৮০০/মণ বা ৳৩৫–৪৫/কেজি) বিক্রি হয়। আসল জাত ও এলাকাভেদে দর ওঠানামা করে।",
+          "en": "Trades above coarse paddy (~৳1,400–1,800/maund or ৳35–45/kg) as a fine-grain variety; fluctuates by purity and local market."
+        },
+        "duration": null,
+        "yield": null
+      },
+      "facts": {
+        "description": {
+          "bn": "নাজিরশাইল বাংলাদেশের অন্যতম পরিচিত ঐতিহ্যবাহী চিকন চালের জাত, যা মূলত উত্তরবঙ্গে রোপা আমন মৌসুমে চাষ হয়। ঝরঝরে ভাতের জন্য ভোক্তাদের কাছে এর চাহিদা বেশি।",
+          "en": "Nazirshail is one of Bangladesh's best-known traditional fine-grain varieties, grown mainly in northern Bangladesh in the transplanted Aman season. Consumers value it for fluffy, separate cooked grains."
+        },
+        "grain": {
+          "bn": "লম্বা, চিকন ও সূক্ষ্ম দানা; সাদা চাল; ভাত ঝরঝরে।",
+          "en": "Long, slender, fine grain; white rice that cooks fluffy and separate."
+        },
+        "duration": null,
+        "yield": null,
+        "soil_climate": null,
+        "cultivation": null,
+        "fertilizer": null,
+        "irrigation": null,
+        "disease_pest": null,
+        "harvest": null,
+        "market": {
+          "bn": "চিকন চাল হিসেবে বাজারে উচ্চ চাহিদা ও দাম। তবে সতর্কতা: বাজারে ‘নাজিরশাইল’ নামে বিক্রি হওয়া সব চাল আসল জাতের নয়; অন্য জাতের চাল ছেঁটে-পালিশ করেও এ নামে বিক্রি হয়।",
+          "en": "High demand and premium price as fine rice. Caution: not all rice sold as 'Nazirshail' comes from the true variety; other varieties are sometimes milled and polished and sold under this name."
+        }
+      },
+      "sources": [
+        {"label": "Bangladesh Journals Online (BanglaJOL)", "url": "https://www.banglajol.info/"}
+      ]
+    },
+
+    {
+      "id": "chinigura",
+      "name": {"bn": "চিনিগুড়া", "en": "Chinigura"},
+      "aka": null,
+      "subtitle": {"bn": "স্থানীয় · সুগন্ধি, ছোট দানা", "en": "Traditional · aromatic, small grain"},
+      "origin": {"bn": "দেশি (স্থানীয়) সুগন্ধি জাত", "en": "Traditional aromatic landrace"},
+      "types": [
+        {"bn": "সুগন্ধি", "en": "Aromatic"},
+        {"bn": "দেশি জাত", "en": "Traditional variety"}
+      ],
+      "seasons": ["aman"],
+      "image": {
+        "primary": "var-chinigura",
+        "variety_specific": true,
+        "gallery": ["var-chinigura-label"]
+      },
+      "stats": {
+        "price_kg": {"bn": "৳৪৫–৬৩ / কেজি", "en": "৳45–63 / kg"},
+        "price_maund": {"bn": "৳১,৮০০–২,৫০০+ / মণ", "en": "৳1,800–2,500+ / maund"},
+        "price_note": {
+          "bn": "প্রিমিয়াম সুগন্ধি ধান হিসেবে বাজারে উচ্চ দর পাওয়া যায় — সাধারণত ~৳১,৮০০–২,৫০০+/মণ (৳৪৫–৬৩/কেজি), মান ও মৌসুমভেদে পরিবর্তনশীল।",
+          "en": "Commands premium aromatic-paddy prices — typically ~৳1,800–2,500+/maund (৳45–63/kg), varying with purity and season."
+        },
+        "duration": {"bn": "আলোক-সংবেদনশীল", "en": "Photoperiod-sensitive"},
+        "yield": null
+      },
+      "facts": {
+        "description": {
+          "bn": "চিনিগুড়া বাংলাদেশের সবচেয়ে পরিচিত দেশি সুগন্ধি ধানের একটি, যা রোপা আমন মৌসুমে চাষ হয়। এর ছোট সুগন্ধি দানা পোলাও, পায়েস ও উৎসবের রান্নায় বিশেষভাবে সমাদৃত।",
+          "en": "Chinigura is one of Bangladesh's best-known traditional aromatic paddies, grown in the transplanted Aman season. Its small fragrant grains are prized for pulao, payesh and festive cooking."
+        },
+        "grain": {
+          "bn": "খুব ছোট, সূক্ষ্ম, সুগন্ধি দানা।",
+          "en": "Very small, fine, aromatic grains."
+        },
+        "duration": {
+          "bn": "আলোক-সংবেদনশীল দেশি জাত — দিনের দৈর্ঘ্য কমলে ফুল আসে, তাই জীবনকাল রোপণের তারিখের ওপর নির্ভর করে। নির্দিষ্ট দিনের সংখ্যা নির্ভরযোগ্যভাবে পাওয়া যায়নি।",
+          "en": "A photoperiod-sensitive landrace — it flowers as days shorten, so its duration depends on the planting date. A fixed number of days could not be reliably sourced."
+        },
+        "yield": null,
+        "soil_climate": null,
+        "cultivation": null,
+        "fertilizer": null,
+        "irrigation": null,
+        "disease_pest": null,
+        "harvest": null,
+        "market": {
+          "bn": "সুগন্ধি চাল হিসেবে প্রিমিয়াম দাম ও দেশে-বিদেশে চাহিদা; পোলাও, বিরিয়ানি, পায়েস ও ফিরনিতে ব্যবহৃত হয়।",
+          "en": "Commands premium prices with domestic and export demand as aromatic rice; used for pulao, biryani, payesh and firni."
+        }
+      },
+      "sources": [
+        {"label": "Bangladesh Journals Online (BanglaJOL)", "url": "https://www.banglajol.info/"}
+      ]
+    },
+
+    {
+      "id": "kalijira",
+      "name": {"bn": "কালিজিরা", "en": "Kalijira"},
+      "aka": null,
+      "subtitle": {"bn": "স্থানীয় · সুগন্ধি, ছোট দানা, পোলাও", "en": "Traditional · aromatic, small grain, pulao"},
+      "origin": {"bn": "দেশি (স্থানীয়) সুগন্ধি জাত", "en": "Traditional aromatic landrace"},
+      "types": [
+        {"bn": "সুগন্ধি", "en": "Aromatic"},
+        {"bn": "দেশি জাত", "en": "Traditional variety"}
+      ],
+      "seasons": ["aman"],
+      "image": {
+        "primary": "var-kalijira",
+        "variety_specific": true,
+        "gallery": ["var-kalijira-label"]
+      },
+      "stats": {
+        "price_kg": {"bn": "৳৪৫–৬৩ / কেজি", "en": "৳45–63 / kg"},
+        "price_maund": {"bn": "৳১,৮০০–২,৫০০+ / মণ", "en": "৳1,800–2,500+ / maund"},
+        "price_note": {
+          "bn": "তীব্র সুগন্ধি দেশি ধান হিসেবে প্রিমিয়াম দামে (~৳১,৮০০–২,৫০০+/মণ বা ৳৪৫–৬৩/কেজি) বিক্রি হয়; দিনাজপুর ও উত্তরাঞ্চলের হাটে চাহিদা বেশি।",
+          "en": "Sells at premium aromatic-paddy rates (~৳1,800–2,500+/maund or ৳45–63/kg), with strong demand in Dinajpur and northern markets."
+        },
+        "duration": {"bn": "আলোক-সংবেদনশীল", "en": "Photoperiod-sensitive"},
+        "yield": {"bn": "~১.৮–২.৩ টন/হেক্টর", "en": "~1.8–2.3 t/ha"}
+      },
+      "facts": {
+        "description": {
+          "bn": "কালিজিরা একটি দেশি সুগন্ধি ধান, যার খোসা গাঢ়/কালচে রঙের এবং দানা খুব ছোট — কালিজিরা মসলার সঙ্গে সাদৃশ্য থেকেই এই নাম। রোপা আমন মৌসুমে চাষ হয়।",
+          "en": "Kalijira is a traditional aromatic paddy with a dark husk and very small grains — the name comes from its resemblance to the kalijira (nigella) spice. It is grown in the transplanted Aman season."
+        },
+        "grain": {
+          "bn": "খুব ছোট, সুগন্ধি দানা; ধানের খোসা গাঢ়/কালচে।",
+          "en": "Very small aromatic grains; the paddy husk is dark."
+        },
+        "duration": {
+          "bn": "আলোক-সংবেদনশীল দেশি জাত — জীবনকাল রোপণের তারিখের ওপর নির্ভর করে। নির্দিষ্ট দিনের সংখ্যা নির্ভরযোগ্যভাবে পাওয়া যায়নি।",
+          "en": "A photoperiod-sensitive landrace — duration depends on the planting date. A fixed number of days could not be reliably sourced."
+        },
+        "yield": {
+          "bn": "গবেষণা পরীক্ষায় প্রায় ১.৮–২.৩ টন/হেক্টর — আধুনিক উফশী জাতের চেয়ে কম।",
+          "en": "About 1.8–2.3 t/ha in research trials — lower than modern high-yielding varieties."
+        },
+        "soil_climate": null,
+        "cultivation": null,
+        "fertilizer": null,
+        "irrigation": null,
+        "disease_pest": null,
+        "harvest": null,
+        "market": {
+          "bn": "তীব্র সুগন্ধের জন্য ফলন কম হলেও প্রিমিয়াম দামে বিক্রি হয়; পোলাও, পায়েস ও উৎসবের রান্নায় জনপ্রিয়।",
+          "en": "Despite lower yields it sells at a premium for its strong aroma; popular for pulao, payesh and festive dishes."
+        }
+      },
+      "sources": [
+        {"label": "Wikipedia — Kalijira rice", "url": "https://en.wikipedia.org/wiki/Kalijira_rice"},
+        {"label": "Bangladesh Journals Online (BanglaJOL)", "url": "https://www.banglajol.info/"}
+      ]
+    },
+
+    {
+      "id": "kataribhog",
+      "name": {"bn": "কাটারিভোগ", "en": "Kataribhog"},
+      "aka": null,
+      "subtitle": {"bn": "স্থানীয় · সুগন্ধি, সরু দানা", "en": "Traditional · aromatic, slender grain"},
+      "origin": {"bn": "দেশি (স্থানীয়) সুগন্ধি জাত, দিনাজপুর অঞ্চল", "en": "Traditional aromatic landrace, Dinajpur region"},
+      "types": [
+        {"bn": "সুগন্ধি", "en": "Aromatic"},
+        {"bn": "দেশি জাত", "en": "Traditional variety"}
+      ],
+      "seasons": ["aman"],
+      "image": {
+        "primary": "var-kataribhog",
+        "variety_specific": true,
+        "gallery": ["var-kataribhog-label"]
+      },
+      "stats": {
+        "price_kg": {"bn": "৳৩৩–৩৯ / কেজি", "en": "৳33–39 / kg"},
+        "price_maund": {"bn": "৳১,৩০০–১,৫৫০+ / মণ", "en": "৳1,300–1,550+ / maund"},
+        "price_note": {
+          "bn": "উত্তরাঞ্চলের হাটে সাধারণত ~৳১,৩০০–১,৫৫০+/মণ (৳৩৩–৩৯/কেজি) দরে বিক্রি হয়; ভালো মানের সুগন্ধি ধানে আরও বেশি দাম মেলে।",
+          "en": "Typically trades at ~৳1,300–1,550+/maund (৳33–39/kg) in northern hubs, with higher rates for top-grade aromatic lots."
+        },
+        "duration": {"bn": "আলোক-সংবেদনশীল", "en": "Photoperiod-sensitive"},
+        "yield": {"bn": "~২.০–২.৫ টন/হেক্টর", "en": "~2.0–2.5 t/ha"}
+      },
+      "facts": {
+        "description": {
+          "bn": "কাটারিভোগ দিনাজপুর অঞ্চলের ঐতিহ্যবাহী সুগন্ধি ধান, যা রোপা আমন মৌসুমে চাষ হয়। সুগন্ধ ও রান্নার গুণমানের জন্য উৎসব-পার্বণে বিশেষ জনপ্রিয়।",
+          "en": "Kataribhog is a traditional aromatic paddy associated with the Dinajpur region, grown in the transplanted Aman season. It is especially popular at festivals for its fragrance and cooking quality."
+        },
+        "grain": {
+          "bn": "সরু, সূক্ষ্ম, সুগন্ধি দানা।",
+          "en": "Slender, fine, aromatic grains."
+        },
+        "duration": {
+          "bn": "আলোক-সংবেদনশীল দেশি জাত — জীবনকাল রোপণের তারিখের ওপর নির্ভর করে। নির্দিষ্ট দিনের সংখ্যা নির্ভরযোগ্যভাবে পাওয়া যায়নি।",
+          "en": "A photoperiod-sensitive landrace — duration depends on the planting date. A fixed number of days could not be reliably sourced."
+        },
+        "yield": {
+          "bn": "গবেষণা পরীক্ষায় প্রায় ২.০–২.৫ টন/হেক্টর।",
+          "en": "About 2.0–2.5 t/ha in research trials."
+        },
+        "soil_climate": null,
+        "cultivation": null,
+        "fertilizer": null,
+        "irrigation": null,
+        "disease_pest": null,
+        "harvest": null,
+        "market": {
+          "bn": "সুগন্ধি চাল হিসেবে প্রিমিয়াম দাম; পোলাও, পায়েস ও উৎসবের রান্নায় ব্যবহৃত হয়।",
+          "en": "Sells at a premium as aromatic rice; used for pulao, payesh and festive cooking."
+        }
+      },
+      "sources": [
+        {"label": "Wikipedia — Kataribhog rice", "url": "https://en.wikipedia.org/wiki/Kataribhog_rice"},
+        {"label": "Bangladesh Journals Online (BanglaJOL)", "url": "https://www.banglajol.info/"}
+      ]
+    },
+
+    {
+      "id": "swarna",
+      "name": {"bn": "স্বর্ণা", "en": "Swarna"},
+      "aka": {"bn": "এমটিইউ ৭০২৯", "en": "MTU 7029"},
+      "subtitle": {"bn": "রোপা আমন · উচ্চ ফলনশীল (ভারতীয় জাত)", "en": "T. Aman · high-yielding (Indian variety)"},
+      "origin": {"bn": "ভারতে উদ্ভাবিত (এমটিইউ ৭০২৯); বাংলাদেশের উত্তরাঞ্চলে বহুল চাষকৃত", "en": "Developed in India (MTU 7029); widely grown in northern Bangladesh"},
+      "types": [
+        {"bn": "উচ্চ ফলনশীল", "en": "High-yielding"},
+        {"bn": "অসুগন্ধি", "en": "Non-aromatic"}
+      ],
+      "seasons": ["aman"],
+      "image": {
+        "primary": "rep-wetland-harvest",
+        "variety_specific": false,
+        "gallery": []
+      },
+      "stats": {
+        "price_kg": {"bn": "৳২৩–২৮ / কেজি", "en": "৳23–28 / kg"},
+        "price_maund": {"bn": "৳৯০০–১,১২০ / মণ", "en": "৳900–1,120 / maund"},
+        "price_note": {
+          "bn": "মোটা/মাঝারি আমন ধান হিসেবে খোলা বাজারে সাধারণত ~৳৯০০–১,১২০/মণ (৳২৩–২৮/কেজি)। সরকারি আমন ধান সংগ্রহ মূল্য ৳৩৫/কেজি (৳১,৪০০/মণ)।",
+          "en": "Typically trades at ~৳900–1,120/maund (৳23–28/kg) in open markets. Official govt Aman paddy procurement rate: ৳35/kg (৳1,400/maund)."
+        },
+        "duration": {"bn": "~১৪০–১৫০ দিন", "en": "~140–150 days"},
+        "yield": {"bn": "~৫–৬ টন/হেক্টর", "en": "~5–6 t/ha"}
+      },
+      "facts": {
+        "description": {
+          "bn": "স্বর্ণা (এমটিইউ ৭০২৯) ভারতে উদ্ভাবিত একটি উচ্চ ফলনশীল আমন জাত, যা রংপুর-দিনাজপুরসহ বাংলাদেশের উত্তরাঞ্চলে বহুল চাষ হয়। স্থিতিশীল ফলনের জন্য জনপ্রিয়, তবে দেরিতে পাকে বলে পরবর্তী রবি ফসল চাষে দেরি হতে পারে।",
+          "en": "Swarna (MTU 7029) is a high-yielding Aman variety developed in India and widely grown in northern Bangladesh, including Rangpur and Dinajpur. It is popular for stable yields, but its late maturity can delay the following Rabi crop."
+        },
+        "grain": {
+          "bn": "মাঝারি চিকন থেকে মাঝারি মোটা দানা।",
+          "en": "Medium-slender to medium-bold grain."
+        },
+        "duration": {
+          "bn": "দীর্ঘমেয়াদি; জীবনকাল প্রায় ১৪০–১৫০ দিন।",
+          "en": "Long duration; about 140–150 days."
+        },
+        "yield": {
+          "bn": "গড় ফলন প্রায় ৫–৬ টন/হেক্টর (মূলত ভারতের তথ্য)।",
+          "en": "Average yield about 5–6 t/ha (mainly Indian data)."
+        },
+        "soil_climate": {
+          "bn": "বৃষ্টিনির্ভর অগভীর নিচু জমিতে ভালো খাপ খায়।",
+          "en": "Adapts well to rain-fed shallow lowland conditions."
+        },
+        "cultivation": null,
+        "fertilizer": null,
+        "irrigation": null,
+        "disease_pest": null,
+        "harvest": null,
+        "market": {
+          "bn": "দৈনন্দিন ভাতের চাল হিসেবে বিক্রি হয়। দেরিতে পাকার কারণে কৃষি প্রতিষ্ঠানগুলো স্বল্পমেয়াদি বিকল্প জাতে উৎসাহ দিচ্ছে।",
+          "en": "Sold as everyday table rice. Because it matures late, agricultural institutions encourage shorter-duration alternatives."
+        }
+      },
+      "sources": [
+        {"label": "International Rice Research Institute (IRRI)", "url": "https://www.irri.org/"}
+      ]
+    }
+  ]
+}
