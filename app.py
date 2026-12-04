@@ -17,8 +17,8 @@ import io
 import streamlit as st
 from PIL import Image
 
-from agri.advisor import get_crop_advice
-from agri.charts import market_trend_chart
+from agri.advisor import get_crop_advice, get_crop_advice_detailed
+from agri.charts import market_forecast_summary, market_trend_chart
 from agri.data import (
     DISTRICT_OPTIONS,
     SAMPLE_LEAF_PRESETS,
@@ -32,9 +32,18 @@ from agri.i18n import (
     QUICK_QUESTIONS_BILINGUAL,
     t,
     to_bangla_digits,
+    to_english_digits,
 )
 from agri.icons import icon
 from agri.media import credits_html
+from agri.ml import list_models_status
+from agri.ml.recommender import recommend_paddy
+from agri.ml_ui import (
+    disease_top_predictions_card,
+    ml_feature_drivers_card,
+    ml_recommendation_cards,
+    model_registry_cards,
+)
 from agri.paddy_ui import (
     paddy_cultivation_grid,
     paddy_overview_grid,
@@ -141,6 +150,7 @@ def render_sidebar() -> None:
     lang = st.session_state.lang
     nav_items = [
         ("dashboard", t("nav_dashboard", lang), ":material/space_dashboard:"),
+        ("ml_lab", t("nav_ml_lab", lang), ":material/psychology:"),
         ("advisory", t("nav_advisory", lang), ":material/smart_toy:"),
         ("scanner", t("nav_scanner", lang), ":material/biotech:"),
         ("dealers", t("nav_dealers", lang), ":material/storefront:"),
@@ -276,14 +286,41 @@ def render_dashboard() -> None:
     )
     chart_col, insight_col = st.columns([1.7, 1], gap="large")
     with chart_col:
-        st.altair_chart(market_trend_chart(lang), use_container_width=True, theme=None)
+        st.altair_chart(
+            market_trend_chart(lang, include_forecast=True),
+            use_container_width=True,
+            theme=None,
+        )
     with insight_col:
+        fc_rows = market_forecast_summary(lang)
+        paddy_fc = next((r for r in fc_rows if r["crop_key"] == "Paddy"), None)
+        onion_fc = next((r for r in fc_rows if r["crop_key"] == "Onion"), None)
+        if paddy_fc and onion_fc:
+            p_sign = "+" if paddy_fc["delta_pct"] >= 0 else ""
+            o_sign = "+" if onion_fc["delta_pct"] >= 0 else ""
+            p_proj = to_bangla_digits(f"{paddy_fc['projected']:.2f}") if lang == "bn" else f"{paddy_fc['projected']:.2f}"
+            p_pct = to_bangla_digits(f"{p_sign}{paddy_fc['delta_pct']:.1f}") if lang == "bn" else f"{p_sign}{paddy_fc['delta_pct']:.1f}"
+            o_proj = to_bangla_digits(f"{onion_fc['projected']:.2f}") if lang == "bn" else f"{onion_fc['projected']:.2f}"
+            o_pct = to_bangla_digits(f"{o_sign}{onion_fc['delta_pct']:.1f}") if lang == "bn" else f"{o_sign}{onion_fc['delta_pct']:.1f}"
+            fc_line_1 = (
+                f"ML ৭ দিনের পূর্বাভাস (ধান): সম্ভাব্য ৳{p_proj}/কেজি ({p_pct}%) — শুকনো ধান ধরে রাখলে লাভের সম্ভাবনা।"
+                if lang == "bn"
+                else f"ML 7-day forecast (Paddy): projected ৳{p_proj}/kg ({p_pct}%) — holding properly dried paddy looks favourable."
+            )
+            fc_line_2 = (
+                f"ML ৭ দিনের পূর্বাভাস (পেঁয়াজ): সম্ভাব্য ৳{o_proj}/কেজি ({o_pct}%)।"
+                if lang == "bn"
+                else f"ML 7-day forecast (Onion): projected ৳{o_proj}/kg ({o_pct}%)."
+            )
+        else:
+            fc_line_1, fc_line_2 = t("insight_1", lang), t("insight_2", lang)
+
         render_html(
             insight_card(
-                t("insight_title", lang),
+                f"{t('insight_title', lang)} · {t('ml_forecast_badge', lang)}",
                 [
-                    ("wheat", t("insight_1", lang)),
-                    ("trending-up", t("insight_2", lang)),
+                    ("wheat", fc_line_1),
+                    ("trending-up", fc_line_2),
                     ("sprout", t("insight_3", lang)),
                 ],
             ),
@@ -378,6 +415,202 @@ def render_paddy_variety_detail(variety_id: str) -> None:
     gallery_keys = [item["key"] for item in variety_gallery_keys(variety)]
     parts.append(credits_html(gallery_keys, lang=lang))
     render_html("".join(parts), unsafe_allow_html=True)
+
+
+# ==========================================
+# SECTION 1B: DYNAMIC ML CROP & YIELD LAB
+# ==========================================
+def _parse_district_float(raw: str, default: float) -> float:
+    import re
+
+    m = re.search(r"\d+(?:\.\d+)?", to_english_digits(str(raw)))
+    return float(m.group(0)) if m else default
+
+
+def render_ml_lab() -> None:
+    lang = st.session_state.lang
+    district = st.session_state.district
+    dist_meta = DISTRICT_OPTIONS.get(district, DISTRICT_OPTIONS["rajshahi"])
+    dist_name = dist_meta["name_bn"] if lang == "bn" else dist_meta["name_en"]
+
+    default_temp = _parse_district_float(dist_meta.get("temp_en", "28"), 28.0)
+    default_hum = _parse_district_float(dist_meta.get("humidity", "74"), 74.0)
+
+    render_html(
+        hero(
+            "activity",
+            f"{t('ml_hero_badge', lang)} • {dist_name}",
+            t("ml_hero_title", lang),
+            t("ml_hero_sub", lang),
+            [
+                ("wheat", "RandomForest + GradientBoosting"),
+                ("sparkles", "models/registry.json"),
+            ],
+        ),
+        unsafe_allow_html=True,
+    )
+
+    render_html(
+        section("sprout", t("ml_form_title", lang), t("ml_form_sub", lang)),
+        unsafe_allow_html=True,
+    )
+
+    season_opts = {
+        "boro": "বোরো (Boro)" if lang == "bn" else "Boro (Irrigated winter)",
+        "aman": "আমন (Aman)" if lang == "bn" else "Aman (Monsoon rain-fed)",
+    }
+    soil_opts = {
+        "clay_loam": "এঁটেল-দোআঁশ (Clay Loam)" if lang == "bn" else "Clay Loam",
+        "clay": "এঁটেল মাটি (Clay)" if lang == "bn" else "Clay",
+        "loam": "দোআঁশ মাটি (Loam)" if lang == "bn" else "Loam",
+        "sandy_loam": "বেলে-দোআঁশ (Sandy Loam)" if lang == "bn" else "Sandy Loam",
+    }
+    elev_opts = {
+        "high": "উঁচু জমি (High)" if lang == "bn" else "Highland",
+        "medium_high": "মাঝারি উঁচু (Medium-High)" if lang == "bn" else "Medium-High",
+        "medium_low": "মাঝারি নিচু (Medium-Low)" if lang == "bn" else "Medium-Low",
+        "low": "নিচু জমি (Low)" if lang == "bn" else "Lowland",
+        "haor": "হাওর / বন্যাপ্রবণ (Haor)" if lang == "bn" else "Haor / Flash-flood prone",
+    }
+    irrig_opts = {
+        "irrigated": "সেচনির্ভর (Irrigated)" if lang == "bn" else "Irrigated",
+        "rainfed": "বৃষ্টিনির্ভর (Rain-fed)" if lang == "bn" else "Rain-fed",
+    }
+
+    c1, c2, c3, c4 = st.columns(4)
+    with c1:
+        season = st.selectbox(
+            "মৌসুম" if lang == "bn" else "Season",
+            options=list(season_opts.keys()),
+            format_func=lambda k: season_opts[k],
+            key="ml_season",
+        )
+    with c2:
+        soil_type = st.selectbox(
+            "মাটির ধরন" if lang == "bn" else "Soil type",
+            options=list(soil_opts.keys()),
+            format_func=lambda k: soil_opts[k],
+            key="ml_soil",
+        )
+    with c3:
+        elevation = st.selectbox(
+            "জমির উচ্চতা" if lang == "bn" else "Land elevation",
+            options=list(elev_opts.keys()),
+            format_func=lambda k: elev_opts[k],
+            index=1,
+            key="ml_elev",
+        )
+    with c4:
+        irrigation = st.selectbox(
+            "সেচ ব্যবস্থা" if lang == "bn" else "Irrigation",
+            options=list(irrig_opts.keys()),
+            format_func=lambda k: irrig_opts[k],
+            index=0 if season == "boro" else 1,
+            key="ml_irrig",
+        )
+
+    s1, s2, s3, s4 = st.columns(4)
+    with s1:
+        temp_c = st.slider(
+            "তাপমাত্রা (°C)" if lang == "bn" else "Temperature (°C)",
+            18.0, 36.0, float(min(36.0, max(18.0, default_temp))), 0.5,
+            key=f"ml_temp_{district}",
+        )
+    with s2:
+        humidity_pct = st.slider(
+            "আর্দ্রতা (%)" if lang == "bn" else "Humidity (%)",
+            45.0, 95.0, float(min(95.0, max(45.0, default_hum))), 1.0,
+            key=f"ml_hum_{district}",
+        )
+    with s3:
+        rainfall_mm = st.slider(
+            "মাসিক বৃষ্টিপাত (mm)" if lang == "bn" else "Monthly rainfall (mm)",
+            10.0, 350.0, 60.0 if season == "boro" else 220.0, 5.0,
+            key="ml_rain",
+        )
+    with s4:
+        soil_ph = st.slider(
+            "মাটির pH" if lang == "bn" else "Soil pH",
+            4.8, 7.8, 6.4, 0.1,
+            key="ml_ph",
+        )
+
+    n1, n2, n3, n4 = st.columns(4)
+    with n1:
+        nitrogen = st.slider(
+            "নাইট্রোজেন N (kg/ha)" if lang == "bn" else "Nitrogen N (kg/ha)",
+            20.0, 180.0, 120.0 if season == "boro" else 70.0, 5.0,
+            key="ml_n",
+        )
+    with n2:
+        phosphorus = st.slider(
+            "ফসফরাস P (kg/ha)" if lang == "bn" else "Phosphorus P (kg/ha)",
+            8.0, 50.0, 28.0 if season == "boro" else 18.0, 1.0,
+            key="ml_p",
+        )
+    with n3:
+        potassium = st.slider(
+            "পটাশিয়াম K (kg/ha)" if lang == "bn" else "Potassium K (kg/ha)",
+            20.0, 100.0, 60.0 if season == "boro" else 40.0, 2.0,
+            key="ml_k",
+        )
+    with n4:
+        flash_flood = st.checkbox(
+            "আগাম বন্যার ঝুঁকি (হাওর)" if lang == "bn" else "Early flash-flood risk",
+            value=(elevation == "haor"),
+            key="ml_flood",
+        )
+
+    result = recommend_paddy(
+        season=season,
+        soil_type=soil_type,
+        elevation=elevation,
+        irrigation=irrigation,
+        temp_c=temp_c,
+        humidity_pct=humidity_pct,
+        rainfall_mm=rainfall_mm,
+        soil_ph=soil_ph,
+        nitrogen_kg=nitrogen,
+        phosphorus_kg=phosphorus,
+        potassium_kg=potassium,
+        flash_flood_risk=1 if flash_flood else 0,
+        lang=lang,
+        top_k=3,
+    )
+
+    if result.get("available"):
+        render_html(
+            section("wheat", t("ml_results_title", lang), t("ml_results_sub", lang)),
+            unsafe_allow_html=True,
+        )
+        render_html(
+            ml_recommendation_cards(
+                result["recommendations"], lang=lang, district=district
+            ),
+            unsafe_allow_html=True,
+        )
+        render_html(
+            ml_feature_drivers_card(result.get("drivers") or [], lang=lang),
+            unsafe_allow_html=True,
+        )
+    else:
+        render_html(
+            alert(
+                "warning",
+                "ML model not trained yet",
+                "Run `.venv/bin/python scripts/train_ml_models.py` to generate models/registry.json.",
+            ),
+            unsafe_allow_html=True,
+        )
+
+    render_html(
+        section("activity", t("ml_registry_title", lang), t("ml_registry_sub", lang)),
+        unsafe_allow_html=True,
+    )
+    render_html(
+        model_registry_cards(list_models_status(), lang=lang),
+        unsafe_allow_html=True,
+    )
 
 
 # ==========================================
@@ -508,7 +741,9 @@ def render_advisory() -> None:
             st.session_state.advice_error = False
             st.session_state.ai_state = "processing"
             with st.spinner(t("adv_btn_spinner", lang)):
-                st.session_state.advice = get_crop_advice(farmer_query, lang=lang)
+                detailed = get_crop_advice_detailed(farmer_query, lang=lang)
+                st.session_state.advice = detailed["answer"]
+                st.session_state.advice_meta = detailed
                 st.session_state.advice_query = farmer_query
                 st.session_state.ai_state = "speaking"
 
@@ -525,6 +760,7 @@ def render_advisory() -> None:
     advice = st.session_state.get("advice")
     if advice:
         query_label = html.escape(st.session_state.get("advice_query", ""))
+        adv_meta = st.session_state.get("advice_meta") or {}
         render_html(
             section(
                 "sparkles",
@@ -533,6 +769,29 @@ def render_advisory() -> None:
             ),
             unsafe_allow_html=True,
         )
+        if adv_meta.get("method") == "tfidf_ml" and adv_meta.get("confidence_pct"):
+            conf_str = (
+                to_bangla_digits(f"{adv_meta['confidence_pct']:.1f}")
+                if lang == "bn"
+                else f"{adv_meta['confidence_pct']:.1f}"
+            )
+            topic_lbl = html.escape(str(adv_meta.get("topic_label") or ""))
+            related_pills = "".join(
+                f'<span class="ag-pill ag-pill-muted">{html.escape(r["label"])}</span>'
+                for r in (adv_meta.get("related") or [])
+            )
+            related_html = (
+                f'<span style="font-size:.74rem;color:var(--ag-muted);font-weight:700;margin-left:.3rem;">{html.escape(t("adv_related_label", lang))}</span>{related_pills}'
+                if related_pills
+                else ""
+            )
+            render_html(
+                f'<div class="ag-ml-adv-meta">'
+                f'<span class="ag-pill ag-pill-emerald">{icon("sparkles", 11)} {html.escape(t("adv_ml_badge", lang))}: {conf_str}%</span>'
+                f'<span class="ag-pill ag-pill-gold">{topic_lbl}</span>'
+                f"{related_html}</div>",
+                unsafe_allow_html=True,
+            )
         paragraphs = "".join(
             f"<p>{html.escape(paragraph)}</p>" for paragraph in advice.split("\n\n")
         )
@@ -640,6 +899,14 @@ def render_scanner() -> None:
                     result = predict_disease(pil_image, lang=lang)
 
                 render_html(diagnosis_card(result, lang=lang), unsafe_allow_html=True)
+
+                if result.get("top_predictions"):
+                    render_html(
+                        disease_top_predictions_card(
+                            result["top_predictions"], lang=lang
+                        ),
+                        unsafe_allow_html=True,
+                    )
 
                 if result["method"] == "heuristic":
                     render_html(
@@ -849,6 +1116,7 @@ render_sidebar()
 
 PAGES = {
     "dashboard": render_dashboard,
+    "ml_lab": render_ml_lab,
     "advisory": render_advisory,
     "scanner": render_scanner,
     "dealers": render_dealers,

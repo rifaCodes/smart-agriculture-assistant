@@ -50,12 +50,35 @@ def _score(tokens: set[str], keywords: set[str]) -> float:
     return score
 
 
-def get_crop_advice(query: str, lang: str = "bn") -> str:
-    """Return the best matching advisory answer in the requested language (bn or en)."""
+def get_crop_advice_detailed(query: str, lang: str = "bn") -> dict:
+    """Return structured advisory response using dynamic TF-IDF ML (with rule fallback)."""
     fallback = _FALLBACK_BN if lang == "bn" else _FALLBACK_EN
     if not query or not query.strip():
-        return fallback
+        return {
+            "answer": fallback,
+            "confidence_pct": None,
+            "topic_label": None,
+            "related": [],
+            "method": "fallback",
+        }
 
+    # 1. Try dynamic TF-IDF + char n-gram ML retriever from models/registry.json
+    try:
+        from .ml.nlp_advisor import query_nlp_advisor
+
+        ml_res = query_nlp_advisor(query, lang=lang)
+        if ml_res and ml_res.get("matched") and ml_res.get("answer"):
+            return {
+                "answer": ml_res["answer"],
+                "confidence_pct": ml_res.get("confidence_pct"),
+                "topic_label": ml_res.get("topic_label"),
+                "related": ml_res.get("related") or [],
+                "method": "tfidf_ml",
+            }
+    except Exception:
+        pass
+
+    # 2. Fallback to deterministic keyword + fuzzy matcher
     tokens = _tokenize(query)
     scored = sorted(
         (
@@ -68,14 +91,29 @@ def get_crop_advice(query: str, lang: str = "bn") -> str:
 
     top_score = scored[0][0]
     if top_score <= 0:
-        return fallback
+        return {
+            "answer": fallback,
+            "confidence_pct": None,
+            "topic_label": None,
+            "related": [],
+            "method": "fallback",
+        }
 
     answer_key = "answer_bn" if lang == "bn" else "answer_en"
-
-    # If two topics tie for the best score, return both answers (max 2).
     best_answers = [
         topic.get(answer_key, topic.get("answer", ""))
         for score, _, topic in scored
         if score == top_score
     ][:2]
-    return "\n\n".join(best_answers)
+    return {
+        "answer": "\n\n".join(best_answers),
+        "confidence_pct": None,
+        "topic_label": None,
+        "related": [],
+        "method": "keyword",
+    }
+
+
+def get_crop_advice(query: str, lang: str = "bn") -> str:
+    """Return the best matching advisory answer in the requested language (bn or en)."""
+    return str(get_crop_advice_detailed(query, lang=lang)["answer"])

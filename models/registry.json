@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "updated": "2026-12-04T16:27:45Z",
+  "models": {
+    "paddy_recommender": {
+      "name": "Paddy Variety Recommender",
+      "task": "multiclass_classification",
+      "algorithm": "RandomForestClassifier (scikit-learn)",
+      "format": "joblib",
+      "file": "paddy_variety_recommender.joblib",
+      "version": "1.0.0",
+      "trained_at": "2026-12-04T16:27:45Z",
+      "classes": [
+        "bina-dhan",
+        "brri-dhan28",
+        "brri-dhan29",
+        "brri-dhan89",
+        "chinigura",
+        "kalijira",
+        "kataribhog",
+        "nazirshail",
+        "swarna"
+      ],
+      "features": [
+        "season",
+        "soil_type",
+        "elevation",
+        "irrigation",
+        "temp_c",
+        "humidity_pct",
+        "rainfall_mm",
+        "soil_ph",
+        "nitrogen_kg",
+        "phosphorus_kg",
+        "potassium_kg",
+        "flash_flood_risk"
+      ],
+      "metrics": {
+        "accuracy": 0.8588,
+        "macro_f1": 0.8554,
+        "n_samples": 2160
+      },
+      "data_source": "BRRI/BINA-calibrated agronomic profile dataset (replaceable via --csv)"
+    },
+    "paddy_yield": {
+      "name": "Paddy Yield Estimator",
+      "task": "regression",
+      "algorithm": "GradientBoostingRegressor (scikit-learn)",
+      "format": "joblib",
+      "file": "paddy_yield_regressor.joblib",
+      "version": "1.0.0",
+      "trained_at": "2026-12-04T16:27:45Z",
+      "target_unit": "t/ha",
+      "features": [
+        "season",
+        "soil_type",
+        "elevation",
+        "irrigation",
+        "variety_id",
+        "temp_c",
+        "humidity_pct",
+        "rainfall_mm",
+        "soil_ph",
+        "nitrogen_kg",
+        "phosphorus_kg",
+        "potassium_kg",
+        "flash_flood_risk"
+      ],
+      "metrics": {
+        "r2": 0.9592,
+        "mae_tha": 0.339,
+        "n_samples": 2160
+      },
+      "data_source": "BRRI/BINA-calibrated agronomic profile dataset (replaceable via --csv)"
+    },
+    "nlp_advisor": {
+      "name": "Bilingual Advisory NLP Retriever",
+      "task": "semantic_retrieval",
+      "algorithm": "Hybrid Word + Char N-gram TF-IDF Cosine Similarity",
+      "format": "joblib",
+      "file": "nlp_advisory_tfidf.joblib",
+      "version": "1.0.0",
+      "trained_at": "2026-12-04T16:27:45Z",
+      "metrics": {
+        "topics": 10,
+        "word_vocab": 1416,
+        "char_vocab": 6190
+      },
+      "data_source": "agri/data.py ADVISORY_TOPICS (Bangla + English)"
+    },
+    "leaf_disease_onnx": {
+      "name": "Rice Leaf Disease Vision Classifier",
+      "task": "image_classification",
+      "algorithm": "MobileNetV3-Small (ONNX Runtime)",
+      "format": "onnx",
+      "file": "plant_disease_model.onnx",
+      "version": "1.0.0",
+      "input_size": [
+        224,
+        224
+      ],
+      "input_layout": "NCHW",
+      "normalize": {
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "confidence_threshold": 0.55,
+      "classes": [
+        "Healthy Leaf",
+        "Rice Brown Spot (Bipolaris oryzae)",
+        "Rice Leaf Blast (Magnaporthe oryzae)",
+        "Rice Hispa (Dicladispa armigera)",
+        "Rice Leaf Scald (Microdochium oryzae)"
+      ],
+      "data_source": "Kaggle rice-leaf-diseases-detection (train via scripts/train_rice_model.py)"
+    }
+  }
+}

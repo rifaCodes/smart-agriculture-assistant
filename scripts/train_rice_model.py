@@ -99,12 +99,13 @@ def train_and_export(data_path: Path, epochs: int = 5, batch_size: int = 32):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using computing device: {device}")
 
-    # Standard 224x224 leaf transformations
+    # Standard 224x224 leaf transformations (matches models/registry.json ImageNet spec)
     transform = transforms.Compose([
         transforms.Resize((224, 224)),
         transforms.RandomHorizontalFlip(),
         transforms.RandomRotation(15),
         transforms.ToTensor(),
+        transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
     ])
 
     dataset = datasets.ImageFolder(root=str(data_path), transform=transform)

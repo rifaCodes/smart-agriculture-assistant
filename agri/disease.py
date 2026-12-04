@@ -5,13 +5,15 @@ Two modes, in priority order:
 2. Heuristic fallback: deterministic colour/texture analysis of the leaf image.
 """
 
+from __future__ import annotations
+
 from pathlib import Path
 
 import numpy as np
-import streamlit as st
 from PIL import Image
 
 from .data import DISEASE_CLASSES
+from .ml.registry import get_model_meta, load_onnx_session
 
 MODEL_PATH = Path(__file__).resolve().parent.parent / "models" / "plant_disease_model.onnx"
 MODEL_INPUT_SIZE = (224, 224)
@@ -27,25 +29,27 @@ MODEL_CLASS_NAMES: list[str] = [
 _ENTRY_BY_NAME = {entry["name"]: entry for entry in DISEASE_CLASSES}
 
 
-@st.cache_resource(show_spinner=False)
 def load_model():
-    """Load the ONNX classifier once per server process, if configured."""
-    if not MODEL_PATH.exists() or not MODEL_CLASS_NAMES:
-        return None
-    try:
-        import onnxruntime as ort
-
-        return ort.InferenceSession(
-            str(MODEL_PATH), providers=["CPUExecutionProvider"]
-        )
-    except Exception:
-        return None
+    """Load the ONNX classifier dynamically via ``models/registry.json``."""
+    return load_onnx_session("leaf_disease_onnx")
 
 
-def preprocess_leaf_image(image: Image.Image) -> np.ndarray:
-    """Resize + normalize a leaf image to a 224x224 float array (HWC)."""
-    resized = image.convert("RGB").resize(MODEL_INPUT_SIZE)
-    return np.asarray(resized, dtype=np.float32) / 255.0
+def preprocess_leaf_image(
+    image: Image.Image,
+    *,
+    input_size: tuple[int, int] = MODEL_INPUT_SIZE,
+    layout: str = "NCHW",
+    mean: list[float] | None = None,
+    std: list[float] | None = None,
+) -> np.ndarray:
+    """Resize, normalize, and format a leaf image dynamically for ONNX input."""
+    resized = image.convert("RGB").resize(input_size)
+    arr = np.asarray(resized, dtype=np.float32) / 255.0
+    if mean and std and len(mean) == 3 and len(std) == 3:
+        arr = (arr - np.asarray(mean, dtype=np.float32)) / np.asarray(std, dtype=np.float32)
+    if str(layout).upper() == "NCHW":
+        arr = np.transpose(arr, (2, 0, 1))
+    return arr
 
 
 def _softmax(values) -> np.ndarray:
@@ -146,22 +150,51 @@ def _heuristic_scores(features: dict[str, float]) -> dict[str, float]:
     return scores
 
 
-def predict_disease(image: Image.Image, lang: str = "bn") -> dict:
-    """Predict leaf disease from PIL Image and return localized details."""
-    session = load_model()
+def _localize_class(raw_name: str, lang: str) -> str:
+    entry = _ENTRY_BY_NAME.get(raw_name)
+    if not entry:
+        return raw_name
+    return entry.get("name_bn", entry["name"]) if lang == "bn" else entry["name"]
 
-    if session is not None:
+
+def predict_disease(image: Image.Image, lang: str = "bn") -> dict:
+    """Predict leaf disease from PIL Image and return localized details + Top-3 probs."""
+    session = load_model()
+    meta = get_model_meta("leaf_disease_onnx")
+    class_names = list(meta.get("classes") or MODEL_CLASS_NAMES)
+    threshold_pct = float(meta.get("confidence_threshold", 0.55)) * 100.0
+    top_predictions: list[dict] = []
+
+    if session is not None and class_names:
         try:
-            arr = preprocess_leaf_image(image)
+            in_size = tuple(meta.get("input_size") or MODEL_INPUT_SIZE)
+            layout = str(meta.get("input_layout") or "NCHW")
+            norm = meta.get("normalize") or {}
+            arr = preprocess_leaf_image(
+                image,
+                input_size=(int(in_size[0]), int(in_size[1])),
+                layout=layout,
+                mean=norm.get("mean"),
+                std=norm.get("std"),
+            )
             tensor = np.expand_dims(arr, axis=0).astype(np.float32)
 
             input_name = session.get_inputs()[0].name
             output_name = session.get_outputs()[0].name
             raw_logits = session.run([output_name], {input_name: tensor})[0][0]
             probs = _softmax(raw_logits)
-            best_idx = int(np.argmax(probs))
-            predicted_name = MODEL_CLASS_NAMES[best_idx]
+            order = np.argsort(probs)[::-1]
+            best_idx = int(order[0])
+            predicted_name = class_names[best_idx]
             confidence = round(float(probs[best_idx]) * 100, 1)
+            top_predictions = [
+                {
+                    "name": _localize_class(class_names[int(i)], lang),
+                    "confidence": round(float(probs[int(i)]) * 100, 1),
+                }
+                for i in order[:3]
+                if int(i) < len(class_names)
+            ]
             method = "onnx"
         except Exception:
             session = None
@@ -169,11 +202,19 @@ def predict_disease(image: Image.Image, lang: str = "bn") -> dict:
     if session is None:
         features = _extract_features(image)
         scores = _heuristic_scores(features)
-        predicted_name, raw_top = max(scores.items(), key=lambda item: item[1])
-        all_values = np.array(list(scores.values()), dtype=np.float64)
+        ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)
+        predicted_name = ranked[0][0]
+        all_values = np.array([val for _, val in ranked], dtype=np.float64)
         soft = _softmax(all_values * 3.0)
-        confidence = round(float(soft.max()) * 100, 1)
+        confidence = round(float(soft[0]) * 100, 1)
         confidence = max(60.0, min(94.5, confidence))
+        top_predictions = [
+            {
+                "name": _localize_class(name, lang),
+                "confidence": round(float(prob) * 100, 1),
+            }
+            for (name, _), prob in zip(ranked[:3], soft[:3])
+        ]
         method = "heuristic"
 
     entry = _ENTRY_BY_NAME.get(
@@ -206,5 +247,7 @@ def predict_disease(image: Image.Image, lang: str = "bn") -> dict:
         "description": disp_desc,
         "remedy": disp_remedy,
         "confidence": confidence,
+        "low_confidence": confidence < threshold_pct,
+        "top_predictions": top_predictions,
         "method": method,
     }
